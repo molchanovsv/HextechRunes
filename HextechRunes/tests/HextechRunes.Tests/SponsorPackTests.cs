@@ -372,7 +372,7 @@ internal static partial class Program
 	{
 		List<string> problems = [];
 		int resolved = 0;
-		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes())
+		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes().Where(SponsorPatcher.Owns))
 		{
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);
 			if (harmonyAttributes.Count == 0)
@@ -392,7 +392,7 @@ internal static partial class Program
 			}
 		}
 
-		Expect(resolved > 0, "sponsor pack declares resolvable patches");
+		Expect(resolved >= 4, "bundled sponsor pack declares resolvable patches");
 		Expect(problems.Count == 0, "sponsor patch target problems:\n  " + string.Join("\n  ", problems));
 	}
 }

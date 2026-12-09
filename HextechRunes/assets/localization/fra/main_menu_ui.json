@@ -6,5 +6,7 @@
   "HEXTECH_UPDATE_AVAILABLE": "ARAM: Mayhem {Latest} est disponible (version actuelle : {Current})",
   "HEXTECH_UPDATE_LATEST": "ARAM: Mayhem est à jour ({Current})",
   "HEXTECH_MOD_NAME": "ARAM: Mayhem",
-  "HEXTECH_MOD_DESCRIPTION": "Au début de chaque Acte, choisissez une rune Hextech pour transformer votre deck, tandis que les ennemis de cet Acte reçoivent un maléfice ennemi de la même rareté. Ajoute également des forgeurs de stats, des runes Hextech propres à chaque personnage et de nouvelles cartes. Compatible multijoueur ; ajustez les règles depuis « Config. runes Hextech » dans le menu principal."
+  "HEXTECH_MOD_DESCRIPTION": "Au début de chaque Acte, choisissez une rune Hextech pour transformer votre deck, tandis que les ennemis de cet Acte reçoivent un maléfice ennemi de la même rareté. Ajoute également des forgeurs de stats, des runes Hextech propres à chaque personnage et de nouvelles cartes. Compatible multijoueur ; ajustez les règles depuis « Config. runes Hextech » dans le menu principal.",
+  "HEXTECH_SPONSOR_MOD_NAME": "ARAM: Mayhem : Pack d'extension",
+  "HEXTECH_SPONSOR_MOD_DESCRIPTION": "Ajoute à ARAM: Mayhem une série de contenus originaux conçus par les soutiens du mod, dont des runes Hextech, des forgeurs, des envoûtements et un événement supplémentaires. Nécessite l'activation du mod principal ARAM: Mayhem."
 }

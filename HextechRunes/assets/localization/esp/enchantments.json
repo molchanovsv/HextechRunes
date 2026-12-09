@@ -1,4 +1,12 @@
 {
   "UNIVERSAL_SPIRAL.title": "Espiral",
-  "UNIVERSAL_SPIRAL.description": "Esta carta gana [gold]Rejugada[/gold] [blue]{Times}[/blue]."
+  "UNIVERSAL_SPIRAL.description": "Esta carta gana [gold]Rejugada[/gold] [blue]{Times}[/blue].",
+  "EVOLUTION.title": "Evolución",
+  "EVOLUTION.description": "Aplicas [gold]agotamiento[/gold] a esta carta. Tras jugar un Ataque, aumenta permanentemente su daño en [blue]2[/blue]. Tras jugar una Habilidad, aumenta permanentemente su bloqueo en [blue]2[/blue]. Tras jugar un Poder, reduce permanentemente su coste de energía en [blue]1[/blue].",
+  "ENTROPY_INCREASE.title": "Aumento de entropía",
+  "ENTROPY_INCREASE.description": "La próxima vez que obtengas una carta, esta carta se transforma en una copia de ella.",
+  "ENTROPY_DECREASE.title": "Disminución de entropía",
+  "ENTROPY_DECREASE.description": "Tras jugar esta carta [blue]1[/blue] vez, se quita de tu mazo al final del combate.",
+  "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Encantamientos acumulados",
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Esta carta tiene varios encantamientos. Consulta abajo las pistas de cada efecto."
 }

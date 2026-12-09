@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # 海克斯本体与拓展包构建脚本共用的定义与步骤(tools/build_and_deploy.sh、
-# HextechRunesSponsorPack/tools/build_and_deploy.sh、tools/run_tests.sh)。bash 与 zsh 都可以 source。
+# tools/run_tests.sh)。bash 与 zsh 都可以 source。
 #
 # source 前调用方需设置 HEXTECH_TOOLS_DIR(本文件所在目录)。构建步骤函数另外读取调用方设置的:
 #   ROOT FILE_STEM VARIANT_MANIFEST_NAME REFS_ROOT BUILD_ROOT DIST MOD_DIR
@@ -96,7 +96,7 @@ hextech_prepare_output() {
 }
 
 # 用法: hextech_build_variants <工程>
-# 每个目标以 HextechSts2Target=<目标> 构建(全局属性,拓展包引用的本体工程同样按该目标编译),
+# 每个目标以 HextechSts2Target=<目标> 构建(全局属性),
 # 产物复制到 dist/lib/<目标>/。各目标共用 obj 而宏定义不同,所以每个目标构建前都要 clean。
 hextech_build_variants() {
 	local project="$1"

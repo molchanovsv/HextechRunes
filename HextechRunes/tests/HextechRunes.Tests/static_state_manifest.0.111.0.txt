@@ -158,3 +158,11 @@ HextechRunes.MoreTheMerrierRune.ReplacingPlayers : HashSet`1 [readonly]
 HextechRunes.PiercingThreadRune.RunesWithPendingDamage : HashSet`1 [readonly]
 HextechRunes.SlowCookAuraVisual._flowShader : Shader
 HextechRunes.StokeRestSiteOption._icon : Texture2D
+HextechRunesSponsorPack.EnchantmentMasterRune.GoldEnchantmentForgeTypes : HashSet`1 [readonly]
+HextechRunesSponsorPack.EnchantmentMasterRune.PrismaticEnchantmentForgeTypes : HashSet`1 [readonly]
+HextechRunesSponsorPack.IntegratedStrategyEventsBridge._endlessKeyRelicType : Type
+HextechRunesSponsorPack.IntegratedStrategyEventsBridge._finalChoraleType : Type
+HextechRunesSponsorPack.IntegratedStrategyEventsBridge._prophecyProjectionRelicType : Type
+HextechRunesSponsorPack.RandomEnchantmentPool.LoggedCanEnchantFailures : HashSet`1 [readonly]
+HextechRunesSponsorPack.SponsorCatalog.Requires : Dictionary`2 [readonly]
+HextechRunesSponsorPack.SponsorPatcher.Results : List`1 [readonly]

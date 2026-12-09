@@ -1,11 +1,7 @@
 using System.Runtime.InteropServices;
 using MegaCrit.Sts2.Core.Logging;
 
-#if HEXTECH_SPONSOR_LOADER
-namespace HextechRunesSponsorPack.Loader;
-#else
 namespace HextechRunes.Loader;
-#endif
 
 internal static class LinuxNativeDependencyBootstrap
 {

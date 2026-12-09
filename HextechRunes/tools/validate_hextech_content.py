@@ -11,12 +11,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC = REPO_ROOT / "src"
 LOCALIZATION = REPO_ROOT / "assets" / "localization"
-SPONSOR_LOCALIZATION = REPO_ROOT.parent / "HextechRunesSponsorPack" / "assets" / "localization"
 TELEMETRY_LABELS = REPO_ROOT / "server" / "hextech-telemetry" / "labels.json"
 OFFICIAL_ZHS_TITLES = REPO_ROOT / "tools" / "official_zhs_titles.json"
 UNTRANSLATED_ALLOWLIST = REPO_ROOT / "tools" / "localization_untranslated_allowlist.json"
 MOD_ID = "HextechRunes"
-SPONSOR_PACK = "HextechRunesSponsorPack"
 UNTRANSLATED_MIN_LATIN_LETTERS = 4
 
 def read(path: Path) -> str:
@@ -415,14 +413,6 @@ def validate_icon_assets(errors: list[str], warnings: list[str]) -> None:
         errors.append(f"hardcoded asset path missing under assets/: {', '.join(missing_refs)}")
 
 
-def localization_roots() -> list[tuple[str, Path]]:
-    """本体必查；拓展包目录存在时一并检查（单独拷出本体时跳过）。"""
-    roots = [(MOD_ID, LOCALIZATION)]
-    if SPONSOR_LOCALIZATION.is_dir():
-        roots.append((SPONSOR_PACK, SPONSOR_LOCALIZATION))
-    return roots
-
-
 def localization_label(pack: str, relative: str) -> str:
     return relative if pack == MOD_ID else f"{pack}:{relative}"
 
@@ -512,15 +502,30 @@ def validate_official_name_references(errors: list[str]) -> None:
     }
     enchantment_titles = {value for key, value in snapshot["other_official_terms"].items() if key.startswith("enchantments:")}
     enchantment_titles.update(value for key, value in tables.get("enchantments", {}).items() if key.endswith(".title"))
+    # 神迹文案含普通高亮；绝境终曲引用集成战略事件模组的模型，不是原版词条。
+    extra_gold = {
+        ("events", "MIRACLE_EVENT.pages.INITIAL.description"): {"慷慨"},
+        ("events", "MIRACLE_EVENT.pages.INITIAL.options.GIFT.description"): {"运气"},
+        ("events", "MIRACLE_EVENT.pages.GOLD_ROOT.description"): {"献上"},
+        ("events", "MIRACLE_EVENT.pages.CARD_ROOT.options.SACRIFICE.description"): {"移除"},
+        ("events", "MIRACLE_EVENT.pages.CARD_ROOT.options.TAKE.description"): {"卡包"},
+        ("relics", "DESPERATE_FINALE_RUNE.description"): {"预言显像", "终曲合声"},
+    }
+    for action in ("FORGE_TAKE", "GOLD_SACRIFICE", "GOLD_TAKE"):
+        for tier in range(1, 4):
+            extra_gold["events", f"MIRACLE_EVENT.pages.{action}.options.T{tier}.description"] = {"锻造器售价"}
     for table, entries in tables.items():
         for key, value in entries.items():
             if not isinstance(value, str) or key.endswith(".flavor"):
                 continue
+            gold_terms = official | custom | emphasis | extra_gold.get((table, key), set())
             for term in re.findall(r"\[gold\]([^\[\]{}]+)\[/gold\]", value):
-                if term not in official | custom | emphasis:
+                if term not in gold_terms:
                     errors.append(f"zhs/{table}.{key}: unrecognized model reference {term!r}; check official_zhs_titles.json or the custom glossary")
             # 原版遗物文案里附魔名用紫色：只能是官方或自有的附魔标题。
             for term in re.findall(r"\[purple\]([^\[\]{}]+)\[/purple\]", value):
+                if table == "events" and key == "MIRACLE_EVENT.pages.INITIAL.description" and term == "星河":
+                    continue
                 if term not in enchantment_titles:
                     errors.append(f"zhs/{table}.{key}: [purple] must name an enchantment, got {term!r}")
     relics = tables["relics"]
@@ -663,10 +668,9 @@ def main() -> int:
     validate_telemetry_labels(errors)
     validate_official_name_references(errors)
     allowlist = load_untranslated_allowlist(errors)
-    for pack, root in localization_roots():
-        validate_localization_key_parity(errors, root, pack)
-        validate_localization_format_parity(errors, root, pack)
-        validate_untranslated_values(errors, root, pack, allowlist)
+    validate_localization_key_parity(errors)
+    validate_localization_format_parity(errors)
+    validate_untranslated_values(errors, LOCALIZATION, MOD_ID, allowlist)
 
     if errors:
         print("Hextech content validation failed:")

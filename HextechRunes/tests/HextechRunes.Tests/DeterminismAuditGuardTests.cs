@@ -51,17 +51,10 @@ internal static partial class Program
 		Expect(seenExceptions.Count == exceptions.Count, "remove stale determinism API exceptions after reviewing their replacement");
 	}
 
-	// 本体与同仓库的赞助包一起扫：赞助包的内容也在同一套联机状态里结算。
+	// 合并后的源码树已包含拓展内容。
 	private static IEnumerable<string> EnumerateDeterminismAuditFiles()
 	{
-		string[] roots =
-		[
-			Path.Combine(AuditRoot, "src"),
-			Path.GetFullPath(Path.Combine(AuditRoot, "../HextechRunesSponsorPack/src"))
-		];
-		return roots
-			.Where(Directory.Exists)
-			.SelectMany(static root => Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories))
+		return Directory.EnumerateFiles(Path.Combine(AuditRoot, "src"), "*.cs", SearchOption.AllDirectories)
 			.Where(static file => !IsGeneratedAuditPath(file));
 	}
 

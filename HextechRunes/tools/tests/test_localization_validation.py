@@ -7,7 +7,6 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import validate_hextech_content as validation
@@ -57,18 +56,6 @@ class UntranslatedValueTests(unittest.TestCase):
             self.assertTrue(any("stale entry" in error and "esp/relics.json/C.title" in error for error in errors))
             self.assertFalse(any("zhs/" in error for error in errors))
 
-    def test_sponsor_pack_reports_errors_with_prefixed_labels(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            write_tables(root, "events.json", {
-                "eng": {"E.title": "Miracle", "E.description": "Pick one."},
-                "zhs": {"E.title": "奇迹", "E.description": "选一个。"},
-            })
-            errors: list[str] = []
-            validation.validate_untranslated_values(errors, root, validation.SPONSOR_PACK, {})
-            self.assertTrue(any("HextechRunesSponsorPack:tha/events.json:E.title" in error for error in errors))
-            self.assertTrue(any("HextechRunesSponsorPack:tha/events.json:E.description" in error for error in errors))
-
     def test_allowlist_requires_reason_and_rejects_duplicates(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "allow.json"
@@ -85,38 +72,20 @@ class UntranslatedValueTests(unittest.TestCase):
         allowlist = validation.load_untranslated_allowlist(errors)
         self.assertEqual(errors, [])
         self.assertTrue(allowlist)
-        self.assertTrue(all(pack in (validation.MOD_ID, validation.SPONSOR_PACK) for pack, *_ in allowlist))
+        self.assertTrue(all(pack == validation.MOD_ID for pack, *_ in allowlist))
 
 
-class SponsorPackLocalizationTests(unittest.TestCase):
-    def test_sponsor_pack_joins_key_and_format_checks_with_prefixed_labels(self):
-        with tempfile.TemporaryDirectory() as folder:
-            main_root = Path(folder) / "main"
-            sponsor_root = Path(folder) / "sponsor"
-            write_tables(main_root, "relics.json", {"eng": {"A.title": "A"}})
-            write_tables(sponsor_root, "relics.json", {
-                "eng": {"S.description": "Gain [blue]{Amount}[/blue]."},
-                "zhs": {"S.description": "获得[blue]{Amount}[/blue]。"},
-                "esp": {"S.description": "Obtén [blue]{Cantidad}[/blue]."},
-                "tha": {"S.description": "ได้รับ [blue]{Amount}", "S.extra": "x"},
-            })
-            with patch.object(validation, "LOCALIZATION", main_root), \
-                 patch.object(validation, "SPONSOR_LOCALIZATION", sponsor_root):
-                roots = validation.localization_roots()
-                self.assertEqual([pack for pack, _ in roots], [validation.MOD_ID, validation.SPONSOR_PACK])
-                errors: list[str] = []
-                for pack, root in roots:
-                    validation.validate_localization_key_parity(errors, root, pack)
-                    validation.validate_localization_format_parity(errors, root, pack)
-            self.assertTrue(any(error.startswith("HextechRunesSponsorPack:tha/relics.json extra keys") for error in errors))
-            self.assertTrue(any("HextechRunesSponsorPack:esp/relics.json:S.description: placeholders" in error for error in errors))
-            self.assertTrue(any("HextechRunesSponsorPack:tha/relics.json:S.description: BBCode unbalanced" in error for error in errors))
-            self.assertFalse(any(error.startswith("tha/") or error.startswith("esp/") for error in errors))
-
-    def test_missing_sponsor_directory_is_skipped(self):
-        with tempfile.TemporaryDirectory() as folder:
-            with patch.object(validation, "SPONSOR_LOCALIZATION", Path(folder) / "absent"):
-                self.assertEqual([pack for pack, _ in validation.localization_roots()], [validation.MOD_ID])
+class UnifiedLocalizationTests(unittest.TestCase):
+    def test_bundled_resources_share_the_runtime_localization_root(self):
+        for language_dir in validation.LOCALIZATION.iterdir():
+            if not language_dir.is_dir():
+                continue
+            with self.subTest(language=language_dir.name):
+                relics = json.loads((language_dir / "relics.json").read_text(encoding="utf-8"))
+                self.assertIn("STARLIGHT_SPARKLE_RUNE.title", relics)
+                self.assertIn("ABYSSAL_CONTRACT_RUNE.description", relics)
+                events = json.loads((language_dir / "events.json").read_text(encoding="utf-8"))
+                self.assertIn("MIRACLE_EVENT.title", events)
 
 
 if __name__ == "__main__":

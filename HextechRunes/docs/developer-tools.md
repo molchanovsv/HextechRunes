@@ -5,11 +5,11 @@
 ## 构建环境与外部工具
 
 - 安装 .NET 9 SDK 和 Python 3。Godot 资源导入与 PCK 打包需要支持 .NET 的 Godot 编辑器；可通过 `GODOT_EDITOR` 指定其可执行文件。
-- 按 `.csproj` 和构建脚本声明的目标版本准备游戏程序集。本体与拓展包共用版本化引用目录 `HextechRunes/versioned-dll-backups/<游戏版本>/game-refs/`；目录缺失时构建和 `run_tests.sh` 直接报错，不回退到本机游戏安装。程序集必须来自对应版本的本机游戏安装，不提交到 Git。
-- `.csproj` 支持通过 `-p:GameDataDir=<程序集目录>` 指定引用目录。直接构建时，本体、拓展包与测试都用 `HextechSts2Target` 指定目标（拓展包经 ProjectReference 传给本体）；完整打包脚本会逐个构建它们声明支持的版本。版本符号、目标校验（未知目标直接报错）与游戏引用集中在仓库根 `Directory.Build.targets`，只对声明 `HextechUsesVariantTargets=true` 的工程生效，loader 与 mplab 不受影响。
+- 按 `.csproj` 和构建脚本声明的目标版本准备游戏程序集。模组和测试使用版本化引用目录 `HextechRunes/versioned-dll-backups/<游戏版本>/game-refs/`；目录缺失时构建和 `run_tests.sh` 直接报错，不回退到本机游戏安装。程序集必须来自对应版本的本机游戏安装，不提交到 Git。
+- `.csproj` 支持通过 `-p:GameDataDir=<程序集目录>` 指定引用目录。直接构建时，模组和测试用 `HextechSts2Target` 指定目标；完整打包脚本会逐个构建它们声明支持的版本。版本符号、目标校验（未知目标直接报错）与游戏引用集中在仓库根 `Directory.Build.targets`，只对声明 `HextechUsesVariantTargets=true` 的工程生效，loader 与 mplab 不受影响。
 - 游戏安装位置默认是维护者本机路径，可用环境变量 `STS2_GAME_APP` 覆盖（两个构建脚本与 mplab 一致）。两个 `build_and_deploy.sh` 是面向 macOS 的 Zsh 脚本，共用步骤在 `tools/lib_build.sh`；其它系统应使用适合本机的构建、资源导入与部署方式，不直接照搬 macOS 路径。
-- 本体用 `HEXTECH_DEPLOY=0` 关闭部署，拓展包用 `HEXTECH_SPONSOR_DEPLOY=0`。只设置其中一个不会改变另一个脚本的行为。`HEXTECH_UPDATE_LATEST` 默认 0，本地构建不改写已跟踪的 `server/hextech-telemetry/public/latest-version.json`；发布时显式设 1。
-- 两个包的加载器只有一份源码 `HextechRunes/loader/`：拓展包 loader 工程以链接方式编译它，身份常量在各自的 `LoaderBootstrap.Identity.cs`。拓展包没有自己的 `multi_version` 脚本，直接调用本体的。
+- 使用 `HEXTECH_DEPLOY=0` 关闭部署。`HEXTECH_UPDATE_LATEST` 默认 0，本地构建不改写已跟踪的 `server/hextech-telemetry/public/latest-version.json`；发布时显式设 1。
+- 共用加载器位于 `HextechRunes/loader/`，身份常量位于 `LoaderBootstrap.Identity.cs`。原拓展包内容一并编译进目标变体。
 - 本仓库不提供反编译工具。需要原版 API 证据时，使用本机另行配置的反编译工具读取对应版本的 `sts2.dll` 与同目录依赖。
 
 ## 内容定位
@@ -19,7 +19,7 @@ python3 HextechRunes/tools/hextech_dev.py find '电球头'
 python3 HextechRunes/tools/hextech_dev.py find SingularityAI --limit 3
 ```
 
-输出中文名、品级、注册元数据、模型/敌方两种描述、源码和测试引用、已有图标路径。复用内容校验器的注册解析与键名规则，支持连续大写缩写；只索引本体的注册符文/敌方/锻造器，不扫描发行副本或拓展包。它是导航工具，不是 C# 语义分析器；修改后仍需阅读目标文件。卡牌/Power 等用 `rg` 在对应源码目录找。
+输出中文名、品级、注册元数据、模型/敌方两种描述、源码和测试引用、已有图标路径。复用内容校验器的注册解析与键名规则，支持连续大写缩写；只索引本体注册表里的符文、敌方海克斯、锻造器；拓展内容在 `src/SponsorPack/Content/SponsorCatalog.cs`。它是导航工具，不是 C# 语义分析器；修改后仍需阅读目标文件。卡牌/Power 等用 `rg` 在对应源码目录找。
 
 ## 同步重复文案
 
@@ -46,7 +46,7 @@ python3 HextechRunes/tools/sync_content_txt.py --help
 
 TXT 描述从对应模型的 `CanonicalVars` 和数值常量取得未升级基础值，支持同文件多个模型、标准变量及 `PowerVar`，并剥离 BBCode。敌方人数缩放读取 `MonsterHexCatalog` 的参数表，以 `N` 表示玩家人数；需要具体对局状态的值使用明确公式。遇到无法静态解析的变量会报错，不能让裸占位符进入说明，也不能猜一个数值。已有人工描述仍须通过 `--accept-json` 才会更新。
 
-`tools/validate_hextech_content.py` 还会比较固定九语逐键占位符集合与 BBCode 配平（各语言标签数量不要求一致）；键集、格式检查同时覆盖 `HextechRunesSponsorPack/assets/localization`（报错带 `HextechRunesSponsorPack:` 前缀）。非 eng 的值与 eng 逐字相同、去掉占位符和标签后仍有 ≥4 个拉丁字母时按疑似漏译处理，两个包都逐条报 error；品牌名、目标语言同形词、原版该语言缺译而回退英文的原版名写进 `tools/localization_untranslated_allowlist.json` 并注明理由，过期条目同样报出。原版中文引用读取 `tools/official_zhs_titles.json`，运行时不依赖本机 PCK。名称检查覆盖 `CardUpgradeRuneBase<T>` 的源码绑定和 `[gold]` 名称引用，区分自创标题与普通强调词；没有高亮的普通句子里的原版名称不在检查范围内，需人工核对。补充官方名称时从原版本地化取证更新快照；不得把错写的原版名称加到普通强调词豁免中。术语依据见 [自创术语](custom-terms.md)；原版中文名以 `tools/official_zhs_titles.json` 为准，不要在文档里另维护一份。
+`tools/validate_hextech_content.py` 还会比较固定九语逐键占位符集合与 BBCode 配平（各语言标签数量不要求一致）；键集、格式检查覆盖合并后的 `HextechRunes/assets/localization`。非 eng 的值与 eng 逐字相同、去掉占位符和标签后仍有 ≥4 个拉丁字母时按疑似漏译处理，逐条报 error；品牌名、目标语言同形词、原版该语言缺译而回退英文的原版名写进 `tools/localization_untranslated_allowlist.json` 并注明理由，过期条目同样报出。原版中文引用读取 `tools/official_zhs_titles.json`，运行时不依赖本机 PCK。名称检查覆盖 `CardUpgradeRuneBase<T>` 的源码绑定和 `[gold]` 名称引用，区分自创标题与普通强调词；没有高亮的普通句子里的原版名称不在检查范围内，需人工核对。补充官方名称时从原版本地化取证更新快照；不得把错写的原版名称加到普通强调词豁免中。术语依据见 [自创术语](custom-terms.md)；原版中文名以 `tools/official_zhs_titles.json` 为准，不要在文档里另维护一份。
 
 ## 定向验证
 
@@ -113,7 +113,7 @@ python3 HextechRunes/tools/hextech_dev.py tests --target 0.111.0 --name HopperEs
 | 战斗视觉附件 | `src/Hooks/UI/HextechCreatureAttachedVisual.cs`（含 `HextechBehindCreatureVisual`、`HextechAuraLayer`） | 挂在生物节点上的逐帧特效共用生命周期与图层工具；挂载顺序在 `HextechCreatureVisualHost` |
 | 原版粒子重建 | `src/Hooks/UI/HextechVfxLayer.cs`（含 `HextechVfxTimeline`、`HextechVfxCurve`、`HextechVfxUnits`） | 按英雄联盟粒子材质合成一层贴图（乘法贴图、调色板、溶解、滚动、图集）、一次性特效的时间表、原版曲线取值、三维到侧视二维的换算；用法见 `HextechCircleOfDeathRig` |
 | UI 偏好、手柄确认、悬浮提示 | `src/UI/HextechUiPreferences.cs`、`HextechSelectAcceptButton.cs`、`HextechHoverTipAccess.cs` | 本机偏好只从 `HextechUiPreferences` 读写并批量保存；自定义按钮用 `HextechSelectAcceptButton` 接 `ui_select` |
-| 对外扩展 | `src/Api` | 保持现有公共契约；只有调用方确实需要时才增加 API。拓展包只经 `HextechRunesApi` 使用本体能力（售价修正登记、`IsHextechRelic`、`StableIndex`），不反射 internal 类型 |
+| 对外扩展 | `src/Api` | 保持现有公共契约；只有调用方确实需要时才增加 API。合并的拓展内容继续经 `HextechRunesApi` 使用登记能力（售价修正登记、`IsHextechRelic`、`StableIndex`），不反射 internal 类型 |
 
 ## 维护这些工具
 

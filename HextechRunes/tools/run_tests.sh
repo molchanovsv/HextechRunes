@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # 用法:
-#   bash tools/run_tests.sh                          全部发布目标各构建一遍并跑全套测试,再构建两个加载器
+#   bash tools/run_tests.sh                          全部发布目标各构建一遍并跑全套测试,再构建共用加载器
 #   bash tools/run_tests.sh --target 0.111.0 A B    只对一个目标构建,只跑名为 A、B 的测试(hextech_dev.py tests 的执行入口)
 # 也可用环境变量 HEXTECH_STS2_TARGET 指定单一目标、HEXTECH_GAME_DATA_DIR 覆盖引用目录。
 
@@ -14,7 +14,6 @@ source "$HEXTECH_TOOLS_DIR/lib_build.sh"
 VARIANT_MANIFEST_NAME="hextech-runes-variants.manifest"
 TEST_PROJECT="$ROOT/tests/HextechRunes.Tests/HextechRunes.Tests.csproj"
 TEST_DLL="$ROOT/tests/HextechRunes.Tests/bin/Release/net9.0/HextechRunes.Tests.dll"
-SPONSOR_ROOT="$ROOT/../HextechRunesSponsorPack"
 export DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="${DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE:-true}"
 export DOTNET_SKIP_FIRST_TIME_EXPERIENCE="${DOTNET_SKIP_FIRST_TIME_EXPERIENCE:-1}"
 
@@ -44,9 +43,7 @@ require_identity() {
   grep -Fq "$2" "$1" || hextech_fail "$1 缺少 $2;加载器依赖这项身份,改动前先核对 loader 与变体清单。"
 }
 require_identity "$ROOT/loader/HextechRunes.Loader.csproj" '<AssemblyName>HextechRunes.Loader</AssemblyName>'
-require_identity "$SPONSOR_ROOT/loader/HextechRunesSponsorPack.Loader.csproj" '<AssemblyName>HextechRunesSponsorPack.Loader</AssemblyName>'
 require_identity "$ROOT/src/HextechRunes.csproj" '<AssemblyMetadata Include="HextechCompatibilityTarget"'
-require_identity "$SPONSOR_ROOT/src/HextechRunesSponsorPack.csproj" '<AssemblyMetadata Include="HextechSponsorCompatibilityTarget"'
 
 # 默认对全部发布目标各跑一遍;指定目标则只跑该目标。引用目录缺失直接报错,不跳过目标。
 if [[ -n "$REQUESTED_TARGET" ]]; then
@@ -83,14 +80,12 @@ if [[ ${#TEST_NAMES[@]} -gt 0 ]]; then
   exit 0
 fi
 
-# 两个加载器都按发布方式单独对最低目标构建一次(测试工程引用它们时用的是测试目标的引用)。
-for LOADER_PROJECT in "$ROOT/loader/HextechRunes.Loader.csproj" "$SPONSOR_ROOT/loader/HextechRunesSponsorPack.Loader.csproj"; do
-  dotnet build \
-    "$LOADER_PROJECT" \
-    --configuration Release \
-    "${HEXTECH_BUILD_STABILITY_ARGS[@]}" \
-    -p:GameDataDir="$ROOT/versioned-dll-backups/$HEXTECH_LOADER_REFS_TARGET/game-refs"
-done
+# 发布加载器仍按最低目标构建(测试工程引用的是测试目标)。
+dotnet build \
+  "$ROOT/loader/HextechRunes.Loader.csproj" \
+  --configuration Release \
+  "${HEXTECH_BUILD_STABILITY_ARGS[@]}" \
+  -p:GameDataDir="$ROOT/versioned-dll-backups/$HEXTECH_LOADER_REFS_TARGET/game-refs"
 
 if [[ -f "$ROOT/dist/$VARIANT_MANIFEST_NAME" ]]; then
   python3 \

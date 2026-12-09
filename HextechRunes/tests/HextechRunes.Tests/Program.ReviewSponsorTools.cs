@@ -1,18 +1,17 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 using System.Text.Json;
 using HarmonyLib;
 using HextechRunesSponsorPack;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Runs;
 using MainLoader = HextechRunes.Loader.LoaderBootstrap;
-using SponsorLoader = HextechRunesSponsorPack.Loader.LoaderBootstrap;
 
 namespace HextechRunes.Tests;
 
-// 2026-09 审查整理(拓展包与工具链):共享加载器、拓展包 SavedProperty 快照、稳定哈希 golden 值、
+// 2026-09 审查整理(拓展包与工具链):共用加载器、拓展包 SavedProperty 快照、稳定哈希 golden 值、
 // 锻造器售价登记点与拓展包补丁声明。
 internal static partial class Program
 {
@@ -21,7 +20,7 @@ internal static partial class Program
 	{
 		ExpectSavedPropertyManifest(
 			"sponsor_saved_property_manifest.txt",
-			CollectSavedPropertyNames(typeof(SponsorCatalog).Assembly, declaredInAssemblyOnly: true));
+			CollectSavedPropertyNames(typeof(SponsorCatalog).Assembly, sponsor: true));
 	}
 
 	// 宿主已知却没有对应变体时必须返回 null(停止加载),不能回退到更新或更旧小版本的变体;宿主未知才用最新变体。
@@ -94,9 +93,7 @@ internal static partial class Program
 		foreach (string language in ModListLocLanguages)
 		{
 			string mainName = ReadMainMenuString(Path.Combine(repoRoot, "HextechRunes", "assets"), language, "HEXTECH_MOD_NAME");
-			string sponsorName = ReadMainMenuString(Path.Combine(repoRoot, "HextechRunesSponsorPack", "assets"), language, "HEXTECH_SPONSOR_MOD_NAME");
 			Expect(MainLoader.BuildFailureNotice(MainLoader.LoadFailureKind.Other, language, null).Title.Contains(mainName), $"main notice title for {language} uses {mainName}");
-			Expect(SponsorLoader.BuildFailureNotice(SponsorLoader.LoadFailureKind.RequiredModMissing, language, null).Title.Contains(sponsorName), $"sponsor notice title for {language} uses {sponsorName}");
 		}
 
 		Equal(MainLoader.BuildFailureNotice(MainLoader.LoadFailureKind.Other, "eng", null), MainLoader.BuildFailureNotice(MainLoader.LoadFailureKind.Other, "deu", null), "unlisted language falls back to English");
@@ -111,78 +108,52 @@ internal static partial class Program
 		return table[key];
 	}
 
-	// 拓展包加载器只认自己的变体清单名与程序集名。
-	// 只走不写日志的成功/拒绝路径:加载器的 Log.Error 在测试进程里会触碰 Godot 原生层。
 	[HextechTest]
-	private static void SponsorLoaderReadsItsOwnVariantManifest()
+	private static void BundledSponsorUsesSingleInitializerAndAssetRoot()
 	{
-		string root = Path.Combine(Path.GetTempPath(), "hextech-sponsor-loader-test-" + Guid.NewGuid().ToString("N"));
-		try
-		{
-			string libRoot = Path.Combine(root, "lib");
-			string variantDirectory = Path.Combine(libRoot, "0.111.0");
-			Directory.CreateDirectory(variantDirectory);
-			File.WriteAllText(Path.Combine(variantDirectory, "compat-target.txt"), "0.111.0");
-			byte[] dll = "not a real assembly"u8.ToArray();
-			File.WriteAllBytes(Path.Combine(variantDirectory, "HextechRunesSponsorPack.dll"), dll);
-			string manifest = JsonSerializer.Serialize(new
-			{
-				variants = new[] { new { compatTarget = "0.111.0", directory = "lib/0.111.0", assembly = "HextechRunesSponsorPack.dll", sha256 = Convert.ToHexString(SHA256.HashData(dll)) } }
-			});
+		Assembly implementation = typeof(ModEntry).Assembly;
+		Expect(typeof(SponsorCatalog).Assembly == implementation, "sponsor content is part of the main implementation");
+		Expect(implementation.GetReferencedAssemblies().All(reference => reference.Name != "HextechRunesSponsorPack"),
+			"the unified implementation cannot depend on the old assembly");
+		SequenceEqual(new[] { typeof(ModEntry) },
+			implementation.GetTypes().Where(type => type.GetCustomAttribute<ModInitializerAttribute>() != null).ToArray(),
+			"the unified implementation exposes one initializer");
 
-			File.WriteAllText(Path.Combine(root, "hextech-runes-sponsor-pack-variants.manifest"), manifest);
-			Equal("0.111.0", SponsorLoader.PickVariant(root, libRoot, new Version(0, 112, 0))?.CompatTarget, "sponsor loader reads its own manifest");
-			Expect(SponsorLoader.PickVariant(root, libRoot, new Version(0, 107, 1)) == null, "host older than the minimum target: sponsor loader stops instead of loading 0.111.0");
-		}
-		finally
-		{
-			if (Directory.Exists(root))
-			{
-				Directory.Delete(root, recursive: true);
-			}
-		}
+		Equal("res://HextechRunes/images/relics/starlightSparkleRune.png",
+			HextechAssets.GetRegisteredRelicIconPath(HextechRunesSponsorPack.ModInfo.Id, "STARLIGHT_SPARKLE_RUNE"),
+			"sponsor relic icons are in the main pack");
+		Equal("res://TestAddon/images/relics/testRune.png",
+			HextechAssets.GetRegisteredRelicIconPath("TestAddon", "TEST_RUNE"),
+			"external asset owners still address their own pack");
 	}
 
-	// 拓展包排在本体前面时登记等待回调，本体加载器初始化结束后公布结果并同步调用；拓展包加载器自己不公布。
-	// 只走不写日志的路径：加载器的 Log 在测试进程里会触碰 Godot 原生层。
 	[HextechTest]
-	private static void SponsorLoaderWaitsForMainLoaderResult()
+	private static void BundledSponsorRejectsLegacyLoaderInBothLoadOrders()
 	{
 		const string resultKey = "HextechRunes.Loader.Result";
 		const string waitersKey = "HextechRunes.Loader.Waiters";
-		object? savedResult = AppDomain.CurrentDomain.GetData(resultKey);
-		object? savedWaiters = AppDomain.CurrentDomain.GetData(waitersKey);
+		AppDomain domain = AppDomain.CurrentDomain;
+		object? savedResult = domain.GetData(resultKey);
+		object? savedWaiters = domain.GetData(waitersKey);
 		try
 		{
-			AppDomain.CurrentDomain.SetData(resultKey, null);
-			AppDomain.CurrentDomain.SetData(waitersKey, null);
-			// 测试进程已加载本体程序集：不公布结果的旧版本体加载器按已初始化处理。
-			Equal(SponsorLoader.RequiredLoaderResult.Ready, SponsorLoader.GetRequiredLoaderResult(), "legacy main loader with its assembly loaded");
-
 			List<bool> calls = [];
-			SponsorLoader.AddMainLoaderWaiter(calls.Add);
-			SponsorLoader.AddMainLoaderWaiter(calls.Add);
-			SponsorLoader.PublishMainLoaderResult(ready: true);
-			Expect(calls.Count == 0 && AppDomain.CurrentDomain.GetData(resultKey) == null, "the sponsor loader never publishes a result");
+			domain.SetData(resultKey, null);
+			domain.SetData(waitersKey, (Action<bool>)calls.Add);
+			MainLoader.DisableLegacySponsorLoader();
+			MainLoader.DisableLegacySponsorLoader();
 
-			MainLoader.PublishMainLoaderResult(ready: true);
-			Expect(calls.Count == 2 && calls.All(static ready => ready), "every waiter hears that the main mod initialized");
-			Expect(AppDomain.CurrentDomain.GetData(waitersKey) == null, "waiters are called once");
-			Equal(SponsorLoader.RequiredLoaderResult.Ready, SponsorLoader.GetRequiredLoaderResult(), "after the main mod initialized");
-
-			SponsorLoader.AddMainLoaderWaiter(calls.Add);
-			MainLoader.PublishMainLoaderResult(ready: false);
-			Expect(calls.Count == 3 && !calls[2], "a waiter hears that the main mod failed");
-			Equal(SponsorLoader.RequiredLoaderResult.Failed, SponsorLoader.GetRequiredLoaderResult(), "after the main mod failed");
+			SequenceEqual(new[] { false }, calls.ToArray(), "an early legacy loader is rejected once");
+			Expect(domain.GetData(waitersKey) == null, "waiters are cleared before notification");
+			Expect(domain.GetData(resultKey) is false, "a later legacy loader sees the same rejection");
 		}
 		finally
 		{
-			AppDomain.CurrentDomain.SetData(resultKey, savedResult);
-			AppDomain.CurrentDomain.SetData(waitersKey, savedWaiters);
+			domain.SetData(resultKey, savedResult);
+			domain.SetData(waitersKey, savedWaiters);
 		}
 	}
 
-	// 稳定哈希的历史结果必须逐位不变(神迹事件、附魔大师的存档与联机两端都依赖它)。golden 值由已删除的
 	// 拓展包 SponsorStableRandom(0.9.x 起在用)实际算出并核对过,算法:FNV-1a(64) over seed|act:|floor:|("|" + salt)... + MurmurHash3 终混。
 	[HextechTest]
 	private static void StableIndexMatchesGoldenValuesAndRejectsEmptyPool()
@@ -253,7 +224,7 @@ internal static partial class Program
 	{
 		List<string> problems = [];
 		HashSet<string> ids = new(StringComparer.Ordinal);
-		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes())
+		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes().Where(SponsorPatcher.Owns))
 		{
 			SponsorPatchAttribute? meta = type.GetCustomAttribute<SponsorPatchAttribute>();
 			bool hasHarmonyTarget = HarmonyMethodExtensions.GetFromType(type).Count > 0;
@@ -292,7 +263,7 @@ internal static partial class Program
 			}
 		}
 
-		Expect(ids.Count > 0, "sponsor pack declares patches");
+		Equal(5, ids.Count, "all bundled sponsor patch classes are recognized");
 		Expect(problems.Count == 0, "sponsor patch declaration problems:\n  " + string.Join("\n  ", problems));
 	}
 }

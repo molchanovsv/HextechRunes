@@ -1,4 +1,12 @@
 {
   "UNIVERSAL_SPIRAL.title": "소용돌이",
-  "UNIVERSAL_SPIRAL.description": "이 카드는 [gold]반복[/gold]을 [blue]{Times}[/blue] 얻습니다."
+  "UNIVERSAL_SPIRAL.description": "이 카드는 [gold]반복[/gold]을 [blue]{Times}[/blue] 얻습니다.",
+  "EVOLUTION.title": "진화",
+  "EVOLUTION.description": "이 카드는 [gold]소멸[/gold]을 얻습니다. 공격 카드를 플레이한 후 피해량이 영구히 [blue]2[/blue] 증가합니다. 스킬 카드를 플레이한 후 방어도가 영구히 [blue]2[/blue] 증가합니다. 파워 카드를 플레이한 후 에너지 비용이 영구히 [blue]1[/blue] 감소합니다.",
+  "ENTROPY_INCREASE.title": "엔트로피 증가",
+  "ENTROPY_INCREASE.description": "다음에 카드를 얻은 후, 이 카드는 그 카드의 복사본으로 변화합니다.",
+  "ENTROPY_DECREASE.title": "엔트로피 감소",
+  "ENTROPY_DECREASE.description": "이 카드를 [blue]1[/blue]회 사용한 후, 이번 전투가 끝날 때 덱에서 제거합니다.",
+  "SPONSOR_COMPOSITE_ENCHANTMENT.title": "복합 인챈트",
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "이 카드는 여러 인챈트를 동시에 가지고 있습니다. 각 효과는 아래의 인챈트 설명을 확인하세요."
 }

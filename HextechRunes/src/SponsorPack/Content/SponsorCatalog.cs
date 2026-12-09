@@ -113,7 +113,7 @@ internal static class SponsorCatalog
 
 		foreach ((Type enchantment, string iconFile) in EnchantmentIcons)
 		{
-			Register("enchantment icon", enchantment, failed, () => HextechRunesApi.RegisterEnchantmentIcon(enchantment, $"res://{ModInfo.Id}/images/enchantments/{iconFile}"));
+			Register("enchantment icon", enchantment, failed, () => HextechRunesApi.RegisterEnchantmentIcon(enchantment, ModInfo.AssetRoot + $"images/enchantments/{iconFile}"));
 		}
 
 		foreach (Type relic in EventRelics)

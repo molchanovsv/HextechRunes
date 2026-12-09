@@ -45,3 +45,5 @@ src/Runes/SendThemInRune.cs | SendThemInRune
 src/Runes/SingularityAIRune.cs | SingularityAIRune
 src/Runes/TezcatarasMercyRune.cs | TezcatarasMercyRune
 src/Runes/TransmuteRuneBase.cs | TransmuteRuneBase
+src/SponsorPack/Features/Believer/MiracleEvent.cs | MiracleEvent
+src/SponsorPack/Features/EnchantmentMaster/EnchantmentMasterRune.cs | EnchantmentMasterRune

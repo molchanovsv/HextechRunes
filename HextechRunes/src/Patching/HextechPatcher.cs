@@ -38,6 +38,11 @@ internal static class HextechPatcher
 	{
 		foreach (Type type in AccessTools.GetTypesFromAssembly(assembly))
 		{
+			if (HextechRunesSponsorPack.SponsorPatcher.Owns(type))
+			{
+				continue;
+			}
+
 			HextechPatchAttribute? meta = type.GetCustomAttribute<HextechPatchAttribute>();
 			bool hasHarmonyAttributes = HarmonyMethodExtensions.GetFromType(type).Any();
 			if (hasHarmonyAttributes && meta == null)

@@ -1,12 +1,12 @@
 <Project>
   <!--
-    本体、拓展包与测试三个"按游戏版本出变体"的工程共用的版本符号、目标校验与游戏引用。
+    本体和测试两个"按游戏版本出变体"的工程共用的版本符号、目标校验与游戏引用。
     MSBuild 会把本文件自动导入仓库内所有工程,所以全部内容以 HextechUsesVariantTargets=true 为前提:
     只有显式声明它的工程才会被套用;加载器(固定对最低目标 0.111.0 编译)、mplab 驱动等工程不受影响。
 
     声明方需在自己的 PropertyGroup 里设置:
       HextechUsesVariantTargets = true
-      HextechVariantTarget      = 本工程的目标版本(三个工程都取 HextechSts2Target)
+      HextechVariantTarget      = 本工程的目标版本(两个工程都取 HextechSts2Target)
       HextechGameRefsPrivate    = 是否把游戏程序集复制到输出(测试进程要 true,模组要 false;默认 false)
   -->
 

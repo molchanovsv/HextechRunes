@@ -5,7 +5,7 @@ namespace HextechRunesSponsorPack;
 
 /// <summary>
 /// 属性式补丁的统一应用入口。约定与本体 <c>HextechPatcher</c> 对齐(元数据自描述、逐类应用、逐条汇报、Optional 降级、
-/// 失败按功能归因),但实现独立:本体那份是 internal,还带符文可用性登记与冲突自报,公开它会把大量内部类型拖进 API 面。
+/// 失败按功能归因)。拓展内容保留原来的 Harmony owner 与诊断,在合并的程序集中只扫描自身命名空间。
 /// 先后关系须显式声明 Harmony 顺序约束,不依赖类型枚举顺序;声明约束由测试 SponsorPatchDeclarationsAreCompleteAndSkipPrefixesYield 守护。
 /// </summary>
 internal static class SponsorPatcher
@@ -19,10 +19,12 @@ internal static class SponsorPatcher
 	/// <summary>非 Optional 且未能应用的补丁类数量;入口据此判断初始化是否真正成功。</summary>
 	internal static int RequiredFailureCount => Results.Count(static result => !result.Applied && !result.Optional);
 
-	/// <summary>应用 <paramref name="assembly"/> 里带 <c>[HarmonyPatch]</c> 的补丁类，逐类经 Harmony 类处理器安装。</summary>
+	internal static bool Owns(Type type) => type.Namespace == typeof(SponsorPatcher).Namespace;
+
+	/// <summary>只应用本组件的 <c>[HarmonyPatch]</c> 类，逐类经 Harmony 类处理器安装。</summary>
 	internal static void ApplyAll(Harmony harmony, Assembly assembly)
 	{
-		foreach (Type type in AccessTools.GetTypesFromAssembly(assembly))
+		foreach (Type type in AccessTools.GetTypesFromAssembly(assembly).Where(Owns))
 		{
 			SponsorPatchAttribute? meta = type.GetCustomAttribute<SponsorPatchAttribute>();
 			if (!HarmonyMethodExtensions.GetFromType(type).Any())

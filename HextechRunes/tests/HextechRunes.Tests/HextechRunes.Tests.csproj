@@ -17,9 +17,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/HextechRunes.csproj" />
     <ProjectReference Include="../../loader/HextechRunes.Loader.csproj" />
-    <ProjectReference Include="../../../HextechRunesSponsorPack/src/HextechRunesSponsorPack.csproj"
-                      AdditionalProperties="HextechSts2Target=$(HextechSts2Target);GameDataDir=$(GameDataDir)" />
-    <ProjectReference Include="../../../HextechRunesSponsorPack/loader/HextechRunesSponsorPack.Loader.csproj" />
   </ItemGroup>
 
   <ItemGroup>

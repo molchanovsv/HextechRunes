@@ -6,5 +6,7 @@
   "HEXTECH_UPDATE_AVAILABLE": "Ya está disponible ARAM: Caos {Latest} (versión actual: {Current})",
   "HEXTECH_UPDATE_LATEST": "ARAM: Caos está actualizado ({Current})",
   "HEXTECH_MOD_NAME": "ARAM: Caos",
-  "HEXTECH_MOD_DESCRIPTION": "Al comienzo de cada acto, elige una runa hextech para transformar tu mazo; los enemigos de ese acto también obtienen un hex enemigo de la misma rareza. Incluye además forjadores de atributo, hextech exclusivos de cada personaje y cartas nuevas. Compatible con el modo cooperativo; ajusta las reglas en «Configuración de runas hextech» del menú principal."
+  "HEXTECH_MOD_DESCRIPTION": "Al comienzo de cada acto, elige una runa hextech para transformar tu mazo; los enemigos de ese acto también obtienen un hex enemigo de la misma rareza. Incluye además forjadores de atributo, hextech exclusivos de cada personaje y cartas nuevas. Compatible con el modo cooperativo; ajusta las reglas en «Configuración de runas hextech» del menú principal.",
+  "HEXTECH_SPONSOR_MOD_NAME": "ARAM: Caos: Paquete de patrocinadores",
+  "HEXTECH_SPONSOR_MOD_DESCRIPTION": "Añade a ARAM: Caos contenido más singular creado por patrocinadores, con runas hextech adicionales, forjadores, encantamientos y un evento. Requiere tener activado también el mod principal ARAM: Caos."
 }

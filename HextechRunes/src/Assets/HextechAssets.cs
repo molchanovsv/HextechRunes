@@ -174,7 +174,7 @@ internal static class HextechAssets
 		{
 			ModelId id = relic.CanonicalId();
 			string assetModId = HextechExternalContentRegistry.GetAssetModId(id) ?? ModInfo.Id;
-			return $"res://{assetModId}/images/relics/{ToImageFileStem(id.Entry)}.png";
+			return GetRegisteredRelicIconPath(assetModId, id.Entry);
 		}
 
 		if (HextechCatalog.TryGetForgeRarity(relic, out HextechRarityTier forgeRarity))
@@ -188,6 +188,13 @@ internal static class HextechAssets
 		}
 
 		return null;
+	}
+
+	internal static string GetRegisteredRelicIconPath(string assetModId, string modelEntry)
+	{
+		// 合并的拓展内容保留配置分组标识，贴图由本体 PCK 提供。
+		string assetRoot = assetModId == HextechRunesSponsorPack.ModInfo.Id ? ModInfo.Id : assetModId;
+		return $"res://{assetRoot}/images/relics/{ToImageFileStem(modelEntry)}.png";
 	}
 
 	public static string GetForgeIconPath(HextechRarityTier rarity)

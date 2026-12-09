@@ -1001,6 +1001,18 @@
     "enchantments:STEADY.title": "稳定",
     "static_hover_tips:ARROW.title": "箭矢",
     "static_hover_tips:TAROT.title": "塔罗牌",
-    "static_hover_tips:TRANSFORM.title": "变化"
+    "static_hover_tips:TRANSFORM.title": "变化",
+    "relics:BLACK_STAR.title": "黑星",
+    "relics:WHITE_STAR.title": "白星",
+    "relics:LANTERN.title": "灯笼",
+    "relics:PAELS_CLAW.title": "佩尔之爪",
+    "relics:NUTRITIOUS_SOUP.title": "营养汤",
+    "relics:FENCING_MANUAL.title": "击剑指南",
+    "enchantments:IMBUED.title": "注能",
+    "enchantments:INSTINCT.title": "本能",
+    "enchantments:SHARP.title": "锋利",
+    "enchantments:NIMBLE.title": "灵巧",
+    "enchantments:CLONE.title": "克隆",
+    "enchantments:ROYALLY_APPROVED.title": "王室认证"
   }
 }

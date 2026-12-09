@@ -13,7 +13,7 @@ public sealed partial class GoldStarRelic : RelicModel, IHextechSharedCombatVict
 	private const int NormalMonsterMinGold = 10;
 	private const int NormalMonsterMaxGold = 20;
 	private const int CardRewardOptionCount = 3;
-	private const string RelicIconPath = "res://HextechRunesSponsorPack/images/relics/goldStarRelic.png";
+	private const string RelicIconPath = ModInfo.AssetRoot + "images/relics/goldStarRelic.png";
 
 	public sealed override RelicRarity Rarity => RelicRarity.Event;
 

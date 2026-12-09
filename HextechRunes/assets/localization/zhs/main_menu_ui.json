@@ -6,5 +6,7 @@
   "HEXTECH_UPDATE_AVAILABLE": "海克斯大乱斗模组有新版{Latest}，当前版本为{Current}",
   "HEXTECH_UPDATE_LATEST": "海克斯大乱斗模组为最新版{Current}",
   "HEXTECH_MOD_NAME": "海克斯大乱斗",
-  "HEXTECH_MOD_DESCRIPTION": "每层开始时选择一个海克斯符文来改造构筑，同层敌人也会获得同稀有度的敌方海克斯。另有属性锻造器、角色专属海克斯与新卡牌。支持多人模式，可在主菜单的“海克斯符文配置”中调整规则。"
+  "HEXTECH_MOD_DESCRIPTION": "每层开始时选择一个海克斯符文来改造构筑，同层敌人也会获得同稀有度的敌方海克斯。另有属性锻造器、角色专属海克斯与新卡牌。支持多人模式，可在主菜单的“海克斯符文配置”中调整规则。",
+  "HEXTECH_SPONSOR_MOD_NAME": "海克斯大乱斗：额外拓展包",
+  "HEXTECH_SPONSOR_MOD_DESCRIPTION": "为海克斯大乱斗加入一批风格更独立的赞助者内容，包括额外的海克斯符文、锻造器、附魔与事件。需要同时启用海克斯大乱斗本体。"
 }

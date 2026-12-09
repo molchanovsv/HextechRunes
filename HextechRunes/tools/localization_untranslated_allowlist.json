@@ -1,5 +1,5 @@
 {
-  "description": "validate_hextech_content.py 的“非 eng 值与 eng 完全相同”豁免表。只收品牌名、专有名词、目标语言里本就同形的词，以及原版该语言缺译、游戏本身回退显示英文的原版名称；每条必须写理由。pack 为 HextechRunes 或 HextechRunesSponsorPack，table 为本地化文件名。",
+  "description": "validate_hextech_content.py 的“非 eng 值与 eng 完全相同”豁免表。只收品牌名、专有名词、目标语言里本就同形的词，以及原版该语言缺译、游戏本身回退显示英文的原版名称；每条必须写理由。pack 为 HextechRunes，table 为本地化文件名。",
   "entries": [
     {
       "pack": "HextechRunes",
@@ -149,28 +149,28 @@
       "reason": "希腊字母名，西语写作 Omega，与英文同形。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "zhs",
       "table": "relics.json",
       "key": "COSPLAY_RUNE.title",
       "reason": "中文原名就是拉丁字母 COSPLAY；西语、葡语也通用这个外来词，其余语言为音译。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "esp",
       "table": "relics.json",
       "key": "COSPLAY_RUNE.title",
       "reason": "中文原名就是拉丁字母 COSPLAY；西语、葡语也通用这个外来词，其余语言为音译。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "spa",
       "table": "relics.json",
       "key": "COSPLAY_RUNE.title",
       "reason": "中文原名就是拉丁字母 COSPLAY；西语、葡语也通用这个外来词，其余语言为音译。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "ptb",
       "table": "relics.json",
       "key": "COSPLAY_RUNE.title",
@@ -345,28 +345,28 @@
       "reason": "法语本族词 Trio，与英文同形（同 ptb）。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "fra",
       "table": "events.json",
       "key": "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title",
       "reason": "法语本族词 Forge，与英文同形。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "fra",
       "table": "events.json",
       "key": "MIRACLE_EVENT.pages.CARD_TAKE.options.T3.title",
       "reason": "法语本族词且为原版稀有度官方译名 Rare，与英文同形。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "fra",
       "table": "events.json",
       "key": "MIRACLE_EVENT.title",
       "reason": "法语本族词 Miracle，与英文同形。"
     },
     {
-      "pack": "HextechRunesSponsorPack",
+      "pack": "HextechRunes",
       "language": "fra",
       "table": "relics.json",
       "key": "COSPLAY_RUNE.title",

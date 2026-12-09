@@ -57,7 +57,8 @@ internal static partial class Program
 	{
 		List<string> problems = [];
 		Dictionary<string, Type> idOwners = new(StringComparer.Ordinal);
-		foreach (Type type in typeof(ModEntry).Assembly.GetTypes())
+		foreach (Type type in typeof(ModEntry).Assembly.GetTypes()
+			.Where(static type => !HextechRunesSponsorPack.SponsorPatcher.Owns(type)))
 		{
 			HextechPatchAttribute? meta = type.GetCustomAttribute<HextechPatchAttribute>();
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);
@@ -170,7 +171,8 @@ internal static partial class Program
 	internal static string[] BuildPatchManifest()
 	{
 		List<string> lines = [];
-		foreach (Type type in typeof(ModEntry).Assembly.GetTypes())
+		foreach (Type type in typeof(ModEntry).Assembly.GetTypes()
+			.Where(static type => !HextechRunesSponsorPack.SponsorPatcher.Owns(type)))
 		{
 			HextechPatchAttribute? meta = type.GetCustomAttribute<HextechPatchAttribute>();
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);

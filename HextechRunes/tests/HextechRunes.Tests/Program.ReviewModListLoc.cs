@@ -70,7 +70,8 @@ internal static partial class Program
 	{
 		string repoRoot = Path.GetFullPath(Path.Combine(FindTestsSourceDirectory(), "..", "..", ".."));
 		CheckModListLocFiles(Path.Combine(repoRoot, "HextechRunes", "assets"), "HextechRunes.json", "HextechRunes");
-		CheckModListLocFiles(Path.Combine(repoRoot, "HextechRunesSponsorPack", "assets"), "HextechRunesSponsorPack.json", "HextechRunesSponsorPack");
+		Expect(!File.Exists(Path.Combine(repoRoot, "HextechRunesSponsorPack", "assets", "HextechRunesSponsorPack.json")),
+			"bundled content has no separate game manifest");
 	}
 
 	private static void CheckModListLocFiles(string assetsRoot, string manifestFile, string expectedId)
@@ -84,7 +85,7 @@ internal static partial class Program
 			Expect(File.Exists(path), $"{path} should exist");
 			Dictionary<string, string> table = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))
 				?? throw new InvalidOperationException($"{path} is not a string table");
-			foreach (string key in new[] { nameKey, descriptionKey })
+			foreach (string key in new[] { nameKey, descriptionKey, HextechModListLocalizationHooks.SponsorNameKey, HextechModListLocalizationHooks.SponsorDescriptionKey })
 			{
 				Expect(table.TryGetValue(key, out string? value) && !string.IsNullOrWhiteSpace(value), $"{language}/main_menu_ui.json of {expectedId} should define {key}");
 			}

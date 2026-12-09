@@ -44,7 +44,7 @@ from validate_hextech_content import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SPONSOR = ROOT.parent / "HextechRunesSponsorPack"
+SPONSOR = ROOT / "src" / "SponsorPack"
 
 TAGS_TXT = ROOT / "hextech_rune_tags.txt"
 FLAVORS_TXT = ROOT / "hextech_relic_flavors.txt"
@@ -199,26 +199,19 @@ def sponsor_table(sponsor_src: str, name: str) -> str:
 
 
 class Loc:
-    """本体+拓展包 zhs relics.json;类名按字段做 casefold 反查。"""
+    """合并后的 zhs relics.json;类名按字段做 casefold 反查。"""
 
     def __init__(self) -> None:
-        self.sources = [
-            json.loads(read(ROOT / "assets" / "localization" / "zhs" / "relics.json")),
-            json.loads(read(SPONSOR / "assets" / "localization" / "zhs" / "relics.json")),
-        ]
-        self.fold: dict[str, dict[str, tuple[dict, str]]] = {}
-        for loc in self.sources:
-            for key in loc:
-                stem, _, field = key.rpartition(".")
-                folded = stem.replace("_", "").casefold()
-                self.fold.setdefault(field, {}).setdefault(folded, (loc, stem))
+        self.relics = json.loads(read(ROOT / "assets" / "localization" / "zhs" / "relics.json"))
+        self.fold: dict[str, dict[str, str]] = {}
+        for key in self.relics:
+            stem, _, field = key.rpartition(".")
+            folded = stem.replace("_", "").casefold()
+            self.fold.setdefault(field, {}).setdefault(folded, stem)
 
     def get(self, class_name: str, field: str) -> str | None:
-        entry = self.fold.get(field, {}).get(class_name.replace("_", "").casefold())
-        if entry is None:
-            return None
-        loc, stem = entry
-        return loc.get(f"{stem}.{field}")
+        stem = self.fold.get(field, {}).get(class_name.replace("_", "").casefold())
+        return None if stem is None else self.relics.get(f"{stem}.{field}")
 
 
 class Truth:
@@ -233,7 +226,7 @@ class Truth:
             if key.startswith("HEXTECH_TAG.")
         }
         # 拓展包的注册在 SponsorCatalog 的只读表里(元组表,行序即注册序)。
-        sponsor_src = read(SPONSOR / "src" / "Content" / "SponsorCatalog.cs")
+        sponsor_src = read(SPONSOR / "Content" / "SponsorCatalog.cs")
         self.player = self._load_player_runes(sponsor_src)
         self.monster = self._load_monster_hexes()
         self.forge = self._load_forges(sponsor_src)
@@ -326,7 +319,7 @@ class Truth:
         if "{" not in text:
             return strip_markup(text)
         if not hasattr(self, "_class_sources"):
-            self._class_sources = class_sources((ROOT / "src", SPONSOR / "src"))
+            self._class_sources = class_sources((ROOT / "src",))
         source = self._class_sources.get(cls.replace("_", "").casefold(), "")
         values = canonical_values(source, self._base_sources(source))
         if cls == "FlyingKickRune":
