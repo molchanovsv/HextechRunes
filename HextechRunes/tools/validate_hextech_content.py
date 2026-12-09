@@ -441,7 +441,7 @@ def localization_label(pack: str, relative: str) -> str:
 
 
 def validate_localization_key_parity(errors: list[str], root: Path | None = None, pack: str = MOD_ID) -> None:
-    """9 语言逐文件键集一致性(以 eng 为基准):漏译键会静默回退,这里提前到构建期报出。"""
+    """逐语言、逐文件的键集一致性(以 eng 为基准):漏译键会静默回退,这里提前到构建期报出。"""
     root = LOCALIZATION if root is None else root
     baseline_dir = root / "eng"
     if not baseline_dir.exists():
@@ -584,9 +584,9 @@ def localization_format(text: str) -> tuple[set[str], Counter, list[str]]:
 
 
 def validate_localization_format_parity(errors: list[str], root: Path | None = None, pack: str = MOD_ID) -> None:
-    """十语逐键：占位符集合一致，BBCode 嵌套配平。"""
+    """逐语言校验占位符集合一致与 BBCode 嵌套配平。"""
     root = LOCALIZATION if root is None else root
-    languages = ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra")
+    languages = ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra", "ara")
     for language in languages:
         if not (root / language).is_dir():
             errors.append(localization_label(pack, f"required localization directory missing: {language}"))

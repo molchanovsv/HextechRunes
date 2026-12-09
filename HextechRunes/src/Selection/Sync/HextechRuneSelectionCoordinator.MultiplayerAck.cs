@@ -11,6 +11,8 @@ internal static partial class HextechRuneSelectionCoordinator
 		int choiceOrdinal,
 		CancellationToken cancellationToken)
 	{
+		cancellationToken.ThrowIfCancellationRequested();
+		ThrowIfSelectionTransactionInactive(runState, null, $"act-selection-applied act={actIndex} ordinal={choiceOrdinal}");
 		RunManager runManager = RunManager.Instance;
 		List<Task> pendingAcks = [];
 		foreach (Player player in runState.Players)

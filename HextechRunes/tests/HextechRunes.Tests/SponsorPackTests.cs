@@ -55,12 +55,16 @@ internal static partial class Program
 		iconPath.SetValue(sharp, "res://images/enchantments/sharp.png");
 		Expect(!RandomEnchantmentPool.IsExcluded(sharp), "an enchantment with a real icon must stay eligible");
 
-		// 本包附魔的图标经 HextechRunesApi.RegisterEnchantmentIcon 登记(只改 Icon 不改 IconPath),IconPath 恒为
-		// MissingIconPath,所以图标规则只能对非本包程序集生效,否则进化 / 熵增会被误排除。
-		// (真实 canonical 实例要 ModelDb + Godot 资源层,测试进程里造不出来;这里用未初始化实例复现同样的 IconPath 状态。)
-		EnchantmentModel evolution = (Evolution)RuntimeHelpers.GetUninitializedObject(typeof(Evolution));
-		iconPath.SetValue(evolution, EnchantmentModel.MissingIconPath);
-		Expect(!RandomEnchantmentPool.IsExcluded(evolution), "the sponsor pack's own enchantments must not be excluded by the icon rule");
+		// 显式保留原拓展包的两个随机候选,同一程序集里的通用螺旋仍遵循 IconPath 规则。
+		EnchantmentModel[] bundledEnchantments = [new Evolution(), new EntropyIncrease(), new UniversalSpiral()];
+		foreach (EnchantmentModel enchantment in bundledEnchantments)
+		{
+			iconPath.SetValue(enchantment, EnchantmentModel.MissingIconPath);
+		}
+
+		Expect(!RandomEnchantmentPool.IsExcluded(bundledEnchantments[0]), "Evolution should stay eligible with a fallback icon path");
+		Expect(!RandomEnchantmentPool.IsExcluded(bundledEnchantments[1]), "Entropy Increase should stay eligible with a fallback icon path");
+		Expect(RandomEnchantmentPool.IsExcluded(bundledEnchantments[2]), "bundling must not turn Universal Spiral into a random candidate");
 	}
 
 	// GetLegalEnchantments 只做「过 CanEnchant 的保序过滤」;池本身按 Id.Entry 的 Ordinal 顺序在 BuildPool 里排好。

@@ -246,8 +246,7 @@ internal static partial class HextechShopForgeHooks
 		{
 			if (TryGetRandomForgeShopRelic(entry, out RandomForgeShopRelic? shopRelic))
 			{
-				HextechForgeShopPriceHelper.RefreshRandomForgeShopRelic(shopRelic, shopRelic.Owner?.RunState as RunState);
-				result = HextechForgeShopPriceHelper.GetRandomForgeShopPriceFor(shopRelic.Owner?.RunState as RunState);
+				result = HextechForgeShopPriceHelper.RefreshRandomForgeShopRelic(shopRelic, shopRelic.Owner?.RunState as RunState);
 			}
 
 			result = ApplyEnemyHexMerchantBasePrice(runState, player, entry, result);

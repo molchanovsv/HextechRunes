@@ -5,6 +5,21 @@ namespace HextechRunes;
 // 四个页签的页面内容:数量页、符文池页、锻造页、杂项页。通用控件在 Widgets,样式在 Styles。
 internal static partial class HextechRuneConfigMenuHooks
 {
+	private static Control CreateConfigPage(
+		ConfigMenuContext context,
+		ConfigPage page,
+		List<RuneConfigLoadTarget> loadTargets)
+	{
+		return page switch
+		{
+			ConfigPage.Counts => CreateSelectionPage(context),
+			ConfigPage.RunePools => CreateRunePoolPage(context, loadTargets),
+			ConfigPage.Forges => CreateForgePoolPage(context, loadTargets),
+			ConfigPage.Details => CreateDetailsPage(context),
+			_ => throw new ArgumentOutOfRangeException(nameof(page))
+		};
+	}
+
 	private static Control CreateSelectionPage(ConfigMenuContext context)
 	{
 		PendingConfig pending = context.Pending;
@@ -108,7 +123,7 @@ internal static partial class HextechRuneConfigMenuHooks
 		return L($"HEXTECH_ENEMY_COUNT_ACT{actIndex + 1}");
 	}
 
-	private static Control CreateRunePoolPage(ConfigMenuContext context)
+	private static Control CreateRunePoolPage(ConfigMenuContext context, List<RuneConfigLoadTarget> loadTargets)
 	{
 		PendingConfig pending = context.Pending;
 		VBoxContainer page = CreatePageContainer(context.CompactLayout);
@@ -116,22 +131,17 @@ internal static partial class HextechRuneConfigMenuHooks
 		List<FilterableRarityCard> playerCards = [];
 		Control filterBar = CreatePlayerPoolFilterBar(context, playerCards);
 		page.AddChild(filterBar);
-		AddIconPoolEntries(context, page, context.PlayerEntries, pending.DisabledPlayerRuneIds, context.PlayerIconBindings, playerCards);
+		AddIconPoolEntries(context, page, context.PlayerEntries, pending.DisabledPlayerRuneIds, context.PlayerIconBindings, loadTargets, playerCards);
 		page.AddChild(CreatePoolGroupHeader(L("HEXTECH_ENEMY_POOL_TITLE"), context.CompactLayout));
-		AddIconPoolEntries(context, page, context.EnemyEntries, pending.DisabledMonsterHexIds, context.EnemyIconBindings);
+		AddIconPoolEntries(context, page, context.EnemyEntries, pending.DisabledMonsterHexIds, context.EnemyIconBindings, loadTargets);
 		return page;
 	}
 
-	private static Control CreateIconPoolPage(
-		ConfigMenuContext context,
-		IReadOnlyList<RuneConfigEntry> entries,
-		HashSet<string> pendingDisabledIds,
-		List<RuneIconBinding> bindings,
-		string title)
+	private static Control CreateForgePoolPage(ConfigMenuContext context, List<RuneConfigLoadTarget> loadTargets)
 	{
 		VBoxContainer page = CreatePageContainer(context.CompactLayout);
-		page.AddChild(CreatePoolGroupHeader(title, context.CompactLayout));
-		AddIconPoolEntries(context, page, entries, pendingDisabledIds, bindings);
+		page.AddChild(CreatePoolGroupHeader(L("HEXTECH_CONFIG_TAB_FORGES"), context.CompactLayout));
+		AddIconPoolEntries(context, page, context.ForgeEntries, context.Pending.DisabledForgeIds, context.ForgeIconBindings, loadTargets);
 		return page;
 	}
 
@@ -145,6 +155,7 @@ internal static partial class HextechRuneConfigMenuHooks
 		IReadOnlyList<RuneConfigEntry> entries,
 		HashSet<string> pendingDisabledIds,
 		List<RuneIconBinding> bindings,
+		List<RuneConfigLoadTarget> loadTargets,
 		List<FilterableRarityCard>? filterableCards = null)
 	{
 		bool compactLayout = context.CompactLayout;
@@ -171,7 +182,7 @@ internal static partial class HextechRuneConfigMenuHooks
 
 				VBoxContainer grid = CreateRuneGrid(compactLayout);
 				card.AddChild(grid);
-				grids.Add(new FilterableRuneGrid(grid, sourceHeader, AddRuneSlots(context, grid, sourceGroup, pendingDisabledIds, bindings)));
+				grids.Add(new FilterableRuneGrid(grid, sourceHeader, AddRuneSlots(context, grid, sourceGroup, pendingDisabledIds, bindings, loadTargets)));
 			}
 
 			filterableCards?.Add(new FilterableRarityCard(cardNode, grids));
@@ -183,7 +194,8 @@ internal static partial class HextechRuneConfigMenuHooks
 		VBoxContainer grid,
 		IEnumerable<RuneConfigEntry> entries,
 		HashSet<string> pendingDisabledIds,
-		List<RuneIconBinding> bindings)
+		List<RuneIconBinding> bindings,
+		List<RuneConfigLoadTarget> loadTargets)
 	{
 		List<(RuneConfigEntry Entry, CenterContainer Slot)> slots = [];
 		HBoxContainer? currentRow = null;
@@ -199,7 +211,7 @@ internal static partial class HextechRuneConfigMenuHooks
 			CenterContainer slot = CreateRuneSlot();
 			currentRow?.AddChild(slot);
 			slots.Add((entry, slot));
-			context.LoadTargets.Add(new RuneConfigLoadTarget(entry, slot, pendingDisabledIds, bindings));
+			loadTargets.Add(new RuneConfigLoadTarget(entry, slot, pendingDisabledIds, bindings));
 
 			column++;
 			if (column == RuneConfigColumns)

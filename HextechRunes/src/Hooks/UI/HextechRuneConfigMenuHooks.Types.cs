@@ -118,8 +118,6 @@ internal static partial class HextechRuneConfigMenuHooks
 
 		internal List<RuneIconBinding> ForgeIconBindings { get; } = [];
 
-		internal List<RuneConfigLoadTarget> LoadTargets { get; } = [];
-
 		internal List<Action> BadgeRefreshers { get; } = [];
 
 		internal ConfigPage SelectedPage { get; set; } = ConfigPage.Counts;
@@ -155,7 +153,6 @@ internal static partial class HextechRuneConfigMenuHooks
 	}
 
 	private sealed record RuneConfigOverlayState(
-		ConfigMenuContext Context,
 		Control InitialFocus,
 		IReadOnlyList<Button> TabButtons);
 }

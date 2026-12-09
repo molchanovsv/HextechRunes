@@ -19,7 +19,6 @@ internal static partial class HextechRuneConfigMenuHooks
 		overlay.InitialFocus = state.InitialFocus;
 		ConfigureHorizontalFocus(state.TabButtons);
 		WireControllerFocusScrolling(overlay);
-		TaskHelper.RunSafely(PopulateRuneIconsAsync(state.Context));
 		TaskHelper.RunSafely(AnimateOverlayInAsync(overlay));
 	}
 
@@ -137,53 +136,62 @@ internal static partial class HextechRuneConfigMenuHooks
 		description.HorizontalAlignment = HorizontalAlignment.Center;
 		content.AddChild(description);
 
-		Control[] pages =
-		[
-			CreateSelectionPage(context),
-			CreateRunePoolPage(context),
-			CreateIconPoolPage(context, context.ForgeEntries, context.Pending.DisabledForgeIds, context.ForgeIconBindings, L("HEXTECH_CONFIG_TAB_FORGES")),
-			CreateDetailsPage(context)
-		];
-
+		Control?[] pages = new Control?[Enum.GetValues<ConfigPage>().Length];
 		List<Button> tabButtons = [];
-		Action<ConfigPage>? updatePageActions = null;
+		ScrollContainer scroll = CreatePageHost(compactLayout, out VBoxContainer pageHost);
+		Control bottomBar = CreateBottomBar(context, out Action<ConfigPage> updatePageActions);
 		ConfigPage? previousPage = null;
 		void SelectPage(ConfigPage page)
 		{
+			int pageIndex = (int)page;
+			Control? pageNode = pages[pageIndex];
+			if (pageNode == null)
+			{
+				List<RuneConfigLoadTarget> loadTargets = [];
+				pageNode = CreateConfigPage(context, page, loadTargets);
+				pages[pageIndex] = pageNode;
+				pageHost.AddChild(pageNode);
+				if (overlay.IsInsideTree())
+				{
+					WireControllerFocusScrolling(pageNode);
+				}
+				if (loadTargets.Count > 0)
+				{
+					TaskHelper.RunSafely(PopulateRuneIconsAsync(context, pageNode, loadTargets));
+				}
+			}
+
 			bool changed = page != previousPage;
 			previousPage = page;
 			context.SelectedPage = page;
 			for (int i = 0; i < pages.Length; i++)
 			{
-				pages[i].Visible = i == (int)page;
+				if (pages[i] is Control builtPage)
+				{
+					builtPage.Visible = i == pageIndex;
+				}
 			}
 
-			if (changed)
+			if (changed && overlay.IsInsideTree())
 			{
-				AnimatePageIn(pages[(int)page]);
+				AnimatePageIn(pageNode);
 			}
 
-			UpdateTabButtonStates(tabButtons, (int)page, compactLayout);
-			AnimateTabIndicator(tabButtons, (int)page, changed);
+			UpdateTabButtonStates(tabButtons, pageIndex, compactLayout);
+			AnimateTabIndicator(tabButtons, pageIndex, changed);
 			UpdatePageDescription(description, page);
-			updatePageActions?.Invoke(page);
+			updatePageActions(page);
 			context.UpdateSummary();
 		}
 
 		content.AddChild(CreateTabBar(tabButtons, SelectPage, compactLayout));
 		overlay.CycleTab = delta => SelectPage((ConfigPage)((((int)context.SelectedPage + delta) % pages.Length + pages.Length) % pages.Length));
 
-		VBoxContainer pageHost = CreatePageHost(content, compactLayout);
-		content.AddChild(CreateBottomBar(context, out updatePageActions));
-		foreach (Control page in pages)
-		{
-			page.Visible = false;
-			pageHost.AddChild(page);
-		}
+		content.AddChild(scroll);
+		content.AddChild(bottomBar);
 
 		SelectPage(ConfigPage.Counts);
-		context.UpdateSummary();
-		state = new RuneConfigOverlayState(context, tabButtons[0], tabButtons);
+		state = new RuneConfigOverlayState(tabButtons[0], tabButtons);
 		return overlay;
 	}
 
@@ -317,7 +325,7 @@ internal static partial class HextechRuneConfigMenuHooks
 	}
 
 	/// <summary>页面滚动区:内宽钉在最宽的符文网格上,切页签时面板边框不跳动。</summary>
-	private static VBoxContainer CreatePageHost(VBoxContainer content, bool compactLayout)
+	private static ScrollContainer CreatePageHost(bool compactLayout, out VBoxContainer pages)
 	{
 		ScrollContainer scroll = new()
 		{
@@ -326,15 +334,14 @@ internal static partial class HextechRuneConfigMenuHooks
 			HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
 			MouseFilter = Control.MouseFilterEnum.Stop
 		};
-		VBoxContainer pages = new()
+		pages = new VBoxContainer
 		{
 			SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
 			CustomMinimumSize = new Vector2(GetRuneGridMinWidth(compactLayout), 0f)
 		};
 		pages.AddThemeConstantOverride("separation", compactLayout ? 12 : 16);
 		scroll.AddChild(pages);
-		content.AddChild(scroll);
-		return pages;
+		return scroll;
 	}
 
 	private static void RemoveExistingOverlay(Node root)

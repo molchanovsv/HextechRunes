@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace HextechRunes;
 
 internal sealed partial class HextechMayhemCombatTrackingState
@@ -87,11 +89,23 @@ internal sealed partial class HextechMayhemCombatTrackingState
 	// 我紧握(敌方)按每名玩家手动打出的牌数计数，满阈值失去 1 点能量；余数跨回合累积，只在战斗结束清空。
 	public readonly Dictionary<ulong, int> GripPlayerCardsPlayedThisCombat = new();
 	[CombatTrackingTransient]
-	public string? LastEnemyThresholdTriggerKey;
-	[CombatTrackingTransient]
 	public bool HandlingMonsterTormentorBurn;
 	[CombatTrackingTransient]
 	public bool HandlingServantMasterIllusion;
+
+	private static readonly object RecordedEnemyThresholdDamage = new();
+	private ConditionalWeakTable<DamageResult, object>? _enemyThresholdDamageResults;
+
+	internal bool TryRecordEnemyThresholdDamage(DamageResult result)
+	{
+		// 同一张牌的不同段可有相同伤害与剩余生命；只对原版的同一结果对象去重。
+		return (_enemyThresholdDamageResults ??= new()).TryAdd(result, RecordedEnemyThresholdDamage);
+	}
+
+	internal void ClearEnemyThresholdDamageResults()
+	{
+		_enemyThresholdDamageResults = null;
+	}
 
 	public void PreparePlayerSideTurnStart()
 	{

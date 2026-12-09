@@ -95,8 +95,8 @@ internal static partial class HextechRuneConfigMenuHooks
 		};
 	}
 
-	/// <summary>符文格子的图标分帧创建(每帧 <see cref="RuneConfigIconsPerFrame"/> 个),打开菜单不卡顿。</summary>
-	private static async Task PopulateRuneIconsAsync(ConfigMenuContext context)
+	/// <summary>仅为当前页分帧创建图标,切回时从已有进度继续。</summary>
+	private static async Task PopulateRuneIconsAsync(ConfigMenuContext context, Control page, IReadOnlyList<RuneConfigLoadTarget> targets)
 	{
 		Control overlay = context.Overlay;
 		if (!await HextechGodotAsync.AwaitProcessFrameAsync(overlay))
@@ -104,27 +104,28 @@ internal static partial class HextechRuneConfigMenuHooks
 			return;
 		}
 
-		int loadedThisFrame = 0;
-		foreach (RuneConfigLoadTarget target in context.LoadTargets)
+		int next = 0;
+		while (next < targets.Count)
 		{
-			if (!GodotObject.IsInstanceValid(overlay) || !overlay.IsInsideTree())
+			if (!GodotObject.IsInstanceValid(overlay) || !overlay.IsInsideTree() || overlay.HasMeta(ClosingMetaKey))
 			{
 				return;
 			}
 
-			RuneIconBinding binding = CreateRuneIcon(target.Entry, target.PendingDisabledIds, context.UpdateSummary);
-			target.Bindings.Add(binding);
-			target.Grid.AddChild(binding.Root);
-			WireControllerFocusScrolling(binding.Root);
-
-			loadedThisFrame++;
-			if (loadedThisFrame < RuneConfigIconsPerFrame)
+			if (page.Visible)
 			{
-				continue;
+				int batchEnd = Math.Min(next + RuneConfigIconsPerFrame, targets.Count);
+				while (next < batchEnd)
+				{
+					RuneConfigLoadTarget target = targets[next++];
+					RuneIconBinding binding = CreateRuneIcon(target.Entry, target.PendingDisabledIds, context.UpdateSummary);
+					target.Bindings.Add(binding);
+					target.Grid.AddChild(binding.Root);
+					WireControllerFocusScrolling(binding.Root);
+				}
 			}
 
-			loadedThisFrame = 0;
-			if (!await HextechGodotAsync.AwaitProcessFrameAsync(overlay))
+			if (next < targets.Count && !await HextechGodotAsync.AwaitProcessFrameAsync(overlay))
 			{
 				return;
 			}

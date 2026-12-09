@@ -29,12 +29,12 @@ class DeveloperToolTests(unittest.TestCase):
             (root / "src/Runes").mkdir(parents=True)
             snapshot = root / "titles.json"
             snapshot.write_text(json.dumps({"cards": {}, "powers": {"STRENGTH_POWER": "力量"},
-                "other_official_terms": {}}, ensure_ascii=False))
+                "other_official_terms": {}}, ensure_ascii=False), encoding="utf-8")
             text = {"SLAP_RUNE.description": "获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"}
-            for language in ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra"):
+            for language in ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra", "ara"):
                 directory = root / "localization" / language
                 directory.mkdir(parents=True)
-                (directory / "relics.json").write_text(json.dumps(text, ensure_ascii=False))
+                (directory / "relics.json").write_text(json.dumps(text, ensure_ascii=False), encoding="utf-8")
             with patch.object(validation, "SRC", root / "src"), \
                  patch.object(validation, "LOCALIZATION", root / "localization"), \
                  patch.object(validation, "OFFICIAL_ZHS_TITLES", snapshot):
@@ -43,7 +43,7 @@ class DeveloperToolTests(unittest.TestCase):
                 validation.validate_localization_format_parity(errors)
                 self.assertEqual(errors, [])
                 zhs = root / "localization/zhs/relics.json"
-                zhs.write_text(zhs.read_text().replace("力量", "力靓"))
+                zhs.write_text(zhs.read_text(encoding="utf-8").replace("力量", "力靓"), encoding="utf-8")
                 validation.validate_official_name_references(errors)
                 self.assertTrue(any("力靓" in error for error in errors))
                 (root / "localization/tha/relics.json").unlink()
@@ -134,7 +134,7 @@ class SecondCard : CardModel
             path.write_text(text, encoding="utf-8")
             [(changed, before, after)] = dev.localization_changes(root, "relics", "from", "to", None)
             self.assertEqual(changed, path)
-            self.assertEqual(path.read_text(), text)  # 默认预览不写入
+            self.assertEqual(path.read_text(encoding="utf-8"), text)  # 默认预览不写入
             self.assertIn('  "keep": "旧"', after)
             self.assertIn('  "to" : ', after)
             self.assertEqual(json.loads(after)["to"], json.loads(before)["from"])
@@ -206,7 +206,7 @@ class SecondCard : CardModel
             variants.append({"compatTarget": target, "directory": "lib/" + target,
                              "assembly": "HextechRunes.dll", "sha256": hashlib.sha256(payload).hexdigest()})
         (dist / packaging.MANIFEST).write_text(json.dumps({"schema": 1, "variants": variants}))
-        (dist / "更新日志.txt").write_text("不要收入包")
+        (dist / "更新日志.txt").write_text("不要收入包", encoding="utf-8")
         (dist / ".DS_Store").write_bytes(b"metadata")
         return dist
 

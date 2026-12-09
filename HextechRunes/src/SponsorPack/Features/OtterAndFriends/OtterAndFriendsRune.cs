@@ -18,7 +18,13 @@ public sealed class OtterAndFriendsRune : HextechRelicBase
 	private int _activeCycle = -1;
 	private bool _flashedThisRound;
 	private bool _addedBelieveInYouThisRound;
-	private readonly HashSet<ulong> _buffedPlayersThisRound = [];
+	private HashSet<ulong> _buffedPlayersThisRound = [];
+
+	protected override void AfterCloned()
+	{
+		base.AfterCloned();
+		_buffedPlayersThisRound = new HashSet<ulong>(_buffedPlayersThisRound);
+	}
 
 	[SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
 	public int SavedCycleIndex

@@ -9,6 +9,7 @@ internal sealed class HextechActiveMonsterHexCache
 	private HashSet<MonsterHexKind>? _activeHexSet;
 	private HextechEnemyHexEffect[]? _activeEffects;
 	private int[]? _activeEffectOrders;
+	private HextechEnemyHexEffect[]? _activeHealEffects;
 	private int _actIndex = int.MinValue;
 	private bool _combatRecovery;
 	private int _version = int.MinValue;
@@ -34,6 +35,7 @@ internal sealed class HextechActiveMonsterHexCache
 		_activeHexSet = _activeHexes.ToHashSet();
 		_activeEffects = null;
 		_activeEffectOrders = null;
+		_activeHealEffects = null;
 		_actIndex = actIndex;
 		_combatRecovery = combatRecovery;
 		_version = version;
@@ -68,5 +70,17 @@ internal sealed class HextechActiveMonsterHexCache
 
 		orderIndexes = _activeEffectOrders;
 		return _activeEffects;
+	}
+
+	// 倍率按登记顺序，限制等后处理按 HealOrder 稳定排序；两者都取同一份生效效果。
+	internal HextechEnemyHexEffect[] GetHealEffects(
+		HextechMayhemModifier owner,
+		HextechMayhemActState actState,
+		int actIndex,
+		bool combatRecovery,
+		out HextechEnemyHexEffect[] activeEffects)
+	{
+		activeEffects = GetActiveEffects(owner, actState, actIndex, combatRecovery, out _);
+		return _activeHealEffects ??= activeEffects.OrderBy(static effect => effect.EnemyHealOrder).ToArray();
 	}
 }

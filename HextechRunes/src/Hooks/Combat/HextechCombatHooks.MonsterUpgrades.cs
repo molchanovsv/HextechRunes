@@ -269,6 +269,54 @@ internal static partial class HextechCombatHooks
 		}
 	}
 
+	internal readonly record struct MonsterUpgradeMoveIntents(
+		CeremonialBeastStrengthIntent? Strength,
+		ThievingHopperTheftIntent? Theft,
+		ChomperDazedIntent? Dazed,
+		PunchConstructArtifactIntent? Artifact,
+		MechaKnightBurnIntent? Burn,
+		AttackDefenseUnityBlockIntent? Block)
+	{
+		internal bool HasAny => Strength != null || Theft != null || Dazed != null
+			|| Artifact != null || Burn != null || Block != null;
+	}
+
+	internal static MonsterUpgradeMoveIntents CollectMonsterUpgradeMoveIntents(IReadOnlyList<AbstractIntent> intents)
+	{
+		CeremonialBeastStrengthIntent? strength = null;
+		ThievingHopperTheftIntent? theft = null;
+		ChomperDazedIntent? dazed = null;
+		PunchConstructArtifactIntent? artifact = null;
+		MechaKnightBurnIntent? burn = null;
+		AttackDefenseUnityBlockIntent? block = null;
+		for (int i = 0; i < intents.Count; i++)
+		{
+			switch (intents[i])
+			{
+				case CeremonialBeastStrengthIntent intent:
+					strength ??= intent;
+					break;
+				case ThievingHopperTheftIntent intent:
+					theft ??= intent;
+					break;
+				case ChomperDazedIntent intent:
+					dazed ??= intent;
+					break;
+				case PunchConstructArtifactIntent intent:
+					artifact ??= intent;
+					break;
+				case MechaKnightBurnIntent intent:
+					burn ??= intent;
+					break;
+				case AttackDefenseUnityBlockIntent intent:
+					block ??= intent;
+					break;
+			}
+		}
+
+		return new(strength, theft, dazed, artifact, burn, block);
+	}
+
 	[HarmonyPatch(typeof(MonsterModel), nameof(MonsterModel.RollMove), typeof(IEnumerable<Creature>))]
 	[HextechPatch("combat.monster-upgrades.roll-intents", "升级：仪式兽、升级：偷窃草蜢、升级：啃咬机、升级：拳击构装体、升级：机甲骑士、攻防一体")]
 	private static class MonsterUpgradeRollIntentsPatch
@@ -294,21 +342,27 @@ internal static partial class HextechCombatHooks
 		[HarmonyPrefix]
 		private static void Prefix(MoveState __instance, out int __state)
 		{
-			__state = __instance.Intents.OfType<AttackDefenseUnityBlockIntent>().FirstOrDefault()?.ResolveBlock() ?? 0;
+			IReadOnlyList<AbstractIntent> intents = __instance.Intents;
+			for (int i = 0; i < intents.Count; i++)
+			{
+				if (intents[i] is AttackDefenseUnityBlockIntent block)
+				{
+					__state = block.ResolveBlock();
+					return;
+				}
+			}
+
+			__state = 0;
 		}
 
 		[HarmonyPostfix]
 		private static void Postfix(MoveState __instance, ref Task __result, int __state)
 		{
-			CeremonialBeastStrengthIntent? strength = __instance.Intents.OfType<CeremonialBeastStrengthIntent>().FirstOrDefault();
-			ThievingHopperTheftIntent? theft = __instance.Intents.OfType<ThievingHopperTheftIntent>().FirstOrDefault();
-			ChomperDazedIntent? dazed = __instance.Intents.OfType<ChomperDazedIntent>().FirstOrDefault();
-			PunchConstructArtifactIntent? artifact = __instance.Intents.OfType<PunchConstructArtifactIntent>().FirstOrDefault();
-			MechaKnightBurnIntent? burn = __instance.Intents.OfType<MechaKnightBurnIntent>().FirstOrDefault();
-			AttackDefenseUnityBlockIntent? block = __instance.Intents.OfType<AttackDefenseUnityBlockIntent>().FirstOrDefault();
-			if (strength != null || theft != null || dazed != null || artifact != null || burn != null || block != null)
+			MonsterUpgradeMoveIntents intents = CollectMonsterUpgradeMoveIntents(__instance.Intents);
+			if (intents.HasAny)
 			{
-				__result = CompleteMonsterUpgradeMove(__result, strength, theft, dazed, artifact, burn, block, __state);
+				__result = CompleteMonsterUpgradeMove(
+					__result, intents.Strength, intents.Theft, intents.Dazed, intents.Artifact, intents.Burn, intents.Block, __state);
 			}
 		}
 	}

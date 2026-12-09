@@ -116,6 +116,7 @@ internal static partial class Program
 	[HextechTest]
 	private static void InteropDisplayLabelsAreFirstWriterWinsAndValidated()
 	{
+		Func<bool>? originalContentRegisteredOverride = HextechModelDbState.ContentRegisteredOverride;
 		Action[] restore =
 		[
 			CaptureStaticCollectionRestore(typeof(HextechExternalContentRegistry), "PlayerRuneRegistrations"),
@@ -129,6 +130,10 @@ internal static partial class Program
 		];
 		try
 		{
+			HextechModelDbState.ContentRegisteredOverride = static () => true;
+			CompatibilityInteropCharacterRune character = new();
+			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(character), "an unregistered character rune has no character label yet");
+
 			HextechExternalContentRegistry.RegisterPlayerRune(
 				new PlayerRuneRegistration(typeof(CompatibilityInteropStarterRune), HextechRarityTier.Silver),
 				"Compatibility.Interop");
@@ -142,12 +147,11 @@ internal static partial class Program
 					CharacterPool: PlayerRuneCharacterPool.Silent),
 				"Compatibility.Interop");
 			CompatibilityInteropStarterRune starter = new();
-			CompatibilityInteropCharacterRune character = new();
 
 			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(starter), "unlabelled external rune is generic");
 			// 外部模组可按自己的资源 ID 登记来源标签。
 			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(new CompatibilityInteropSponsorRune()), "the expansion pack's mod id alone gets no built-in label");
-			Equal("SILENT", HextechCatalog.GetPlayerRunePoolKey(character), "character runes default to the character label");
+			Equal("SILENT", HextechCatalog.GetPlayerRunePoolKey(character), "the pool label lookup observes a character rune registered after its first read");
 
 			HextechRunesInterop.SetPlayerRunePoolLabel(typeof(CompatibilityInteropStarterRune), " MY_MOD ");
 			HextechRunesInterop.SetPlayerRunePoolLabel(typeof(CompatibilityInteropStarterRune), "OTHER");
@@ -176,6 +180,7 @@ internal static partial class Program
 		}
 		finally
 		{
+			HextechModelDbState.ContentRegisteredOverride = originalContentRegisteredOverride;
 			foreach (Action action in restore.Reverse())
 			{
 				action();

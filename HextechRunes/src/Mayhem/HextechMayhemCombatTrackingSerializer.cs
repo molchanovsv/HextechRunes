@@ -32,6 +32,7 @@ internal static partial class HextechMayhemCombatTrackingSerializer
 
 	public static void Clear(HextechMayhemCombatTrackingState state)
 	{
+		state.ClearEnemyThresholdDamageResults();
 		foreach (CombatTrackingFieldBinding binding in PersistentFieldBindings)
 		{
 			ClearStateField(binding.StateField, state);

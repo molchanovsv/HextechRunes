@@ -32,9 +32,11 @@ internal static class HextechForgeShopPriceHelper
 		return HextechRunesApi.ApplyForgeShopPriceModifiers(state, price);
 	}
 
-	public static void RefreshRandomForgeShopRelic(RandomForgeShopRelic shopRelic, RunState? runState = null)
+	public static int RefreshRandomForgeShopRelic(RandomForgeShopRelic shopRelic, RunState? runState = null)
 	{
-		shopRelic.SetDisplayedPrice(GetRandomForgeShopPriceFor(runState));
+		int price = GetRandomForgeShopPriceFor(runState);
+		shopRelic.SetDisplayedPrice(price);
+		return price;
 	}
 
 	private static bool TryGetRandomForgeShopPrice(RunState? runState, out int price)

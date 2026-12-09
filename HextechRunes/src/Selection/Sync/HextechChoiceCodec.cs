@@ -21,6 +21,7 @@ internal static partial class HextechChoiceCodec
 	private const int ChoiceKindForgeSelection = 5;
 	private const int ChoiceKindRandomRuneGrant = 6;
 	private const int ChoiceKindRelicOptionSelection = 7;
+	private const int ChoiceKindActSelectionCheckpointSaved = 8;
 	private const int EnemyHexAdjustmentListVersion = -2;
 	private const int PlayerRuneConfigBitsetVersion = -4;
 	private const int LegacyRunConfigurationSnapshotVersion = -5;

@@ -80,6 +80,63 @@ internal static partial class Program
 		}
 	}
 
+	[HextechTest]
+	private static void ReviewSaveLoadRollbackCheckpointWaitsForTheRequestedWrite()
+	{
+		TaskCompletionSource write = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		Task confirmation = HextechRuneSelectionCoordinator.RequireCheckpointWriteSuccess(Task.CompletedTask, write.Task, savedDuringRequest: false);
+		Expect(!confirmation.IsCompleted, "the checkpoint waits for its own write after the outer save reports success");
+		write.SetResult();
+		confirmation.GetAwaiter().GetResult();
+
+		IOException fault = new("test write failed");
+		IOException reported = ExpectThrows<IOException>(
+			() => HextechRuneSelectionCoordinator.RequireCheckpointWriteSuccess(Task.CompletedTask, Task.FromException(fault), savedDuringRequest: false).GetAwaiter().GetResult(),
+			"an error caught by the outer save still fails the checkpoint");
+		Expect(ReferenceEquals(fault, reported), "the original write error is preserved");
+
+		HextechRuneSelectionCoordinator.RequireCheckpointWriteSuccess(Task.CompletedTask, null, savedDuringRequest: true).GetAwaiter().GetResult();
+		ExpectThrows<InvalidOperationException>(
+			() => HextechRuneSelectionCoordinator.RequireCheckpointWriteSuccess(Task.CompletedTask, null, savedDuringRequest: false).GetAwaiter().GetResult(),
+			"a skipped save or synchronous write failure does not confirm the checkpoint");
+	}
+
+	[HextechTest]
+	private static void ReviewSaveLoadRollbackPreviousSaveFailureDoesNotPreventCheckpointAttempt()
+	{
+		Task previousWrite = Task.FromException(new IOException("earlier autosave failed"));
+		HextechRuneSelectionCoordinator.WaitForPreviousRunWrite(previousWrite, CancellationToken.None).GetAwaiter().GetResult();
+
+		TaskCompletionSource pendingWrite = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		using CancellationTokenSource canceled = new();
+		Task wait = HextechRuneSelectionCoordinator.WaitForPreviousRunWrite(pendingWrite.Task, canceled.Token);
+		canceled.Cancel();
+		ExpectThrows<OperationCanceledException>(
+			() => wait.GetAwaiter().GetResult(),
+			"canceling the current transaction interrupts the wait for the previous save");
+	}
+
+	[HextechTest]
+	private static void ReviewSaveLoadRollbackConnectedHostRequiresAllChoiceParticipants()
+	{
+		Expect(HextechRuneSelectionCoordinator.HasAllChoiceParticipants(3, 3), "all original players are connected");
+		Expect(!HextechRuneSelectionCoordinator.HasAllChoiceParticipants(3, 2), "a connected host must stop waiting when a player leaves");
+		Expect(HextechRuneSelectionCoordinator.HasAllChoiceParticipants(2, null), "contexts without a lobby still use transport cancellation");
+	}
+
+	[HextechTest]
+	private static void ReviewSaveLoadRollbackMultiplayerCheckpointPrecedesRuneGrants()
+	{
+		string[] calls = GetCoordinatorAsyncCallNames("SelectRunesForAllPlayersMultiplayer");
+		int journal = Array.IndexOf(calls, "RecordRuneSelectionJournalSelection");
+		int checkpoint = Array.IndexOf(calls, "SynchronizeRuneSelectionCheckpoint");
+		int obtain = Array.IndexOf(calls, "ObtainResolvedRuneSelectionsAsync");
+		int applied = Array.IndexOf(calls, "SynchronizeActSelectionApplied");
+		Expect(journal >= 0 && checkpoint > journal, "the host checkpoint includes the selections already committed to the journal");
+		Expect(obtain > checkpoint, "runes are granted only after the host's checkpoint confirmation");
+		Expect(applied > obtain, "the original applied barrier still follows the grants");
+	}
+
 	private static EventRoom CreateBareEventRoom()
 	{
 		return (EventRoom)RuntimeHelpers.GetUninitializedObject(typeof(EventRoom));

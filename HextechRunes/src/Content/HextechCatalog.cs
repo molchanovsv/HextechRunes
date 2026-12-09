@@ -66,19 +66,8 @@ internal static partial class HextechCatalog
 			return externalPoolKey;
 		}
 
-		foreach (CharacterRunePool pool in CharacterRunePools)
-		{
-			foreach (Type runeType in pool.RuneTypes)
-			{
-				if (ModelDb.GetId(runeType) == id)
-				{
-					return pool.LocalizationKey;
-				}
-			}
-		}
-
 		// 没有角色限制或自定义池标签的符文归为"通用"。
-		return "GENERIC";
+		return ModelIdLookups.PlayerRunePoolKeyById.TryGetValue(id, out string? poolKey) ? poolKey : "GENERIC";
 	}
 
 	public static IReadOnlyList<Type> GetAllForgeTypes() => AllForgeTypes;

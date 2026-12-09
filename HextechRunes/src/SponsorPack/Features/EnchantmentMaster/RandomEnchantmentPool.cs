@@ -109,11 +109,10 @@ internal static class RandomEnchantmentPool
 	}
 
 	/// <summary>
-	/// 实例层面的排除规则 = 类型规则 + 「非本包附魔且没有图标」。
+	/// 实例层面的排除规则 = 类型规则 + 「没有图标的内部附魔」。
 	/// 没有 res://images/enchantments/&lt;id&gt;.png 的第三方附魔多半是模组内部用的伴随附魔;
-	/// 但本体 HextechRunesApi.RegisterEnchantmentIcon 只改 EnchantmentModel.Icon 不改 IconPath,
-	/// 本包自己的附魔(进化 / 熵增)都走那条 API,IconPath 仍是 MissingIconPath——
-	/// 所以图标规则不适用于本程序集,它们只受类型规则约束。
+	/// 进化和熵增有通过 Icon 提供的贴图,IconPath 仍是 MissingIconPath。显式保留这两个候选,
+	/// 避免合并程序集后把同样用 Icon 兜底的其他附魔(如通用螺旋)一起加入随机池。
 	/// </summary>
 	internal static bool IsExcluded(EnchantmentModel enchantment)
 	{
@@ -123,7 +122,7 @@ internal static class RandomEnchantmentPool
 			return true;
 		}
 
-		if (type.Assembly == typeof(RandomEnchantmentPool).Assembly)
+		if (enchantment is Evolution or EntropyIncrease)
 		{
 			return false;
 		}

@@ -28,8 +28,7 @@ internal static partial class HextechRuneSelectionCoordinator
 	private static readonly TimeSpan RemoteChoiceStillWaitingLogInterval = TimeSpan.FromSeconds(30);
 
 	/// <summary>
-	/// 等待远端玩家的指定 choiceId。与原版一样不设超时:只在本局结束、联机断开、shouldRemainActive 返回 false
-	/// 或取消时以 OperationCanceledException 退出;收到的载荷不满足 isExpected 时按协议失败处理。
+	/// 等待远端玩家的指定 choiceId，不设超时。事务取消时退出，所需玩家离开或收到无效载荷时按协议失败处理。
 	/// </summary>
 	internal static async Task<(PlayerChoiceResult Result, uint ChoiceId)> WaitForRemoteHextechChoice(
 		PlayerChoiceSynchronizer synchronizer,
@@ -167,6 +166,26 @@ internal static partial class HextechRuneSelectionCoordinator
 			throw new OperationCanceledException(
 				$"Multiplayer choice transaction is no longer active: {context}");
 		}
+		RequireConnectedChoiceParticipants(runState, context);
+	}
+
+	private static void RequireConnectedChoiceParticipants(RunState runState, string context)
+	{
+		if (!AreChoiceParticipantsConnected(runState))
+		{
+			throw CreateProtocolFailure(context, "A player disconnected during a multiplayer choice.");
+		}
+	}
+
+	private static bool AreChoiceParticipantsConnected(RunState runState)
+	{
+		// RunLobby 只包含在线的本局玩家，RunState 还保留已离开的玩家。
+		return HasAllChoiceParticipants(runState.Players.Count, RunManager.Instance.RunLobby?.Players.Count);
+	}
+
+	internal static bool HasAllChoiceParticipants(int runPlayerCount, int? connectedPlayerCount)
+	{
+		return connectedPlayerCount == null || connectedPlayerCount >= runPlayerCount;
 	}
 
 	private static async Task WaitForSelectionTransactionInterruptionAsync(
@@ -180,6 +199,7 @@ internal static partial class HextechRuneSelectionCoordinator
 		while (!cancellationToken.IsCancellationRequested
 			&& IsCurrentRun(runState)
 			&& HextechPlayerContextHelper.IsMultiplayerConnected()
+			&& AreChoiceParticipantsConnected(runState)
 			&& shouldRemainActive?.Invoke() != false)
 		{
 			if (DateTimeOffset.UtcNow >= nextStillWaitingLog)

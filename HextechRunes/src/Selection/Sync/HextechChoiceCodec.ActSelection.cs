@@ -120,6 +120,21 @@ internal static partial class HextechChoiceCodec
 		return PlayerChoiceResult.FromIndexes([ Magic, ChoiceKindActSelectionApplied, actIndex, choiceOrdinal, 1 ]);
 	}
 
+	internal static PlayerChoiceResult CreateActSelectionCheckpointSaved(int actIndex, int choiceOrdinal)
+	{
+		return PlayerChoiceResult.FromIndexes([ Magic, ChoiceKindActSelectionCheckpointSaved, actIndex, choiceOrdinal ]);
+	}
+
+	internal static bool TryDecodeActSelectionCheckpointSaved(PlayerChoiceResult result, int expectedActIndex, int expectedChoiceOrdinal)
+	{
+		return TryGetIndexPayload(result, out List<int> payload)
+			&& payload.Count == 4
+			&& payload[0] == Magic
+			&& payload[1] == ChoiceKindActSelectionCheckpointSaved
+			&& payload[2] == expectedActIndex
+			&& payload[3] == expectedChoiceOrdinal;
+	}
+
 	public static bool TryDecodeActSelectionApplied(PlayerChoiceResult result, int expectedActIndex, int expectedChoiceOrdinal)
 	{
 		return TryGetIndexPayload(result, out List<int> payload)

@@ -304,6 +304,17 @@ internal static partial class Program
 	}
 
 	[HextechTest]
+	private static void ActSelectionCheckpointAcknowledgesOnlyTheExpectedTransaction()
+	{
+		PlayerChoiceResult checkpoint = HextechChoiceCodec.CreateActSelectionCheckpointSaved(2, 3);
+		Expect(HextechChoiceCodec.TryDecodeActSelectionCheckpointSaved(checkpoint, 2, 3), "matching checkpoint acknowledgement should decode");
+		Expect(!HextechChoiceCodec.TryDecodeActSelectionCheckpointSaved(checkpoint, 1, 3), "a previous act does not unlock grants");
+		Expect(!HextechChoiceCodec.TryDecodeActSelectionCheckpointSaved(checkpoint, 2, 2), "a previous ordinal does not unlock grants");
+		Expect(!HextechChoiceCodec.TryDecodeActSelectionCheckpointSaved(HextechChoiceCodec.CreateActSelectionApplied(2, 3), 2, 3), "the post-grant acknowledgement does not unlock grants");
+		Expect(!HextechChoiceCodec.TryDecodeActSelectionApplied(checkpoint, 2, 3), "the checkpoint does not replace the post-grant acknowledgement");
+	}
+
+	[HextechTest]
 	private static void EnemyHexAdjustmentRoundTripKeepsAllSlots()
 	{
 		const int OperationToken = 112233;

@@ -51,6 +51,29 @@ internal static partial class Program
 			$"config menu should start async work through TaskHelper.RunSafely, found async void: {string.Join(", ", asyncVoid.Select(static method => method.DeclaringType?.Name + "." + method.Name))}");
 	}
 
+	[HextechTest]
+	private static void ConfigMenuCreatesPoolPagesAndIconsThroughTabSelection()
+	{
+		const BindingFlags methodFlags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+		Type hooks = typeof(HextechRuneConfigMenuHooks);
+		MethodInfo open = hooks.GetMethod("OpenOverlay", methodFlags)!;
+		MethodInfo create = hooks.GetMethod("CreateOverlay", methodFlags)!;
+		MethodInfo select = hooks.GetNestedTypes(BindingFlags.NonPublic)
+			.SelectMany(type => type.GetMethods(methodFlags))
+			.Single(static method => method.Name.Contains("<CreateOverlay>g__SelectPage|", StringComparison.Ordinal));
+
+		static IEnumerable<string> Calls(MethodInfo method) => PatchProcessor.GetOriginalInstructions(method)
+			.Select(static instruction => instruction.operand)
+			.OfType<MethodInfo>()
+			.Select(static called => called.Name);
+
+		string[] onOpen = Calls(open).Concat(Calls(create)).ToArray();
+		Expect(!onOpen.Contains("PopulateRuneIconsAsync"), "opening on Counts must not start icon loading");
+		Expect(!onOpen.Contains("CreateRunePoolPage") && !onOpen.Contains("CreateForgePoolPage"), "pool page trees must not be constructed eagerly");
+		string[] onSelect = Calls(select).ToArray();
+		Expect(onSelect.Contains("CreateConfigPage") && onSelect.Contains("PopulateRuneIconsAsync"), "tab selection must own page construction and icon loading");
+	}
+
 	/// <summary>灼烧每次结算的掉血取层数与百分比两者较大者(血条预测直接调用同一函数)。</summary>
 	[HextechTest]
 	private static void BurnHpLossTakesLargerOfStacksAndPercent()

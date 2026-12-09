@@ -1,4 +1,3 @@
-using MegaCrit.Sts2.Core.Saves;
 using static HextechRunes.HextechRunePoolBuilder;
 using static HextechRunes.HextechSelectionHelpers;
 
@@ -18,81 +17,80 @@ internal static partial class HextechRuneSelectionCoordinator
 		bool allowEnemyHexAdjustment,
 		HashSet<ulong> playersNotifiedNoOptions)
 	{
-		RunManager runManager = RunManager.Instance;
-		IReadOnlyList<MonsterHexKind> initialActiveMonsterHexes = HextechMonsterHexRoller.CombineActiveHexes(previousMonsterHexes, initialNewMonsterHexes);
-		PlayerChoiceSynchronizer synchronizer = RequirePlayerChoiceSynchronizer(runManager);
-
-		List<PendingRuneSelection> pendingSelections = [];
-		List<ResolvedRuneSelection> resolvedSelections = [];
-		bool localHasNoOptions = CollectRuneSelections(
-			runState,
-			modifier,
-			runManager,
-			synchronizer,
-			actIndex,
-			rarity,
-			choiceOrdinal,
-			playersNotifiedNoOptions,
-			pendingSelections,
-			resolvedSelections);
-
-		// 本轮开始：没有候选、已直接结算的玩家算作已完成。
-		HextechSelectionProgress.Reset(resolvedSelections.Select(static resolved => resolved.Player.NetId));
-
-		// 敌方调整由固定的权威玩家在自己的选择界面里完成;他本次没有候选(不会弹选择界面)时,
-		// 其余客户端会一直等他的调整结果,所以这种情况下本幕不开放敌方调整。各端对 pending 的判断一致。
-		Player? enemyHexAuthority = GetActRollAuthorityPlayer(runManager, runState);
-		EnemyHexAdjustmentSyncContext? enemyHexSync =
-			allowEnemyHexAdjustment
-			&& initialNewMonsterHexes.Count > 0
-			&& enemyHexAuthority != null
-			&& pendingSelections.Any(selection => selection.Player == enemyHexAuthority)
-				? CreateEnemyHexAdjustmentSyncContext(
-					synchronizer,
-					enemyHexAuthority,
-					actIndex,
-					initialNewMonsterHexes)
-				: null;
-
-		RuneSelectionResult[] selectedRelics = [];
 		List<HextechRuneSelectionScreen> blockingScreens = [];
+		EnemyHexAdjustmentSyncContext? enemyHexSync = null;
 		using CancellationTokenSource batchCancellation = new();
-		async Task<RuneSelectionResult> RunSelection(PendingRuneSelection selection)
-		{
-			try
-			{
-				return await SelectRuneMultiplayer(
-					modifier,
-					selection,
-					synchronizer,
-					actIndex,
-					choiceOrdinal,
-					monsterHexRelic,
-					CreateEnemyHexAdjustmentOptionsForSelection(
-						modifier,
-						runManager,
-						runState,
-						actIndex,
-						rarity,
-						initialActiveMonsterHexes,
-						initialNewMonsterHexes,
-						enemyHexSync,
-						selection,
-						batchCancellation.Token),
-					screen => CompleteLocalEnemyHexAdjustmentSync(runManager, enemyHexSync, screen),
-					blockingScreens.Add,
-					() => enemyHexSync?.RemoteReceiveTask,
-					batchCancellation.Token);
-			}
-			catch
-			{
-				batchCancellation.Cancel();
-				throw;
-			}
-		}
-
 		try
 		{
+			RunManager runManager = RunManager.Instance;
+			IReadOnlyList<MonsterHexKind> initialActiveMonsterHexes = HextechMonsterHexRoller.CombineActiveHexes(previousMonsterHexes, initialNewMonsterHexes);
+			PlayerChoiceSynchronizer synchronizer = RequirePlayerChoiceSynchronizer(runManager);
+			List<PendingRuneSelection> pendingSelections = [];
+			List<ResolvedRuneSelection> resolvedSelections = [];
+			bool localHasNoOptions = CollectRuneSelections(
+				runState,
+				modifier,
+				runManager,
+				synchronizer,
+				actIndex,
+				rarity,
+				choiceOrdinal,
+				playersNotifiedNoOptions,
+				pendingSelections,
+				resolvedSelections);
+
+			// 本轮开始：没有候选、已直接结算的玩家算作已完成。
+			HextechSelectionProgress.Reset(resolvedSelections.Select(static resolved => resolved.Player.NetId));
+
+			// 敌方调整由固定的权威玩家在自己的选择界面里完成;他本次没有候选(不会弹选择界面)时,
+			// 其余客户端会一直等他的调整结果,所以这种情况下本幕不开放敌方调整。各端对 pending 的判断一致。
+			Player? enemyHexAuthority = GetActRollAuthorityPlayer(runManager, runState);
+			enemyHexSync =
+				allowEnemyHexAdjustment
+				&& initialNewMonsterHexes.Count > 0
+				&& enemyHexAuthority != null
+				&& pendingSelections.Any(selection => selection.Player == enemyHexAuthority)
+					? CreateEnemyHexAdjustmentSyncContext(
+						synchronizer,
+						enemyHexAuthority,
+						actIndex,
+						initialNewMonsterHexes)
+					: null;
+
+			async Task<RuneSelectionResult> RunSelection(PendingRuneSelection selection)
+			{
+				try
+				{
+					return await SelectRuneMultiplayer(
+						modifier,
+						selection,
+						synchronizer,
+						actIndex,
+						choiceOrdinal,
+						monsterHexRelic,
+						CreateEnemyHexAdjustmentOptionsForSelection(
+							modifier,
+							runManager,
+							runState,
+							actIndex,
+							rarity,
+							initialActiveMonsterHexes,
+							initialNewMonsterHexes,
+							enemyHexSync,
+							selection,
+							batchCancellation.Token),
+						screen => CompleteLocalEnemyHexAdjustmentSync(runManager, enemyHexSync, screen),
+						blockingScreens.Add,
+						() => enemyHexSync?.RemoteReceiveTask,
+						batchCancellation.Token);
+				}
+				catch
+				{
+					batchCancellation.Cancel();
+					throw;
+				}
+			}
+
 			Task<RuneSelectionResult>[] selectionTasks = pendingSelections
 				.Select(RunSelection)
 				.ToArray();
@@ -101,11 +99,10 @@ internal static partial class HextechRuneSelectionCoordinator
 				? ShowNoRuneOptionsScreenAsync(batchCancellation.Token)
 				: Task.CompletedTask;
 			await Task.WhenAll(selectionTasks.Cast<Task>().Append(noOptionsScreen));
-			selectedRelics = selectionTasks.Select(static task => task.Result).ToArray();
 			for (int i = 0; i < pendingSelections.Count; i++)
 			{
 				PendingRuneSelection selection = pendingSelections[i];
-				RuneSelectionResult selectedResult = selectedRelics[i];
+				RuneSelectionResult selectedResult = selectionTasks[i].Result;
 				RelicModel selectedRelic = RequireCompletedSelection(
 					selectedResult.SelectedRelic,
 					$"multiplayer choice record act={actIndex} ordinal={choiceOrdinal} player={selection.Player.NetId}");
@@ -124,7 +121,7 @@ internal static partial class HextechRuneSelectionCoordinator
 				? HextechMonsterHexRoller.CombineActiveHexes(previousMonsterHexes, enemyHexSync.CurrentMonsterHexes)
 				: initialActiveMonsterHexes;
 			modifier.SetMonsterHexesForAct(actIndex, resolvedMonsterHexes);
-			await PersistRuneSelectionCheckpoint(runState, actIndex, choiceOrdinal);
+			await SynchronizeRuneSelectionCheckpoint(runState, synchronizer, actIndex, choiceOrdinal, batchCancellation.Token);
 
 			await ObtainResolvedRuneSelectionsAsync(runState, modifier, actIndex, choiceOrdinal, resolvedSelections);
 
@@ -137,20 +134,17 @@ internal static partial class HextechRuneSelectionCoordinator
 
 			return resolvedMonsterHexes;
 		}
-		catch (OperationCanceledException)
+		catch (OperationCanceledException) when (!IsCurrentRunInProgress(runState) || !HextechPlayerContextHelper.IsMultiplayerConnected())
 		{
-			batchCancellation.Cancel();
 			throw;
 		}
 		catch (HextechChoiceProtocolException)
 		{
 			// CreateProtocolFailure 已断开联机并记录原因。
-			batchCancellation.Cancel();
 			throw;
 		}
 		catch (Exception ex)
 		{
-			batchCancellation.Cancel();
 			string message =
 				$"Multiplayer rune selection transaction failed: act={actIndex} " +
 				$"ordinal={choiceOrdinal}";
@@ -342,38 +336,6 @@ internal static partial class HextechRuneSelectionCoordinator
 			ModelId actualId = relic.CanonicalId();
 			return actualId == expectedId;
 		});
-	}
-
-	private static async Task PersistRuneSelectionCheckpoint(
-		RunState runState,
-		int actIndex,
-		int choiceOrdinal)
-	{
-		try
-		{
-			if (!IsCurrentRun(runState) || !HextechPlayerContextHelper.IsMultiplayerConnected())
-			{
-				throw new OperationCanceledException(
-					$"RuneChoice checkpoint canceled because the multiplayer transaction is inactive: "
-					+ $"act={actIndex} ordinal={choiceOrdinal}");
-			}
-
-			// 先古结束后开始的选择要带上已完成的事件房，否则读这份检查点会把先古当新事件重开。
-			await SaveManager.Instance.SaveRun(SelectPreFinishedRoomForSave(runState.CurrentRoom), saveProgress: false);
-			HextechLog.Info(
-				"Mayhem", $"RuneChoice checkpoint saved: " +
-				$"act={actIndex} ordinal={choiceOrdinal}");
-		}
-		catch (OperationCanceledException)
-		{
-			throw;
-		}
-		catch (Exception ex)
-		{
-			throw new InvalidOperationException(
-				$"RuneChoice checkpoint save failed before relic obtain: act={actIndex} ordinal={choiceOrdinal}",
-				ex);
-		}
 	}
 
 	private static async Task DismissBlockingSelectionScreens(IEnumerable<HextechRuneSelectionScreen> screens)

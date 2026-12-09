@@ -11,7 +11,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import validate_hextech_content as validation
 
-LANGUAGES = ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra")
+LANGUAGES = ("zhs", "eng", "esp", "spa", "jpn", "kor", "ptb", "rus", "tha", "fra", "ara")
 
 
 def write_tables(root: Path, table: str, per_language: dict[str, dict[str, str]]) -> None:
@@ -76,6 +76,21 @@ class UntranslatedValueTests(unittest.TestCase):
 
 
 class UnifiedLocalizationTests(unittest.TestCase):
+    def test_arabic_placeholders_are_checked_against_the_current_effect(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            key = "HAND_OF_BARON_RUNE.description"
+            write_tables(root, "relics.json", {
+                "eng": {key: "[blue]{DamageReductionPercent}%[/blue] less damage"},
+                "zhs": {key: "受到伤害减少[blue]{DamageReductionPercent}%[/blue]"},
+                "ara": {key: "تقلّص [blue]{Shrink}[/blue]"},
+            })
+            errors: list[str] = []
+            validation.validate_localization_format_parity(errors, root)
+            self.assertEqual(len(errors), 1)
+            self.assertIn(f"ara/relics.json:{key}", errors[0])
+            self.assertIn("DamageReductionPercent", errors[0])
+
     def test_bundled_resources_share_the_runtime_localization_root(self):
         for language_dir in validation.LOCALIZATION.iterdir():
             if not language_dir.is_dir():

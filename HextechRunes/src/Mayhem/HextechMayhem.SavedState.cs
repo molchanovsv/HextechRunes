@@ -5,7 +5,15 @@ namespace HextechRunes;
 internal sealed partial class HextechMayhemModifier
 {
 	// 本局全部 Modifier 状态都在 _runContext；下面是各分部常用的转发，SavedProperty 经它们读写。
-	private readonly HextechMayhemRunContext _runContext = new();
+	private HextechMayhemRunContext _runContext = new();
+
+	protected override void AfterCloned()
+	{
+		base.AfterCloned();
+		// ToMutable 与 FromSerializable 都先浅拷贝规范模型；存档属性随后只填入实际存在的字段。
+		_runContext = new();
+		_lastPreventedDraw = null;
+	}
 
 	private HextechMayhemActState ActState => _runContext.ActState;
 

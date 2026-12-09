@@ -69,13 +69,17 @@ internal sealed partial class HextechMayhemModifier
 		}
 
 		HextechEnemyHexContext context = new(this);
-		HextechEnemyHexEffect[] activeEffects = HextechEnemyHexEffects.GetActive(this).ToArray();
-		decimal multiplier = HextechEnemyCoefficientHelper.CombineMultipliersByHex(
-			activeEffects.Select(effect => (
-				effect.Kind,
-				effect.ModifyEnemyHealMultiplicative(context, creature, amount))));
+		HextechEnemyHexEffect[] orderedHealEffects = ActiveMonsterHexCache.GetHealEffects(
+			this, ActState, GetCurrentStageIndex(), IsInCombatRoomForMonsterHexRecovery(), out HextechEnemyHexEffect[] activeEffects);
+		decimal multiplier = 1m;
+		foreach (HextechEnemyHexEffect effect in activeEffects)
+		{
+			multiplier = HextechEnemyCoefficientHelper.MultiplyDistinctHexMultiplier(
+				multiplier, effect.ModifyEnemyHealMultiplicative(context, creature, amount));
+		}
+
 		amount *= multiplier;
-		foreach (HextechEnemyHexEffect effect in activeEffects.OrderBy(static effect => effect.EnemyHealOrder))
+		foreach (HextechEnemyHexEffect effect in orderedHealEffects)
 		{
 			amount = effect.ModifyEnemyHealAmount(context, creature, amount);
 		}

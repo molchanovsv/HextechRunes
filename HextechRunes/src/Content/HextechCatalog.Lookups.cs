@@ -188,6 +188,7 @@ internal static partial class HextechCatalog
 			BuildPlayerRuneRarityById(),
 			BuildForgeRarityById(),
 			BuildPlayerRuneTagKeyById(),
+			BuildPlayerRunePoolKeyById(),
 			ToModelIdSet(PlayerRuneMetadata.TypesByFlag[PlayerRuneFlags.AttributeConversionExclusive]));
 	}
 
@@ -229,6 +230,20 @@ internal static partial class HextechCatalog
 		return byId;
 	}
 
+	private static IReadOnlyDictionary<ModelId, string> BuildPlayerRunePoolKeyById()
+	{
+		Dictionary<ModelId, string> byId = new();
+		foreach (CharacterRunePool pool in CharacterRunePools)
+		{
+			foreach (Type runeType in pool.RuneTypes)
+			{
+				byId.TryAdd(ModelDb.GetId(runeType), pool.LocalizationKey);
+			}
+		}
+
+		return byId;
+	}
+
 	private sealed record ModelIdLookupCache(
 		IReadOnlySet<ModelId> RuneIds,
 		IReadOnlySet<ModelId> ForgeIds,
@@ -237,5 +252,6 @@ internal static partial class HextechCatalog
 		IReadOnlyDictionary<ModelId, HextechRarityTier> PlayerRuneRarityById,
 		IReadOnlyDictionary<ModelId, HextechRarityTier> ForgeRarityById,
 		IReadOnlyDictionary<ModelId, string> PlayerRuneTagKeyById,
+		IReadOnlyDictionary<ModelId, string> PlayerRunePoolKeyById,
 		IReadOnlySet<ModelId> AttributeConversionExclusiveRuneIds);
 }
