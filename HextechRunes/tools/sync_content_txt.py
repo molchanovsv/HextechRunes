@@ -2,11 +2,11 @@
 """同步三个内容 txt 与注册表/本地化真值。
 
 真值来源:
-- 玩家符文: src/Content/HextechPlayerRuneRegistry.cs + 拓展包 SponsorCatalog.cs 的 PlayerRunes 表
+- 玩家符文: src/Content/HextechPlayerRuneRegistry.cs
 - 敌方海克斯: src/Content/HextechMonsterHexRegistry.cs
-- 锻造器: src/Content/HextechForgeRegistry.cs + 拓展包 SponsorCatalog.cs 的 Forges 表
-- 事件遗物: 拓展包 SponsorCatalog.cs 的 EventRelics 表
-- 标题/flavor/敌方描述: assets/localization/zhs/relics.json(本体+拓展包)
+- 锻造器: src/Content/HextechForgeRegistry.cs
+- 事件遗物: src/Content/HextechCustomModelRegistry.cs 的 EventRelicTypes 表
+- 标题/flavor/敌方描述: assets/localization/zhs/relics.json
 - 标签中文: assets/localization/zhs/relic_collection.json 的 HEXTECH_TAG.*
 
 目标文件与策略:
@@ -44,7 +44,6 @@ from validate_hextech_content import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SPONSOR = ROOT / "src" / "SponsorPack"
 
 TAGS_TXT = ROOT / "hextech_rune_tags.txt"
 FLAVORS_TXT = ROOT / "hextech_relic_flavors.txt"
@@ -70,9 +69,6 @@ TAG_SECTION_ORDER = [
     "[我方 / 愚者]",
 ]
 
-# 拓展包锻造器/新增拓展包符文条目在 flavors 属性锻造器区使用的后缀约定,
-# 与 summary 一致(仅用于新生成条目;既有条目文本由 JSON 决定)。
-SPONSOR_SUFFIX = "（赞助者拓展包）"
 
 
 def read(path: Path) -> str:
@@ -191,10 +187,10 @@ def canonical_values(source: str, inherited: tuple[str, ...] = ()) -> dict[str, 
 # 真值装载
 
 
-def sponsor_table(sponsor_src: str, name: str) -> str:
-    match = re.search(rf"{name}\s*=\s*\[(.*?)\];", sponsor_src, re.S)
+def registry_table(source: str, name: str) -> str:
+    match = re.search(rf"{re.escape(name)}(?:\s*\{{\s*get;\s*\}})?\s*=\s*\[(.*?)\];", source, re.S)
     if match is None:
-        raise SystemExit(f"SponsorCatalog.cs 里找不到 {name} 表,注册表结构变了,先更新本脚本。")
+        raise SystemExit(f"找不到 {name} 注册表,注册表结构变了,先更新本脚本。")
     return match.group(1)
 
 
@@ -225,16 +221,16 @@ class Truth:
             for key, value in tags_loc.items()
             if key.startswith("HEXTECH_TAG.")
         }
-        # 拓展包的注册在 SponsorCatalog 的只读表里(元组表,行序即注册序)。
-        sponsor_src = read(SPONSOR / "Content" / "SponsorCatalog.cs")
-        self.player = self._load_player_runes(sponsor_src)
+        self.player = self._load_player_runes()
         self.monster = self._load_monster_hexes()
-        self.forge = self._load_forges(sponsor_src)
-        # 事件遗物(排除选择界面用的 *ChoiceRelic:UI 伪遗物,不入清单)。
+        self.forge = self._load_forges()
+        models = read(ROOT / "src" / "Content" / "HextechCustomModelRegistry.cs")
+        # 先古遗物+的说明保留手工段；选项遗物不出现在公开列表。
         self.event_relics = [
             match.group(1)
-            for match in re.finditer(r"typeof\((\w+)\)", sponsor_table(sponsor_src, "EventRelics"))
+            for match in re.finditer(r"typeof\((\w+)\)", registry_table(models, "EventRelicTypes"))
             if not match.group(1).endswith("ChoiceRelic")
+            and not re.fullmatch(r"Hextech\w+Plus", match.group(1))
         ]
         # 卡牌(本体 cards.json 全部 .title)。
         cards = json.loads(read(ROOT / "assets" / "localization" / "zhs" / "cards.json"))
@@ -244,8 +240,8 @@ class Truth:
             self.cards.setdefault(stem, {})[field] = value
 
     @staticmethod
-    def _load_player_runes(sponsor_src: str) -> list[dict]:
-        """玩家符文(注册表顺序 = 真值顺序;本体在前,拓展包在后)。注册解析与 validate_hextech_content 共用。"""
+    def _load_player_runes() -> list[dict]:
+        """玩家符文按注册表顺序。注册解析与 validate_hextech_content 共用。"""
         registry = read(ROOT / "src" / "Content" / "HextechPlayerRuneRegistry.cs")
         player = [
             {
@@ -254,26 +250,11 @@ class Truth:
                 "pool": reg["character_pool"],
                 "tag_key": reg["tag_key"],
                 "disabled": "Disabled" in reg["flags"],
-                "source": "main",
             }
             for reg in extract_rune_registrations(registry)
             # Hidden 不进随机池、配置和图鉴，也不列进公开清单与计数。
             if "Hidden" not in reg["flags"]
         ]
-        for match in re.finditer(
-            r"\(\s*typeof\((\w+)\),\s*HextechRarityTier\.(\w+),\s*\"(\w+)\"\s*\)",
-            sponsor_table(sponsor_src, "PlayerRunes"),
-        ):
-            player.append(
-                {
-                    "class": match.group(1),
-                    "rarity": match.group(2),
-                    "pool": None,
-                    "tag_key": match.group(3),
-                    "disabled": False,
-                    "source": "sponsor",
-                }
-            )
         return player
 
     @staticmethod
@@ -293,8 +274,8 @@ class Truth:
         ]
 
     @staticmethod
-    def _load_forges(sponsor_src: str) -> list[dict]:
-        """锻造器(本体+拓展包);配置里默认禁用的类型按禁用处理。"""
+    def _load_forges() -> list[dict]:
+        """锻造器;配置里默认禁用的类型按禁用处理。"""
         forge_src = read(ROOT / "src" / "Content" / "HextechForgeRegistry.cs")
         migration_src = read(ROOT / "src" / "Config" / "HextechRuneConfiguration.Migration.cs")
         default_disabled_match = re.search(r"DefaultDisabledForgeTypes\s*=\s*\[(.*?)\]", migration_src, re.S)
@@ -303,15 +284,10 @@ class Truth:
             {
                 "class": reg["type"],
                 "rarity": reg["rarity"],
-                "source": "main",
                 "disabled": reg["type"] in default_disabled,
             }
             for reg in extract_forge_registrations(forge_src)
         ]
-        for match in re.finditer(
-            r"\(\s*typeof\((\w+)\),\s*HextechRarityTier\.(\w+)\s*\)", sponsor_table(sponsor_src, "Forges")
-        ):
-            forge.append({"class": match.group(1), "rarity": match.group(2), "source": "sponsor", "disabled": False})
         return forge
 
     def resolve_placeholders(self, cls: str, text: str) -> str:
@@ -596,23 +572,19 @@ def classify_leftover_flavors(
 
 
 def flavor_totals_line(truth: Truth) -> str:
-    forge_main = sum(1 for reg in truth.forge if reg["source"] == "main")
-    forge_sponsor = sum(1 for reg in truth.forge if reg["source"] == "sponsor")
     forge_by_rarity = {
         rarity: sum(1 for reg in truth.forge if reg["rarity"] == rarity)
         for rarity in ("Silver", "Gold", "Prismatic")
     }
     return (
         "总计：玩家海克斯 {} 个（可选 {} 个）；敌方海克斯 {} 个（可选 {} 个）；"
-        "属性锻造器 {} 个（本体 {} + 赞助者拓展包 {}；白银 {}、黄金 {}、棱彩 {}）；"
+        "属性锻造器 {} 个（白银 {}、黄金 {}、棱彩 {}）；"
         "商店锻造器 1 个。".format(
             len(truth.player),
             sum(1 for reg in truth.player if not reg["disabled"]),
             len(truth.monster),
             sum(1 for reg in truth.monster if not reg["disabled"]),
-            forge_main + forge_sponsor,
-            forge_main,
-            forge_sponsor,
+            len(truth.forge),
             forge_by_rarity["Silver"],
             forge_by_rarity["Gold"],
             forge_by_rarity["Prismatic"],
@@ -676,7 +648,6 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
                 "desc": truth.resolve_placeholders(
                     reg["class"], strip_markup(truth.loc.get(reg["class"], "description") or "")
                 ),
-                "suffix": SPONSOR_SUFFIX if reg["source"] == "sponsor" else "",
             }
         )
     for reg in truth.monster:
@@ -689,7 +660,6 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
                 "title": title,
                 "disabled": reg["disabled"],
                 "desc": truth.enemy_summary(reg["class"], reg["kind"]),
-                "suffix": "",
             }
         )
     for reg in truth.forge:
@@ -704,7 +674,6 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
                 "desc": truth.resolve_placeholders(
                     reg["class"], strip_markup(truth.loc.get(reg["class"], "description") or "")
                 ),
-                "suffix": SPONSOR_SUFFIX if reg["source"] == "sponsor" else "",
             }
         )
     for stem, fields in truth.cards.items():
@@ -714,7 +683,7 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
         desc = fields.get("hoverTip") or fields.get("description") or ""
         sections["卡牌"].append(
             {"rarity": None, "title": title, "disabled": False,
-             "desc": truth.resolve_placeholders(stem, desc), "suffix": ""}
+             "desc": truth.resolve_placeholders(stem, desc)}
         )
     for cls in truth.event_relics:
         title = truth.title(cls)
@@ -722,7 +691,7 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
             continue
         sections["事件遗物"].append(
             {"rarity": None, "title": title, "disabled": False,
-             "desc": truth.resolve_placeholders(cls, truth.loc.get(cls, "description") or ""), "suffix": ""}
+             "desc": truth.resolve_placeholders(cls, truth.loc.get(cls, "description") or "")}
         )
     return sections
 
@@ -861,7 +830,7 @@ class SummarySync:
             self.unknown_accepts.discard(anchor)
             prefix = "#" if entry["disabled"] and use_rarity else ""
             head = f"{prefix}{rarity}：" if use_rarity else ""
-            self.edits[i] = f"{head}{title}：{entry['desc']}{entry['suffix']}"
+            self.edits[i] = f"{head}{title}：{entry['desc']}"
             self.accepted.append(anchor)
 
     def find_rarity_drift(self, name: str, title: str, present: set[object]) -> dict | None:
@@ -905,7 +874,7 @@ class SummarySync:
             entry = miss["entry"]
             prefix = "#" if entry["disabled"] and miss["use_rarity"] else ""
             head = f"{prefix}{entry['rarity']}：" if miss["use_rarity"] else ""
-            desc = miss.get("move_desc", f"{entry['desc']}{entry['suffix']}")
+            desc = miss.get("move_desc", f"{entry['desc']}")
             self.inserts.setdefault(miss["pos"], []).append(f"{head}{entry['title']}：{desc}")
             self.added.append(miss["anchor"])
         if prune:

@@ -1,3 +1,5 @@
+using HextechRunesSponsorPack;
+
 namespace HextechRunes;
 
 internal static class HextechAssets
@@ -192,10 +194,16 @@ internal static class HextechAssets
 
 	internal static string GetRegisteredRelicIconPath(string assetModId, string modelEntry)
 	{
-		// 合并的拓展内容保留配置分组标识，贴图由本体 PCK 提供。
-		string assetRoot = assetModId == HextechRunesSponsorPack.ModInfo.Id ? ModInfo.Id : assetModId;
-		return $"res://{assetRoot}/images/relics/{ToImageFileStem(modelEntry)}.png";
+		return $"res://{assetModId}/images/relics/{ToImageFileStem(modelEntry)}.png";
 	}
+
+	internal static string? GetBuiltInEnchantmentIconPath(EnchantmentModel enchantment) => enchantment switch
+	{
+		Evolution => ImageRoot + "enchantments/evolution.png",
+		EntropyIncrease => ImageRoot + "enchantments/plus.png",
+		EntropyDecrease => ImageRoot + "enchantments/minus.png",
+		_ => null
+	};
 
 	public static string GetForgeIconPath(HextechRarityTier rarity)
 	{

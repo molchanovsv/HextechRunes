@@ -77,7 +77,7 @@ internal static partial class HextechCatalog
 			}
 		}
 
-		// 外部模组（包括额外拓展包）未用 SetPlayerRunePoolLabel 指定标签时归为"通用"。
+		// 没有角色限制或自定义池标签的符文归为"通用"。
 		return "GENERIC";
 	}
 

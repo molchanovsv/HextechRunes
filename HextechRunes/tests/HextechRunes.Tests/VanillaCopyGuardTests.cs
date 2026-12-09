@@ -70,9 +70,7 @@ internal static partial class Program
 	private static IEnumerable<MethodBase> EnumerateDeclaredGuardTargets()
 	{
 		const BindingFlags memberFlags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-		// 这个守卫在运行时只检查本体的 Harmony owner；拓展内容保留自己的补丁处理和目标校验。
-		foreach (Type type in typeof(ModEntry).Assembly.GetTypes()
-			.Where(static type => !HextechRunesSponsorPack.SponsorPatcher.Owns(type)))
+		foreach (Type type in typeof(ModEntry).Assembly.GetTypes())
 		{
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);
 			if (harmonyAttributes.Count == 0)

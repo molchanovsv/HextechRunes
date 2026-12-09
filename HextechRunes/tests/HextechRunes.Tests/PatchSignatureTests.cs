@@ -28,7 +28,6 @@ internal static partial class Program
 	}
 
 	// 逐个核对 assembly 里属性式补丁方法的注入参数，返回核对过的参数个数；问题追加到 problems，补丁 id 由 patchIdOf 给出。
-	// 本体与拓展包共用这一套规则（拓展包的入口见 SponsorPatchMethodSignaturesMatchTargets）。
 	private static int CollectPatchSignatureProblems(Assembly assembly, Func<Type, string?> patchIdOf, List<string> problems)
 	{
 		int checkedParameters = 0;

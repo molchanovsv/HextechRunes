@@ -164,5 +164,3 @@ HextechRunesSponsorPack.IntegratedStrategyEventsBridge._endlessKeyRelicType : Ty
 HextechRunesSponsorPack.IntegratedStrategyEventsBridge._finalChoraleType : Type
 HextechRunesSponsorPack.IntegratedStrategyEventsBridge._prophecyProjectionRelicType : Type
 HextechRunesSponsorPack.RandomEnchantmentPool.LoggedCanEnchantFailures : HashSet`1 [readonly]
-HextechRunesSponsorPack.SponsorCatalog.Requires : Dictionary`2 [readonly]
-HextechRunesSponsorPack.SponsorPatcher.Results : List`1 [readonly]

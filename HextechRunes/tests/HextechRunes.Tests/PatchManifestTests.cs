@@ -57,8 +57,7 @@ internal static partial class Program
 	{
 		List<string> problems = [];
 		Dictionary<string, Type> idOwners = new(StringComparer.Ordinal);
-		foreach (Type type in typeof(ModEntry).Assembly.GetTypes()
-			.Where(static type => !HextechRunesSponsorPack.SponsorPatcher.Owns(type)))
+		foreach (Type type in typeof(ModEntry).Assembly.GetTypes())
 		{
 			HextechPatchAttribute? meta = type.GetCustomAttribute<HextechPatchAttribute>();
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);
@@ -105,7 +104,7 @@ internal static partial class Program
 				problems.Add($"{name} ({meta.Id}): declares a target but no patch method");
 			}
 
-			// 跳过原方法的前缀让位给其他模组的同目标前缀:Priority.Low 或更低,与拓展包的同名规则一致。
+			// 跳过原方法的前缀让位给其他模组的同目标前缀:Priority.Low 或更低。
 			// 动态 Apply 的补丁不经过这里(敌方能力联机缩放的 Priority.First 是 architecture.md 里的已裁决例外)。
 			HarmonyMethod merged = HarmonyMethod.Merge(harmonyAttributes);
 			foreach (MethodInfo method in methods.Where(static method => method.GetCustomAttribute<HarmonyPrefix>() != null && method.ReturnType == typeof(bool)))
@@ -171,8 +170,7 @@ internal static partial class Program
 	internal static string[] BuildPatchManifest()
 	{
 		List<string> lines = [];
-		foreach (Type type in typeof(ModEntry).Assembly.GetTypes()
-			.Where(static type => !HextechRunesSponsorPack.SponsorPatcher.Owns(type)))
+		foreach (Type type in typeof(ModEntry).Assembly.GetTypes())
 		{
 			HextechPatchAttribute? meta = type.GetCustomAttribute<HextechPatchAttribute>();
 			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);

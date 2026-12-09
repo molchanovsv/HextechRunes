@@ -27,13 +27,13 @@ Platform/Hooks/Config/Localization/Telemetry
 - 私有成员访问集中经 `HextechHookReflection`，缺失成员会在启动摘要里列出。
 
 三道护栏（`tests/HextechRunes.Tests/`，每个编译目标各一份，用 `HEXTECH_WRITE_PATCH_MANIFEST=1` 重生成）：`patch_manifest.<target>.txt` 冻结补丁目标与优先级；`static_state_manifest.<target>.txt` 冻结可变静态字段清单（非 readonly 的静态字段，加上类型为可变集合的 `static readonly` 字段，行末标 `[readonly]`；数组、`IReadOnly*`、不可变与 Frozen 集合不算，判断规则见测试里的 `IsMutableCollectionType`），新增一行要说明它是进程级缓存还是对局状态、对局状态在哪重置；`tests/vanilla_copy_guard.<target>.txt` 冻结所有可跳过原方法的 bool 前缀目标、以及声明 `CopiesVanillaLogic` 的补丁目标的 IL 哈希（token 先解析成成员描述，Windows/macOS 各自编译的同版本程序集共用一张表），异步目标连同编译器生成的 `MoveNext` 一起冻结（入口只是启动状态机的桩，原版改动几乎都落在 `MoveNext`）。目标清单来自 0.111.0 的 `HEXTECH_DUMP_PATCHES` 导出，各版本的行由测试 `VanillaCopyGuardFreezesEntriesAndAsyncBodies` 在对应 sts2.dll 上补齐；该测试只追加缺失行，漂移行只报告不刷新。测试解析 0.111.0 表与本目标表里已有的键，并从本程序集的属性式补丁声明派生目标（带 `bool` 前缀或声明 `CopiesVanillaLogic` 的补丁类，按本目标编译出的 `[HarmonyPatch]` 签名解析），新增跳过型前缀漏登记时测试直接失败；`[HarmonyTargetMethod(s)]` 与动态 `Apply` 的目标不能静态派生，签名随版本变化时仍要先在本目标表里手工写入新键再补齐哈希。游戏更新后 headless 日志出现 `[VanillaCopyGuard] DRIFT` 或测试报漂移即需对照原版复核替换逻辑。
-`PatchMethodSignaturesMatchTargets`（`PatchSignatureTests.cs`）按 Harmony 的注入规则静态核对属性式补丁的 `__instance`、`__result`、`__state`、`___字段`、`__N` 与按名参数是否和目标签名匹配；用 `[HarmonyTargetMethod(s)]` 或动态 `Apply` 的补丁不在覆盖范围内，靠启动摘要兜底。拓展包的补丁由 `SponsorPatchMethodSignaturesMatchTargets`（同一套核对规则）与 `SponsorPatchDeclarationsResolveToRealTargets`（`SponsorPackTests.cs`）覆盖。
+`PatchMethodSignaturesMatchTargets`（`PatchSignatureTests.cs`）按 Harmony 的注入规则静态核对属性式补丁的 `__instance`、`__result`、`__state`、`___字段`、`__N` 与按名参数是否和目标签名匹配；用 `[HarmonyTargetMethod(s)]` 或动态 `Apply` 的补丁不在覆盖范围内，靠启动摘要兜底。已合并的拓展包补丁参与这些相同的检查。
 
 另有三份不分编译目标的清单（同在 `tests/HextechRunes.Tests/`），都不由 `HEXTECH_WRITE_PATCH_MANIFEST=1` 生成，漂移时人工核对后手改：
 
 - `random_generation_audit.txt`：冻结 `src/` 下命中生成入口（`CardFactory`/`RelicFactory`/`PotionFactory` 与本模组的稳定生成、随机发放符文/锻造器等辅助）的文件及其中全部类，由 `DeterminismAuditGuardTests.RandomGenerationClassesMatchReviewedManifest` 比对；新增或移除的行要先人工复核池过滤、固定候选与同步来源再写入。
 - `saved_property_manifest.txt`：冻结本体程序集全部 `[SavedProperty]` 属性名（含继承自原版基类的），这个集合决定联机 net-id 布局，由 `SavedPropertyManifestMatchesCheckedInList`（`Program.Metadata.cs`）比对；有意增删改名后按 `tools/run_tests.sh` 失败输出里的实际列表更新。
-- `sponsor_saved_property_manifest.txt`：同上，只收拓展包程序集自己声明的属性（继承自本体基类的归本体清单），由 `SponsorSavedPropertyManifestMatchesCheckedInList`（`Program.ReviewSponsorTools.cs`）比对，更新方式相同。
+- `sponsor_saved_property_manifest.txt`：同上，只收原拓展命名空间的模型自行声明的属性（继承自本体基类的归本体清单），由 `SponsorSavedPropertyManifestMatchesCheckedInList`（`Program.ReviewSponsorTools.cs`）比对，更新方式相同。
 
 ## 当前 Selection 分层
 
@@ -87,8 +87,8 @@ Platform/Hooks/Config/Localization/Telemetry
 
 ## 共享边界（2026-09 代码审查整理）
 
-- **加载器单源码**：`HextechRunes/loader/` 是两个包唯一的加载器源码，拓展包 loader 以链接方式编译并用 `HEXTECH_SPONSOR_LOADER` 保持命名空间；宿主版本已知却没有对应变体时两个包都停止加载并提示更新游戏：只有最新变体向后兼容更新的游戏，较旧的变体只服务同一小版本（0.111.x 用 0.111.0），没有目标的 0.112.x 不会套用更旧的变体；早于最低目标 0.111.0 的游戏（0.107、0.110 等）先被清单的 `min_game_version` 挡下，加载器兜底时记“早于最低支持版本”日志、不加载任何变体。兼容范围按清单声明的全部目标算，与文件是否可用分开：最新目标的 DLL 缺失或哈希不符时停止加载，不让旧变体顶替它去服务更新的游戏。变体没能加载（含 Windows 智能应用控制拦截 `0x800711C7`）时，加载器在主菜单用原版 `NErrorPopup` 弹一次说明；文字按九种语言写死在加载器里（其余语言回退英文），因为变体的本地化同样不可用；游戏版本早于所有变体时单独提示更新游戏。加载器对最低目标编译，变体程序集只经 `ModManager.AssociateAssemblyWithMod` 交给游戏，没登记上即按加载失败处理。拓展包变体引用本体程序集、注册时用本体的登记表，所以等本体加载器公布“初始化成功”后才交给游戏（`RequiredAssemblyName`）：本体加载器在 AppDomain 数据 `HextechRunes.Loader.Result` 里写结果，拓展包排在本体前面时把回调放进 `HextechRunes.Loader.Waiters`，由本体初始化结束后同步调用；不能用 `AssemblyLoad` 事件，它在本体 `LoadFromAssemblyPath` 时就触发，早于本体初始化。不公布结果的旧版本体加载器按“程序集已加载即已初始化”兼容。本体失败或始终没加载时拓展包不加载并提示，本体已弹窗则不再重复。
-- **拓展包只走公开 API**：售价修正（`RegisterForgeShopPriceModifier`）、归属判定（`IsHextechRelic`）、稳定哈希（`StableIndex`）都经 `HextechRunesApi`，不反射 internal 类型、不复制实现。`SponsorPatcher` 仍独立实现（公开 `HextechPatcher` 会把大量内部类型带进 API 面），约定对齐本体，由声明完整性测试守护。
+- **统一加载器**：`HextechRunes/loader/` 选择本体兼容变体；宿主版本已知却没有对应变体时停止加载并提示更新游戏：只有最新变体向后兼容更新的游戏，较旧的变体只服务同一小版本（0.111.x 用 0.111.0），没有目标的 0.112.x 不会套用更旧的变体；早于最低目标 0.111.0 的游戏（0.107、0.110 等）先被清单的 `min_game_version` 挡下，加载器兜底时记“早于最低支持版本”日志、不加载任何变体。兼容范围按清单声明的全部目标算，与文件是否可用分开：最新目标的 DLL 缺失或哈希不符时停止加载，不让旧变体顶替它去服务更新的游戏。变体没能加载（含 Windows 智能应用控制拦截 `0x800711C7`）时，加载器在主菜单用原版 `NErrorPopup` 弹一次说明；文字按九种语言写死在加载器里（其余语言回退英文），因为变体的本地化同样不可用；游戏版本早于所有变体时单独提示更新游戏。加载器对最低目标编译，变体程序集只经 `ModManager.AssociateAssemblyWithMod` 交给游戏，没登记上即按加载失败处理。
+- **已合并内容的身份**：保留模型命名空间与 SavedProperty 名称，补丁以 `HextechPatch` 登记。玩家界面和配置以本体内容展示。
 - **选择同步**：锻造选择与遗物选项选择共用 `HextechSyncedRelicChoice` 事务和 `HextechChoiceCodec.RelicChoice`（消息类型 5/7，线格式不变）；远端核对候选 ID 后返回本端同位置的候选实例。远端载荷先做内容校验：符文候选必须是已登记的玩家符文；敌方调整校验槽位数、海克斯来源与每槽重掷上限。任何一项不通过都走 `CreateProtocolFailure`——协议失败的唯一出口，只记录一次。
 - **外部扩展点**：`HextechRuneGeneration` 对第三方混沌变换的结果做校验（同条数、全部是已登记玩家符文），异常或不合法时回退原候选并告警；外部 API 登记本体内置的符文/锻造/敌方海克斯展示遗物在任何副作用之前被拒绝。外部敌方海克斯只开放“展示遗物 + 能力”（`ExternalPowerEnemyHex`），过滤委托在 `HextechMonsterHexRoller.GetConfiguredRarityPool` 这一处生效（抽取、重随、远端校验与质变共用）。
 - **敌方海克斯分发**：`AfterShuffle`、`AfterCardDrawn`、`ShouldPlay` 只对本局战斗中的玩家侧分发；`ShouldDraw` 与其余钩子在分发层不过滤，玩家侧与本局归属由各效果自己判断（不少效果里的同类判断与分发层重复，统一收口要逐个核对钩子语义，暂不做）。Power 基类的回合钩子走 `*ForParticipants` 入口，兼容桥不吞 participants；Modifier 直接覆写原版回合钩子（签名本身就带 participants）。

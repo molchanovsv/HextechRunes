@@ -349,6 +349,29 @@ def shared_relic_icon_stems() -> dict[str, str]:
     ):
         for type_name in re.split(r"\s+or\s+", types):
             stems[model_loc_stem(type_name)] = stem
+
+    # 选项遗物通过锻造器基类复用图标。沿声明找到实际贴图，而不是要求每个选项各放一张 PNG。
+    choice_file = source_file_named("SponsorForgeChoiceRelic.cs")
+    choice_source = read(choice_file)
+    choice_stems = dict(re.findall(
+        r'class\s+(\w+)\s*:\s*\w+\s*\{\s*'
+        r'private const string ChoiceIconPath = "res://HextechRunes/images/relics/(\w+)\.png";',
+        choice_source,
+    ))
+    parents = {
+        child: base
+        for path in choice_file.parent.parent.rglob("*.cs")
+        for child, base in re.findall(
+            r"\bclass\s+(\w+)(?:<[^>]+>)?\s*:\s*(\w+)", read(path)
+        )
+    }
+    for model, base in parents.items():
+        seen = {model}
+        while base in parents and base not in choice_stems and base not in seen:
+            seen.add(base)
+            base = parents[base]
+        if base in choice_stems:
+            stems[model_loc_stem(model)] = choice_stems[base]
     return stems
 
 

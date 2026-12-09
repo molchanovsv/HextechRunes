@@ -1,3 +1,5 @@
+using HextechRunesSponsorPack;
+
 namespace HextechRunes;
 
 internal static class HextechForgeRegistry
@@ -75,7 +77,15 @@ internal static class HextechForgeRegistry
 		Forge<FortuneForge>(HextechRarityTier.Prismatic),
 		Forge<SpiralForge>(HextechRarityTier.Prismatic),
 		Forge<VoidForge>(HextechRarityTier.Prismatic),
-		Forge<EchoForge>(HextechRarityTier.Prismatic)
+		Forge<EchoForge>(HextechRarityTier.Prismatic),
+
+		Forge<BasicForge>(HextechRarityTier.Gold),
+		Forge<EnchantmentForge>(HextechRarityTier.Gold),
+		Forge<EntropyForge>(HextechRarityTier.Gold),
+		Forge<ArcaneForge>(HextechRarityTier.Prismatic),
+		Forge<DollysMirrorForge>(HextechRarityTier.Prismatic),
+		Forge<EvolutionForge>(HextechRarityTier.Prismatic),
+		Forge<MysticForge>(HextechRarityTier.Prismatic)
 	];
 
 	// 愚者专属锻造器：没有愚者的游戏版本上不在界面列出（见 HextechCatalog.IsForgeTypeShownInUi），发放由各自的 IsAvailableForPlayer 拦下。

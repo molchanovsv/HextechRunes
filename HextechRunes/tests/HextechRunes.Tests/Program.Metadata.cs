@@ -214,25 +214,24 @@ internal static partial class Program
 		ExpectSavedPropertyManifest("saved_property_manifest.txt", CollectSavedPropertyNames(typeof(HextechCatalog).Assembly, sponsor: false));
 	}
 
-	// 本体清单 时也收入从原版基类继承的属性(本体清单一直如此,含 IsMelted/IsWax);
-	// 拓展包清单只收自身命名空间声明的属性,继承自本体基类的由本体清单负责。
+	// 保留历史 SavedProperty 快照的划分。主清单包括从原版基类继承的属性，旧命名空间快照只收其自身声明。
 	private static string[] CollectSavedPropertyNames(Assembly assembly, bool sponsor)
 	{
 		Type abstractModelType = typeof(AbstractModel);
+		string? legacyNamespace = typeof(HextechRunesSponsorPack.Evolution).Namespace;
 		const BindingFlags propertyFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 		HashSet<string> names = new(StringComparer.Ordinal);
 		foreach (Type type in assembly.GetTypes())
 		{
 			if (type.IsAbstract || !type.IsClass || !abstractModelType.IsAssignableFrom(type)
-				|| HextechRunesSponsorPack.SponsorPatcher.Owns(type) != sponsor)
+				|| (type.Namespace == legacyNamespace) != sponsor)
 			{
 				continue;
 			}
 
 			foreach (PropertyInfo property in type.GetProperties(propertyFlags))
 			{
-				if (sponsor && (property.DeclaringType == null
-					|| !HextechRunesSponsorPack.SponsorPatcher.Owns(property.DeclaringType)))
+				if (sponsor && property.DeclaringType?.Namespace != legacyNamespace)
 				{
 					continue;
 				}

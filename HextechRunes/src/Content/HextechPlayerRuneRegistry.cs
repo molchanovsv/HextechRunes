@@ -1,3 +1,5 @@
+using HextechRunesSponsorPack;
+
 namespace HextechRunes;
 
 internal static class HextechPlayerRuneRegistry
@@ -402,7 +404,17 @@ internal static class HextechPlayerRuneRegistry
 		Rune<QuickShotUpgradeRune>(HextechRarityTier.Silver, characterPool: PlayerRuneCharacterPool.Fool, characterOrder: 24, tagKey: "ARROW"),
 		Rune<SongPathUpgradeRune>(HextechRarityTier.Silver, characterPool: PlayerRuneCharacterPool.Fool, characterOrder: 25, tagKey: "MELODY"),
 		Rune<ViolentChordUpgradeRune>(HextechRarityTier.Gold, characterPool: PlayerRuneCharacterPool.Fool, characterOrder: 26, tagKey: "MELODY"),
-		Rune<UnbrokenSongRune>(HextechRarityTier.Silver, characterPool: PlayerRuneCharacterPool.Fool, characterOrder: 27, tagKey: "MELODY")
+		Rune<UnbrokenSongRune>(HextechRarityTier.Silver, characterPool: PlayerRuneCharacterPool.Fool, characterOrder: 27, tagKey: "MELODY"),
+
+		Rune<StarlightSparkleRune>(HextechRarityTier.Gold),
+		Rune<CosplayRune>(HextechRarityTier.Prismatic),
+		Rune<OtterAndFriendsRune>(HextechRarityTier.Prismatic, tagKey: "MULTIPLAYER"),
+		Rune<RegretRune>(HextechRarityTier.Prismatic, tagKey: "SURVIVAL"),
+		Rune<GastritisRune>(HextechRarityTier.Prismatic, tagKey: "OUTPUT"),
+		Rune<EnchantmentMasterRune>(HextechRarityTier.Prismatic),
+		Rune<DesperateFinaleRune>(HextechRarityTier.Prismatic),
+		Rune<AbyssalContractRune>(HextechRarityTier.Prismatic),
+		Rune<BelieverRune>(HextechRarityTier.Prismatic)
 	];
 
 	private static PlayerRuneRegistration Rune<TRune>(

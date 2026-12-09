@@ -17,7 +17,7 @@ namespace HextechRunesSponsorPack;
 // 领奖界面与宝箱房调包装，无奖励的战斗（NCombatUi.ProceedWithoutRewards）直接调 ...Async；
 // 补丁挂在 ...Async 上，每次领奖结束恰好经过一次。0.111.0 及以前只有返回 Task 的同名方法，所有入口都调它。
 // 极速模式的对局本体不启用，这里同样不触发：那里离开奖励界面直接推进到下一节点，不开地图。
-[SponsorPatch("believer.miracle-trigger", "信徒·神迹事件")]
+[HextechPatch("believer.miracle-trigger", "信徒·神迹事件", Rune = typeof(BelieverRune))]
 #if STS2_113_OR_NEWER
 [HarmonyPatch(typeof(RunManager), nameof(RunManager.ProceedFromTerminalRewardsScreenAsync))]
 #else

@@ -145,7 +145,7 @@ internal static partial class Program
 			CompatibilityInteropCharacterRune character = new();
 
 			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(starter), "unlabelled external rune is generic");
-			// 本体不再按模组 ID 特判拓展包:它和其他外部模组一样靠自己登记标签(SponsorCatalog.RegisterDisplayLabels)。
+			// 外部模组可按自己的资源 ID 登记来源标签。
 			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(new CompatibilityInteropSponsorRune()), "the expansion pack's mod id alone gets no built-in label");
 			Equal("SILENT", HextechCatalog.GetPlayerRunePoolKey(character), "character runes default to the character label");
 

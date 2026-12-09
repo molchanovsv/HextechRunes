@@ -12,7 +12,7 @@ using MainLoader = HextechRunes.Loader.LoaderBootstrap;
 namespace HextechRunes.Tests;
 
 // 2026-09 审查整理(拓展包与工具链):共用加载器、拓展包 SavedProperty 快照、稳定哈希 golden 值、
-// 锻造器售价登记点与拓展包补丁声明。
+// 锻造器售价登记点。
 internal static partial class Program
 {
 	[HextechTest]
@@ -20,7 +20,7 @@ internal static partial class Program
 	{
 		ExpectSavedPropertyManifest(
 			"sponsor_saved_property_manifest.txt",
-			CollectSavedPropertyNames(typeof(SponsorCatalog).Assembly, sponsor: true));
+			CollectSavedPropertyNames(typeof(StarlightSparkleRune).Assembly, sponsor: true));
 	}
 
 	// 宿主已知却没有对应变体时必须返回 null(停止加载),不能回退到更新或更旧小版本的变体;宿主未知才用最新变体。
@@ -112,7 +112,7 @@ internal static partial class Program
 	private static void BundledSponsorUsesSingleInitializerAndAssetRoot()
 	{
 		Assembly implementation = typeof(ModEntry).Assembly;
-		Expect(typeof(SponsorCatalog).Assembly == implementation, "sponsor content is part of the main implementation");
+		Expect(typeof(StarlightSparkleRune).Assembly == implementation, "sponsor content is part of the main implementation");
 		Expect(implementation.GetReferencedAssemblies().All(reference => reference.Name != "HextechRunesSponsorPack"),
 			"the unified implementation cannot depend on the old assembly");
 		SequenceEqual(new[] { typeof(ModEntry) },
@@ -120,7 +120,7 @@ internal static partial class Program
 			"the unified implementation exposes one initializer");
 
 		Equal("res://HextechRunes/images/relics/starlightSparkleRune.png",
-			HextechAssets.GetRegisteredRelicIconPath(HextechRunesSponsorPack.ModInfo.Id, "STARLIGHT_SPARKLE_RUNE"),
+			HextechAssets.GetRegisteredRelicIconPath(HextechRunes.ModInfo.Id, "STARLIGHT_SPARKLE_RUNE"),
 			"sponsor relic icons are in the main pack");
 		Equal("res://TestAddon/images/relics/testRune.png",
 			HextechAssets.GetRegisteredRelicIconPath("TestAddon", "TEST_RUNE"),
@@ -215,55 +215,5 @@ internal static partial class Program
 		Equal(100, BelieverRune.ApplyForgePriceDeltas(run, 100), "no delta keeps the base price");
 
 		Equal(80, HextechRunesApi.ApplyForgeShopPriceModifiers(run, 80), "no registered modifier: base price unchanged");
-	}
-
-	// 拓展包补丁的声明约束(SponsorPatcher 是本体 HextechPatcher 的独立实现,本体那份是 internal):
-	// 每个 [HarmonyPatch] 类都带唯一 id 的 [SponsorPatch];跳过型前缀(返回 bool)必须 Priority.Low 或更低。
-	[HextechTest]
-	private static void SponsorPatchDeclarationsAreCompleteAndSkipPrefixesYield()
-	{
-		List<string> problems = [];
-		HashSet<string> ids = new(StringComparer.Ordinal);
-		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes().Where(SponsorPatcher.Owns))
-		{
-			SponsorPatchAttribute? meta = type.GetCustomAttribute<SponsorPatchAttribute>();
-			bool hasHarmonyTarget = HarmonyMethodExtensions.GetFromType(type).Count > 0;
-			if (meta == null)
-			{
-				if (hasHarmonyTarget)
-				{
-					problems.Add($"{type.FullName}: [HarmonyPatch] without [SponsorPatch]");
-				}
-
-				continue;
-			}
-
-			if (!ids.Add(meta.Id))
-			{
-				problems.Add($"{type.FullName}: duplicate patch id {meta.Id}");
-			}
-
-			if (!hasHarmonyTarget)
-			{
-				problems.Add($"{type.FullName} ({meta.Id}): no [HarmonyPatch] target");
-			}
-
-			foreach (MethodInfo method in type.GetMethods(PatchMemberFlags))
-			{
-				if (method.GetCustomAttribute<HarmonyPrefix>() == null || method.ReturnType != typeof(bool))
-				{
-					continue;
-				}
-
-				int priority = method.GetCustomAttribute<HarmonyPriority>()?.info.priority ?? Priority.Normal;
-				if (priority > Priority.Low)
-				{
-					problems.Add($"{type.FullName}.{method.Name} ({meta.Id}): skip prefix must use Priority.Low or lower, got {priority}");
-				}
-			}
-		}
-
-		Equal(5, ids.Count, "all bundled sponsor patch classes are recognized");
-		Expect(problems.Count == 0, "sponsor patch declaration problems:\n  " + string.Join("\n  ", problems));
 	}
 }

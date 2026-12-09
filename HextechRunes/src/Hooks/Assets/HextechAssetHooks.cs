@@ -125,7 +125,7 @@ internal static class HextechAssetHooks
 		}
 	}
 
-	// EnchantmentModel.IconPath 不是 virtual:拓展包按 API 登记的附魔图标在这里替换。
+	// EnchantmentModel.IconPath 不是 virtual:本体和外部模组的附魔图标在这里替换。
 	[HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.Icon), MethodType.Getter)]
 	[HextechPatch("assets.enchantment-icon", "自定义附魔图标")]
 	private static class EnchantmentIconPatch
@@ -136,8 +136,9 @@ internal static class HextechAssetHooks
 			try
 			{
 				ModelId id = __instance.CanonicalId();
-				if (HextechExternalContentRegistry.GetEnchantmentIconPath(id) is { } iconPath
-					&& HextechTextures.LoadCompressedTexture(iconPath) is { } texture)
+				string? iconPath = HextechExternalContentRegistry.GetEnchantmentIconPath(id)
+					?? HextechAssets.GetBuiltInEnchantmentIconPath(__instance);
+				if (iconPath != null && HextechTextures.LoadCompressedTexture(iconPath) is { } texture)
 				{
 					__result = texture;
 					return;

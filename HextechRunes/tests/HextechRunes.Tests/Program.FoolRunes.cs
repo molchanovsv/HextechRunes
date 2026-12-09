@@ -63,34 +63,36 @@ internal static partial class Program
 	private static readonly string[] FoolRuneLanguages = ["zhs", "eng", "jpn", "kor", "esp", "spa", "ptb", "rus", "tha", "fra"];
 
 	/// <summary>
-	/// 各目标的注册内容一致：愚者海克斯追加在注册表末尾（不挪动已有条目的注册顺序），
+	/// 各目标的注册内容一致：愚者海克斯在原有位置依次注册，
 	/// 都在愚者池、都可配置（配置 ID 集合与联机禁用位图里有它们），稀有度、标签、图鉴顺序与默认开关按规格。
 	/// </summary>
 	[HextechTest]
-	private static void FoolRunesAreRegisteredAtRegistryTailInFoolPool()
+	private static void FoolRunesKeepTheirOrderInFoolPool()
 	{
 		IReadOnlyList<PlayerRuneRegistration> registrations = HextechPlayerRuneRegistry.Registrations;
-		PlayerRuneRegistration[] tail = registrations.Skip(registrations.Count - FoolRuneRegistrations.Length).ToArray();
-		SequenceEqual(FoolRuneRegistrations.Select(static entry => entry.Type), tail.Select(static entry => entry.Type), "Fool runes are the registry tail");
-		Expect(registrations[registrations.Count - FoolRuneRegistrations.Length - 1].Type == typeof(GodslayerRune),
+		int firstFool = Array.FindIndex(registrations.ToArray(), static entry => entry.Type == typeof(FullQuiverRune));
+		Expect(firstFool > 0, "Fool registration block follows the existing runes");
+		PlayerRuneRegistration[] fool = registrations.Skip(firstFool).Take(FoolRuneRegistrations.Length).ToArray();
+		SequenceEqual(FoolRuneRegistrations.Select(static entry => entry.Type), fool.Select(static entry => entry.Type), "Fool runes retain their registration order");
+		Expect(registrations[firstFool - 1].Type == typeof(GodslayerRune),
 			"existing registrations keep their order; Fool runes are appended after GodslayerRune");
 		IReadOnlySet<ModelId> configurable = HextechCatalog.GetConfigurablePlayerRuneIds();
 		Dictionary<Type, int> expectedOrders = ExpectedFoolRuneCharacterOrders();
-		for (int i = 0; i < tail.Length; i++)
+		for (int i = 0; i < fool.Length; i++)
 		{
 			(Type type, HextechRarityTier rarity, string tagKey) = FoolRuneRegistrations[i];
-			Equal(PlayerRuneCharacterPool.Fool, tail[i].CharacterPool, $"{type.Name} pool");
-			Equal(expectedOrders[type], tail[i].CharacterOrder, $"{type.Name} character order");
-			Equal(rarity, tail[i].Rarity, $"{type.Name} rarity");
-			Equal(tagKey, tail[i].TagKey, $"{type.Name} tag");
-			Equal(PlayerRuneFlags.None, tail[i].Flags, $"{type.Name} flags");
+			Equal(PlayerRuneCharacterPool.Fool, fool[i].CharacterPool, $"{type.Name} pool");
+			Equal(expectedOrders[type], fool[i].CharacterOrder, $"{type.Name} character order");
+			Equal(rarity, fool[i].Rarity, $"{type.Name} rarity");
+			Equal(tagKey, fool[i].TagKey, $"{type.Name} tag");
+			Equal(PlayerRuneFlags.None, fool[i].Flags, $"{type.Name} flags");
 			// 愚者海克斯都没有幕限制：呱？在 0.10.2 曾排除出第一幕，原版削弱哇 啾 叽后恢复。
 			Expect(HextechCatalog.IsPlayerRuneAllowedInAct(type, 0), $"{type.Name} in the first act's selection");
 			Expect(HextechCatalog.IsPlayerRuneAllowedInAct(type, 1), $"{type.Name} in the second act's selection");
 			Expect(configurable.Contains(ModelDb.GetId(type)), $"{type.Name} is configurable on every target");
 		}
 
-		Equal(tail.Length, tail.Select(static entry => entry.CharacterOrder).Distinct().Count(), "Fool character orders are unique");
+		Equal(fool.Length, fool.Select(static entry => entry.CharacterOrder).Distinct().Count(), "Fool character orders are unique");
 		SequenceEqual(
 			FoolRuneRegistrations.Select(static entry => entry.Type).OrderBy(type => expectedOrders[type]),
 			HextechContentRegistry.PlayerRuneMetadata.TypesByCharacter[PlayerRuneCharacterPool.Fool],

@@ -372,7 +372,7 @@ public static void RegisterExtraActProvider(Func<IRunState, string?> provider);
 
 键不存在时不会报错，界面直接显示键名本身（如 `MY_MOD`），看到键名就说明本地化文件没生效。
 
-合并的赞助者内容仍用这两个方法登记“拓展包”来源标签和“额外拓展包”分组标题。配置保留 `HextechRunesSponsorPack` 来源标识，资源由 `HextechRunes` 提供。
+原拓展包的内容已收入本体注册表，按普通内置内容选择、显示和配置。以上接口继续供外部模组使用。
 
 ## 四、联机须知
 

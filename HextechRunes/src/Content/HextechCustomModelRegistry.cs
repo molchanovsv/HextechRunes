@@ -1,15 +1,28 @@
+using HextechRunesSponsorPack;
+
 namespace HextechRunes;
 
 internal static class HextechCustomModelRegistry
 {
-	// 只由欧洛巴斯的再次强化获得；不进入共享随机池或海克斯候选池。
+	// 由特定事件、符文与锻造器发放；不进入共享随机池或海克斯候选池。
 	internal static IReadOnlyList<Type> EventRelicTypes { get; } =
 	[
 		typeof(HextechBlackBloodPlus),
 		typeof(HextechRingOfTheDrakePlus),
 		typeof(HextechDivineDestinyPlus),
 		typeof(HextechPhylacteryUnboundPlus),
-		typeof(HextechInfusedCorePlus)
+		typeof(HextechInfusedCorePlus),
+		typeof(GoldStarRelic),
+		typeof(ArcaneCloneChoiceRelic),
+		typeof(ArcaneSoulsPowerChoiceRelic),
+		typeof(ArcaneRoyallyApprovedChoiceRelic),
+		typeof(DollyCardChoiceRelic),
+		typeof(DollyRelicChoiceRelic),
+		typeof(DollyPreviousPageRelic),
+		typeof(DollyNextPageRelic),
+		typeof(EntropyIncreaseChoiceRelic),
+		typeof(EntropyDecreaseChoiceRelic),
+		.. AbyssalContractCatalog.ChoiceRelicTypes
 	];
 
 	// 已退役的自定义稀有度 run modifier 只保留模型注册，避免旧局中的 modifier ID 无法解析。

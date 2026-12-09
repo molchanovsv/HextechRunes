@@ -19,7 +19,7 @@ python3 HextechRunes/tools/hextech_dev.py find '电球头'
 python3 HextechRunes/tools/hextech_dev.py find SingularityAI --limit 3
 ```
 
-输出中文名、品级、注册元数据、模型/敌方两种描述、源码和测试引用、已有图标路径。复用内容校验器的注册解析与键名规则，支持连续大写缩写；只索引本体注册表里的符文、敌方海克斯、锻造器；拓展内容在 `src/SponsorPack/Content/SponsorCatalog.cs`。它是导航工具，不是 C# 语义分析器；修改后仍需阅读目标文件。卡牌/Power 等用 `rg` 在对应源码目录找。
+输出中文名、品级、注册元数据、模型/敌方两种描述、源码和测试引用、已有图标路径。复用内容校验器的注册解析与键名规则，支持连续大写缩写；索引内置注册表里的玩家符文、敌方海克斯和锻造器，包括已合并的旧拓展包内容。它是导航工具，不是 C# 语义分析器；修改后仍需阅读目标文件。卡牌/Power 等用 `rg` 在对应源码目录找。
 
 ## 同步重复文案
 

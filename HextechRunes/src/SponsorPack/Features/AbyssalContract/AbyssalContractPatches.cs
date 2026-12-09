@@ -1,4 +1,5 @@
 using HarmonyLib;
+using HextechRunes;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +19,7 @@ namespace HextechRunesSponsorPack;
 //   这是非跳过的参数改写前缀。
 internal static class AbyssalContractPatches
 {
-	[SponsorPatch("abyssal.regent-forge", "深渊契约·摄政")]
+	[HextechPatch("abyssal.regent-forge", "深渊契约·摄政", Rune = typeof(AbyssalContractRune))]
 	[HarmonyPatch(typeof(ForgeCmd), nameof(ForgeCmd.Forge), [typeof(decimal), typeof(Player), typeof(AbstractModel)])]
 	internal static class RegentForgePatch
 	{
@@ -43,7 +44,7 @@ internal static class AbyssalContractPatches
 		}
 	}
 
-	[SponsorPatch("abyssal.automaton-channel", "深渊契约·自动机")]
+	[HextechPatch("abyssal.automaton-channel", "深渊契约·自动机", Rune = typeof(AbyssalContractRune))]
 	[HarmonyPatch(typeof(OrbCmd), nameof(OrbCmd.Channel), [typeof(PlayerChoiceContext), typeof(OrbModel), typeof(Player)])]
 	internal static class AutomatonChannelPatch
 	{

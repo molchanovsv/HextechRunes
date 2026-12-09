@@ -15,73 +15,6 @@ namespace HextechRunes.Tests;
 
 internal static partial class Program
 {
-	// 功能组注册的依赖表必须与清单表自洽:可获得内容都在锻造器/符文表里,依赖都在载体/图标/事件遗物表里;
-	// 并且运行期硬引用选择遗物的锻造器/符文都声明了依赖(漏声明 = 依赖注册失败时它照样入池,结算时 ModelDb.Relic<T>() 报错)。
-	[HextechTest]
-	private static void SponsorCatalogDependencyTableIsConsistent()
-	{
-		HashSet<Type> obtainables = [.. SponsorCatalog.ObtainableTypes];
-		HashSet<Type> dependencies = [.. SponsorCatalog.DependencyTypes];
-		foreach ((Type obtainable, Type[] required) in SponsorCatalog.RequiredDependencies)
-		{
-			Expect(obtainables.Contains(obtainable), $"{obtainable.Name} in Requires must be a registered forge or rune");
-			Expect(required.Length > 0, $"{obtainable.Name} must list at least one dependency");
-			foreach (Type dependency in required)
-			{
-				Expect(dependencies.Contains(dependency), $"{obtainable.Name} depends on {dependency.Name}, which is not in any dependency table");
-			}
-		}
-
-		foreach (Type expected in new[] { typeof(EntropyForge), typeof(ArcaneForge), typeof(DollysMirrorForge), typeof(EvolutionForge), typeof(StarlightSparkleRune), typeof(AbyssalContractRune) })
-		{
-			Expect(SponsorCatalog.RequiredDependencies.ContainsKey(expected), $"{expected.Name} hard-references choice relics or carriers and must declare them");
-		}
-	}
-
-	// 拓展包自己登记界面文字:本体不再按模组 ID 特判它。标签与分组标题的键在本体的 relic_collection 表里要有文字。
-	[HextechTest]
-	private static void SponsorCatalogRegistersItsOwnDisplayLabels()
-	{
-		Action[] restore =
-		[
-			CaptureStaticCollectionRestore(typeof(HextechExternalContentRegistry), "PlayerRuneRegistrations"),
-			CaptureStaticCollectionRestore(typeof(HextechExternalContentRegistry), "AssetModIdsByType"),
-			CaptureStaticCollectionRestore(typeof(HextechExternalContentRegistry), "PlayerRunePoolLabelKeysByType"),
-			CaptureStaticCollectionRestore(typeof(HextechExternalContentRegistry), "ConfigSectionTitleKeysByAssetModId"),
-			CaptureExternalRegistryVersionRestore()
-		];
-		try
-		{
-			HextechExternalContentRegistry.RegisterPlayerRune(
-				new PlayerRuneRegistration(typeof(RegretRune), HextechRarityTier.Prismatic),
-				HextechRunesSponsorPack.ModInfo.Id);
-			RegretRune rune = new();
-			Equal("GENERIC", HextechCatalog.GetPlayerRunePoolKey(rune), "no label before the pack registers one");
-
-			SponsorCatalog.RegisterDisplayLabels();
-			Equal(SponsorCatalog.PoolLabelKey, HextechCatalog.GetPlayerRunePoolKey(rune), "pack runes carry the expansion-pack label");
-			Equal(
-				SponsorCatalog.ConfigSectionTitleKey,
-				HextechExternalContentRegistry.GetConfigSectionTitleKey(HextechRunesSponsorPack.ModInfo.Id),
-				"pack content is grouped under the expansion-pack title");
-
-			string repoRoot = Path.GetFullPath(Path.Combine(FindTestsSourceDirectory(), "..", "..", ".."));
-			foreach (string language in new[] { "zhs", "eng", "jpn", "kor", "esp", "spa", "ptb", "rus", "tha", "fra" })
-			{
-				string table = File.ReadAllText(Path.Combine(repoRoot, "HextechRunes", "assets", "localization", language, "relic_collection.json"));
-				Expect(table.Contains($"\"HEXTECH_POOL.{SponsorCatalog.PoolLabelKey}\"", StringComparison.Ordinal), $"{language}: pool label text exists in the main mod");
-				Expect(table.Contains($"\"{SponsorCatalog.ConfigSectionTitleKey}\"", StringComparison.Ordinal), $"{language}: section title text exists in the main mod");
-			}
-		}
-		finally
-		{
-			foreach (Action action in restore.Reverse())
-			{
-				action();
-			}
-		}
-	}
-
 	// 排除规则的类型部分(纯函数,不触碰 Godot 资源层)。
 	[HextechTest]
 	private static void RandomEnchantmentPoolExcludesDeprecatedNegativeAndMarkerTypes()
@@ -348,51 +281,5 @@ internal static partial class Program
 		Expect(AbyssalContractRune.IsWarriorForbiddenCardType(CardType.Power), "powers should be forbidden");
 		Expect(!AbyssalContractRune.IsWarriorForbiddenCardType(CardType.Status), "statuses should remain legal");
 		Expect(!AbyssalContractRune.IsWarriorForbiddenCardType(CardType.Curse), "curses should remain legal");
-	}
-
-	// 拓展包补丁的注入参数与目标签名，规则与本体的 PatchMethodSignaturesMatchTargets 共用。
-	// 声明合法、目标也能解析，但 __result 等参数与新版本目标对不上时，Harmony 在游戏里拒绝整个补丁类。
-	[HextechTest]
-	private static void SponsorPatchMethodSignaturesMatchTargets()
-	{
-		List<string> problems = [];
-		int checkedParameters = CollectPatchSignatureProblems(
-			typeof(SponsorCatalog).Assembly,
-			static type => type.GetCustomAttribute<SponsorPatchAttribute>()?.Id,
-			problems);
-
-		// 拓展包 5 个补丁类共 11 个注入参数；明显少于这个数说明目标解析失效、测试在空转。
-		Expect(checkedParameters >= 10, $"only {checkedParameters} sponsor patch parameters were checked; target resolution is probably broken");
-		Expect(problems.Count == 0, "sponsor patch signature problems:\n  " + string.Join("\n  ", problems));
-	}
-
-	// 拓展包补丁目标都能在当前目标版本的原版里解析（Optional 的补丁允许解析失败，与本体同规则）。
-	[HextechTest]
-	private static void SponsorPatchDeclarationsResolveToRealTargets()
-	{
-		List<string> problems = [];
-		int resolved = 0;
-		foreach (Type type in typeof(SponsorCatalog).Assembly.GetTypes().Where(SponsorPatcher.Owns))
-		{
-			List<HarmonyMethod> harmonyAttributes = HarmonyMethodExtensions.GetFromType(type);
-			if (harmonyAttributes.Count == 0)
-			{
-				continue;
-			}
-
-			SponsorPatchAttribute? meta = type.GetCustomAttribute<SponsorPatchAttribute>();
-			string? failure = DescribeUnresolvedTarget(HarmonyMethod.Merge(harmonyAttributes), type, type.GetMethods(PatchMemberFlags));
-			if (failure == null)
-			{
-				resolved++;
-			}
-			else if (meta?.Optional != true)
-			{
-				problems.Add($"{type.FullName} ({meta?.Id}): {failure}");
-			}
-		}
-
-		Expect(resolved >= 4, "bundled sponsor pack declares resolvable patches");
-		Expect(problems.Count == 0, "sponsor patch target problems:\n  " + string.Join("\n  ", problems));
 	}
 }

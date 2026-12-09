@@ -2,7 +2,7 @@ using Godot;
 
 namespace HextechRunes;
 
-// 我方海克斯抽选池按海克斯池（通用、各角色、拓展包、外部模组）筛选：只重排已有格子，不重建图标与绑定。
+// 我方海克斯抽选池按海克斯池（通用、各角色、外部模组）筛选：只重排已有格子，不重建图标与绑定。
 internal static partial class HextechRuneConfigMenuHooks
 {
 	private const string HiddenSlotsNodeName = "HextechHiddenSlots";
@@ -16,8 +16,7 @@ internal static partial class HextechRuneConfigMenuHooks
 		"REGENT",
 		"DEFECT",
 		"NECROBINDER",
-		"FOOL",
-		"SPONSOR_PACK"
+		"FOOL"
 	];
 
 	private static Control CreatePlayerPoolFilterBar(ConfigMenuContext context, IReadOnlyList<FilterableRarityCard> cards)

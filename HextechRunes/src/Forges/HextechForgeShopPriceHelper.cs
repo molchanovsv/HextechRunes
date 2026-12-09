@@ -1,3 +1,5 @@
+using HextechRunesSponsorPack;
+
 namespace HextechRunes;
 
 internal static class HextechForgeShopPriceHelper
@@ -16,9 +18,18 @@ internal static class HextechForgeShopPriceHelper
 
 	public static int GetRandomForgeShopPriceFor(RunState? runState)
 	{
-		return HextechRunesApi.ApplyForgeShopPriceModifiers(runState, TryGetRandomForgeShopPrice(runState, out int price)
-			? price
-			: GetCurrentRandomForgeShopPrice());
+		RunState? state = runState ?? RunManager.Instance?.DebugOnlyGetState();
+		if (!TryGetRandomForgeShopPrice(state, out int price))
+		{
+			price = GetCurrentRandomForgeShopPrice();
+		}
+
+		if (state != null)
+		{
+			price = BelieverRune.ApplyForgePriceDeltas(state, price);
+		}
+
+		return HextechRunesApi.ApplyForgeShopPriceModifiers(state, price);
 	}
 
 	public static void RefreshRandomForgeShopRelic(RandomForgeShopRelic shopRelic, RunState? runState = null)
