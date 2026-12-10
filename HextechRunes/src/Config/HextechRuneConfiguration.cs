@@ -97,7 +97,10 @@ internal static partial class HextechRuneConfiguration
 			config.RandomForgeShopPrice,
 			config.RandomForgeDirectGrant,
 			config.ModEnabled,
-			config.ChaosRuneChancePercent);
+			config.ChaosRuneChancePercent)
+		{
+			AdventureLoopsEnabled = config.AdventureLoopsEnabled
+		};
 	}
 
 	/// <summary>把已规范化的快照写回内存配置(不落盘)。</summary>
@@ -120,6 +123,7 @@ internal static partial class HextechRuneConfiguration
 		config.RandomForgeShopPrice = normalized.RandomForgeShopPrice;
 		config.RandomForgeDirectGrant = normalized.RandomForgeDirectGrant;
 		config.ModEnabled = normalized.ModEnabled;
+		config.AdventureLoopsEnabled = normalized.AdventureLoopsEnabled;
 	}
 
 	internal static HashSet<string> NormalizeDisabledPlayerRuneIds(IEnumerable<string>? ids)

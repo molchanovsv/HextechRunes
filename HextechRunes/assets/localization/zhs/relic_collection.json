@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "开启后，获得锻造器时将随机直接获得一个，而不再弹出三选一界面。联机时跟随主机的设置。",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "启用模组",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "关闭后从下一局开始本模组不再生效，游戏与原版完全一致（当前进行中的对局不受影响）。联机时以房主的设置为准。",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "冒险循环",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "击败最终首领后可以选择开始新一轮。仅对新对局生效。联机时以房主的设置为准。",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "显示主页版本更新说明",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "开启后，主菜单左下角会显示“海克斯大乱斗模组为最新版 XXX”等版本检查提示；关闭后不再显示。",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "折叠敌方海克斯",

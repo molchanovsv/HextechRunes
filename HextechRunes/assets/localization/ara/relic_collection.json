@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "عند التفعيل، يمنح الحصول على صياغة واحدة عشوائية بدل فتح شاشة الخيارات الثلاثة. في الجماعي يتبع إعداد المضيف.",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "تفعيل المود",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "عند الإيقاف يتوقف هذا المود عن التأثير في الجولات بدءًا من جلستك التالية، بما يطابق اللعبة الأصلية (جلستك الحالية غير متأثرة). في الجماعي يتبع إعداد المضيف.",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "دورات المغامرة",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "بعد هزيمة الزعيم الأخير يمكنك اختيار بدء دورة جديدة. ينطبق على الجولات الجديدة. في اللعب الجماعي يُعتمد إعداد المضيف.",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "إظهار إشعار تحديث الإصدار",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "عند التفعيل، تعرض القائمة الرئيسية إشعار فحص إصدار ARAM: Mayhem في الزاوية السفلية اليسرى. عطّله لإخفائه.",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "طي رونات الأعداء",

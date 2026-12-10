@@ -295,14 +295,14 @@ internal static partial class HextechCombatVfx
 	internal static void BoomerangSweep(Creature owner, IReadOnlyList<Creature> targets, Texture2D? boomerangTexture, bool roundTrip = false)
 	{
 		Creature[] snapshot = [.. targets];
-		Callable.From(() => RunBoomerangSweep(owner, snapshot, boomerangTexture, roundTrip)).CallDeferred();
+		DeferSequence(() => RunBoomerangSweep(owner, snapshot, boomerangTexture, roundTrip));
 	}
 
 	/// <summary>欧米伽:全场红色预警后,天降赤红审判光柱依次轰击每个敌人。</summary>
 	internal static void OmegaJudgment(IReadOnlyList<Creature> targets)
 	{
 		Creature[] snapshot = [.. targets];
-		Callable.From(() => RunOmegaJudgment(snapshot)).CallDeferred();
+		DeferSequence(() => RunOmegaJudgment(snapshot));
 	}
 
 	/// <summary>
@@ -312,7 +312,7 @@ internal static partial class HextechCombatVfx
 	/// </summary>
 	internal static void FlyingKickStrike(Creature target, Creature owner)
 	{
-		Callable.From(() => RunFlyingKickStrike(target, owner)).CallDeferred();
+		DeferSequence(() => RunFlyingKickStrike(target, owner));
 	}
 
 	/// <summary>
@@ -326,7 +326,16 @@ internal static partial class HextechCombatVfx
 			? CreatureCenter(sourceNode)
 			: null;
 		Creature[] snapshot = [.. targets];
-		Callable.From(() => RunCorpseBloomBurst(sourcePos, snapshot)).CallDeferred();
+		DeferSequence(() => RunCorpseBloomBurst(sourcePos, snapshot));
+	}
+
+	private static void DeferSequence(Func<Task> play)
+	{
+		// Godot 的回调须返回 void，不能把异步 Task 转成 Variant。
+		Callable.From(() =>
+		{
+			_ = TaskHelper.RunSafely(play());
+		}).CallDeferred();
 	}
 
 	// 原版小鬼佣兵偷钱时的金币爆炸场景;根节点是 NVfxParticleSystem,进树即播放、到时自行销毁。

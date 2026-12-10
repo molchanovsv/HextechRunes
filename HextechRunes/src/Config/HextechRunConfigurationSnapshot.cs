@@ -23,6 +23,9 @@ internal sealed record HextechRunConfigurationSnapshot(
 	[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
 	bool GodslayerTrial = false)
 {
+	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+	public bool AdventureLoopsEnabled { get; init; }
+
 	public HextechRunConfigurationSnapshot Copy()
 	{
 		return this with

@@ -16,18 +16,19 @@ internal sealed partial class HextechMayhemModifier
 		}
 
 		HextechEnemyHexContext context = new(this);
-		decimal product = 1m;
+		bool adventure = !received && HextechAdventureScaling.IsActive(RunState);
+		decimal product = adventure ? HextechAdventureScaling.EnemyCombatMultiplier(RunState.CurrentActIndex) : 1m;
 		HextechActiveEnemyHexCursor cursor = new(this);
 		while (cursor.MoveNext(out HextechEnemyHexEffect? effect))
 		{
-			product = HextechEnemyCoefficientHelper.MultiplyDistinctHexMultiplier(
-				product,
-				received
-					? effect.ModifyDamageReceivedMultiplicative(context, target!, amount, props, dealer, cardSource)
-					: effect.ModifyDamageMultiplicative(context, target, amount, props, dealer, cardSource));
+			decimal contribution = received
+				? effect.ModifyDamageReceivedMultiplicative(context, target!, amount, props, dealer, cardSource)
+				: effect.ModifyDamageMultiplicative(context, target, amount, props, dealer, cardSource);
+			product = adventure ? HextechAdventureScaling.AddContribution(product, contribution)
+				: HextechEnemyCoefficientHelper.MultiplyDistinctHexMultiplier(product, contribution);
 		}
 
-		return product;
+		return adventure ? Math.Max(0m, product) : product;
 	}
 
 	public override decimal ModifyBlockMultiplicative(Creature target, decimal block, ValueProp props, CardModel? cardSource, CardPlay? cardPlay)
@@ -38,16 +39,17 @@ internal sealed partial class HextechMayhemModifier
 		}
 
 		HextechEnemyHexContext context = new(this);
-		decimal product = 1m;
+		bool adventure = HextechAdventureScaling.IsActive(RunState);
+		decimal product = adventure ? HextechAdventureScaling.EnemyCombatMultiplier(RunState.CurrentActIndex) : 1m;
 		HextechActiveEnemyHexCursor cursor = new(this);
 		while (cursor.MoveNext(out HextechEnemyHexEffect? effect))
 		{
-			product = HextechEnemyCoefficientHelper.MultiplyDistinctHexMultiplier(
-				product,
-				effect.ModifyBlockMultiplicative(context, target, block, props, cardSource, cardPlay));
+			decimal contribution = effect.ModifyBlockMultiplicative(context, target, block, props, cardSource, cardPlay);
+			product = adventure ? HextechAdventureScaling.AddContribution(product, contribution)
+				: HextechEnemyCoefficientHelper.MultiplyDistinctHexMultiplier(product, contribution);
 		}
 
-		return product;
+		return adventure ? Math.Max(0m, product) : product;
 	}
 
 	public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)

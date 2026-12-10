@@ -142,3 +142,5 @@ MegaCrit.Sts2.Core.Commands.ForgeCmd+<Forge>d__2::MoveNext()=5fef02cef31daed000a
 MegaCrit.Sts2.Core.Commands.ForgeCmd::Forge(System.Decimal,MegaCrit.Sts2.Core.Entities.Players.Player,MegaCrit.Sts2.Core.Models.AbstractModel)=25f1374214bdb6a06624b5a24e29425801e47c0c
 MegaCrit.Sts2.Core.Models.EventModel::CreateInitialPortrait()=d525c51ee03c524d53a6ab79fea06b3aa94afc31
 MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom::Proceed()=e6fd6c1c37c0dcde778f12dbaaeb20256187324c
+MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager::ObtainCharUnlockEpoch(MegaCrit.Sts2.Core.Entities.Players.Player,System.Int32)=0b195bb5db390cb9e2c9c081eb847c66361f7412
+MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory::GetDefaultRelicEntries(MegaCrit.Sts2.Core.Entities.Players.Player)=ecfbecec301b631b13b7aee45e0915d6ebe8e383

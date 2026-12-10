@@ -1,4 +1,7 @@
+using Godot;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models.Events;
 
@@ -7,6 +10,7 @@ namespace HextechRunes;
 public sealed class HextechAdventureCrossroads : EventModel
 {
 	private bool _leaving;
+	private bool _continueCycle;
 
 	public override bool IsShared => true;
 
@@ -29,19 +33,37 @@ public sealed class HextechAdventureCrossroads : EventModel
 		}
 	}
 
-	protected override IReadOnlyList<EventOption> GenerateInitialOptions() =>
-	[
-		new(this, () => Finish("ARCHITECT"), InitialOptionKey("ARCHITECT")),
-		new(this, () => Finish("CONTINUE"), InitialOptionKey("CONTINUE"))
-	];
-
-	private Task Finish(string option)
+	protected override IReadOnlyList<EventOption> GenerateInitialOptions()
 	{
+		EventOption architect = new(this, () => Finish(continueCycle: false), InitialOptionKey("ARCHITECT"));
+#if STS2_114_OR_NEWER
+		if (HextechAdventureTransition.CanContinue(Owner!.RunState))
+		{
+			return [architect, new(this, () => Finish(continueCycle: true), InitialOptionKey("CONTINUE"))];
+		}
+#endif
+		return [architect];
+	}
+
+	private Task Finish(bool continueCycle)
+	{
+		_continueCycle = continueCycle;
+		string option = continueCycle ? "CONTINUE" : "ARCHITECT";
 		SetEventFinished(L10NLookup(InitialOptionKey(option) + ".resolution"));
+		RunManager manager = RunManager.Instance;
+		if (Owner!.RunState.Players.Count > 1 && LocalContext.IsMe(Owner)
+			&& manager.DebugOnlyGetState()?.CurrentRoom is EventRoom { CanonicalEvent: HextechAdventureCrossroads } room)
+		{
+			// 原版共享表决已经同步结果；在本地选项任务结束后各端一起换房。
+			Callable.From(() =>
+			{
+				_ = TaskHelper.RunSafely(Leave(manager, room));
+			}).CallDeferred();
+		}
 		return Task.CompletedTask;
 	}
 
-	internal async Task LeaveForArchitect(RunManager manager, EventRoom room)
+	internal async Task Leave(RunManager manager, EventRoom room)
 	{
 		if (!IsFinished || _leaving)
 		{
@@ -52,9 +74,15 @@ public sealed class HextechAdventureCrossroads : EventModel
 		try
 		{
 			await manager.EventSynchronizer.AwaitPendingOptionTasks();
-			if (!manager.IsCleaningUp && ReferenceEquals(manager.DebugOnlyGetState()?.CurrentRoom, room))
+			if (!manager.IsCleaningUp && manager.DebugOnlyGetState() is { } state && ReferenceEquals(state.CurrentRoom, room))
 			{
-				// 原型只展示分岔结果，两个选项随后都走原版结局。
+#if STS2_114_OR_NEWER
+				if (_continueCycle)
+				{
+					await HextechAdventureTransition.EnterNextCycle(manager, state);
+					return;
+				}
+#endif
 				await manager.EnterNextAct();
 			}
 		}

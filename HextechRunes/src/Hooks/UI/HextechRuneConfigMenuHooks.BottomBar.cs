@@ -136,7 +136,7 @@ internal static partial class HextechRuneConfigMenuHooks
 				// UI 偏好不在运行配置快照里,默认值单独从 HextechUiPreferences 取。
 				pending.LoadFrom(
 					defaults,
-					PendingFields.Details | PendingFields.ModEnabled | PendingFields.UiPreferences,
+					PendingFields.Details | PendingFields.ModEnabled | PendingFields.UiPreferences | PendingFields.AdventureLoops,
 					HextechUiPreferences.DefaultShowHiddenRelicsToggle,
 					HextechUiPreferences.DefaultShowUpdateNotice,
 					HextechUiPreferences.DefaultCollapseEnemyHexes,

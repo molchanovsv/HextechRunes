@@ -291,6 +291,14 @@ internal static partial class HextechRuneConfigMenuHooks
 			L("HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION"),
 			() => pending.ModEnabled,
 			value => pending.ModEnabled = value));
+#if STS2_114_OR_NEWER
+		section.AddChild(CreateBooleanOption(
+			context,
+			L("HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE"),
+			L("HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION"),
+			() => pending.AdventureLoopsEnabled,
+			value => pending.AdventureLoopsEnabled = value));
+#endif
 		section.AddChild(CreateBooleanOption(
 			context,
 			L("HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE"),

@@ -148,7 +148,10 @@ internal static partial class HextechRuneConfiguration
 			snapshot.RandomForgeDirectGrant,
 			snapshot.ModEnabled,
 			ClampChaosRuneChancePercent(snapshot.ChaosRuneChancePercent),
-			snapshot.GodslayerTrial);
+			snapshot.GodslayerTrial)
+		{
+			AdventureLoopsEnabled = snapshot.AdventureLoopsEnabled
+		};
 	}
 
 	internal static HextechRarityWeights NormalizeRarityWeights(HextechRarityWeights weights, HextechRarityWeights fallback)

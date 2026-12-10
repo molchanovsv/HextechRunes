@@ -11,15 +11,17 @@ internal sealed partial class HextechMayhemModifier
 		bool replayOneShotPowers = false)
 	{
 		int? maxHpBaseOverride = replayOneShotPowers ? creature.MaxHp : null;
-		_ = CaptureMonsterMaxHpCoefficientBase(
+		int baseMaxHp = CaptureMonsterMaxHpCoefficientBase(
 			creature,
 			maxHpBaseOverride,
 			out bool migratedLegacyCoefficients);
-		if (migratedLegacyCoefficients)
+		if (migratedLegacyCoefficients
+			|| (HextechAdventureScaling.CompletedCycles(RunState.CurrentActIndex) > 0 && HextechAdventureScaling.IsActive(RunState)))
 		{
-			// 旧存档的 persistent markers 已经置位，后续各 effect 会跳过 Apply。
-			// 基准迁移后必须在这里统一投影一次，否则旧实际 MaxHp 会与新基准永久脱节。
-			await ReapplyMonsterMaxHpCoefficients(creature);
+			// 循环基础生命加成无需海克斯触发；旧存档的标记也可能跳过效果的 Apply。
+			await ProjectMonsterMaxHpCoefficients(creature, maxHpBaseOverride == null
+				? ReconcileObservedMonsterMaxHpChange(creature, baseMaxHp)
+				: baseMaxHp);
 		}
 
 		await HextechEnemyHexDispatcher.ForEachActiveOrdered(
@@ -148,9 +150,15 @@ internal sealed partial class HextechMayhemModifier
 		{
 			baseMaxHp = ReconcileObservedMonsterMaxHpChange(creature, baseMaxHp);
 		}
+		await ProjectMonsterMaxHpCoefficients(creature, baseMaxHp);
+	}
 
-		decimal scale = GetMonsterMaxHpCoefficientScale(creature);
-		int expectedMaxHp = (int)Math.Clamp(Math.Floor(baseMaxHp * scale), 1m, int.MaxValue);
+	private async Task ProjectMonsterMaxHpCoefficients(Creature creature, int baseMaxHp)
+	{
+		bool adventure = HextechAdventureScaling.IsActive(RunState);
+		decimal scale = GetMonsterMaxHpCoefficientScale(creature, adventure);
+		int cap = adventure ? HextechCreatureStatLimits.StatHardCap : int.MaxValue;
+		int expectedMaxHp = (int)Math.Clamp(Math.Floor(baseMaxHp * scale), 1m, cap);
 		int delta = expectedMaxHp - creature.MaxHp;
 		if (delta > 0)
 		{
@@ -202,14 +210,20 @@ internal sealed partial class HextechMayhemModifier
 		}
 	}
 
-	private decimal GetMonsterMaxHpCoefficientScale(Creature creature)
+	private decimal GetMonsterMaxHpCoefficientScale(Creature creature, bool adventure)
 	{
 		HextechEnemyHexContext context = new(this);
-		return HextechEnemyCoefficientHelper.CombineBonusFractionsByHex(
-			HextechEnemyHexEffects.GetActive(this)
-				.OfType<IHextechEnemyMaxHpCoefficientProvider>()
-				.Select(provider =>
-				(((HextechEnemyHexEffect)provider).Kind, provider.GetMaxHpBonusFraction(context, creature))));
+		var contributions = GetActiveEnemyHexEffects(out _)
+			.OfType<IHextechEnemyMaxHpCoefficientProvider>()
+			.Select(provider => (((HextechEnemyHexEffect)provider).Kind, Bonus: provider.GetMaxHpBonusFraction(context, creature)));
+		if (!adventure)
+		{
+			return HextechEnemyCoefficientHelper.CombineBonusFractionsByHex(contributions);
+		}
+
+		RoomType room = creature.CombatState?.Encounter?.RoomType ?? RunState.CurrentRoom?.RoomType ?? RoomType.Monster;
+		return 1m + HextechAdventureScaling.EnemyHpBonus(RunState.CurrentActIndex, room)
+			+ contributions.Sum(static contribution => contribution.Bonus);
 	}
 
 	private static async Task GainMonsterMaxHpWithoutHeal(Creature creature, int amount)

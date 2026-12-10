@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "켜면 모루를 얻을 때 3개 중 하나를 정하는 대신 무작위로 하나를 바로 획득합니다. 멀티플레이에서는 호스트 설정을 따릅니다.",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "모드 활성화",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "비활성화하면 다음 등반부터 이 모드가 등반에 적용되지 않습니다. 멀티플레이에서는 호스트 설정을 따릅니다.",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "모험 루프",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "최종 보스 처치 후 다음 루프를 시작할지 선택합니다. 새 등반에 적용됩니다. 멀티플레이에서는 호스트의 설정을 따릅니다.",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "버전 업데이트 안내 표시",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "활성화하면 메인 메뉴 좌측 하단에 이 모드의 버전 확인 안내가 표시됩니다. 비활성화하면 숨겨집니다.",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "적 증강 접기",

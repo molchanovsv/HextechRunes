@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Multiplayer;
+
 namespace HextechRunes;
 
 internal static class HextechStableRandom
@@ -89,11 +91,17 @@ internal static class HextechStableRandom
 	{
 		RunState runState = (RunState)player.RunState;
 		int slot = runState.GetPlayerSlotIndex(player);
-		return PlayerIdentityKey(slot, player.NetId);
+		return PlayerIdentityKey(slot, player.NetId, isSolo: runState.Players.Count == 1);
 	}
 
-	internal static string PlayerIdentityKey(int slot, ulong netId)
+	internal static string PlayerIdentityKey(int slot, ulong netId, bool isSolo)
 	{
+		// 单人回放会改写 NetId；以原版单机 ID 保留录制时的稳定随机结果。
+		if (isSolo)
+		{
+			netId = NetSingleplayerGameService.defaultNetId;
+		}
+
 		return netId != 0UL
 			? $"net:{netId}"
 			: $"slot:{slot}";

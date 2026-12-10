@@ -11,6 +11,10 @@ src/Hooks/Combat/HextechCombatHooks.PowerCompat.cs | EntropyTurnStartPatch
 src/Hooks/Combat/HextechCombatHooks.PowerCompat.cs | HextechCombatHooks
 src/Hooks/Combat/HextechCombatHooks.PowerCompat.cs | StormAfterCardPlayedPatch
 src/Hooks/Combat/HextechCombatHooks.PowerCompat.cs | StormBeforeCardPlayedPatch
+src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | DrawDistinctChestRelics
+src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | DrawFromAllRarities
+src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | HextechAdventureRelicHooks
+src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | StockDistinctRelics
 src/Powers/HextechDragonSoulPowers.cs | HextechChemtechDragonSoulPower
 src/Powers/HextechDragonSoulPowers.cs | HextechCloudDragonSoulPower
 src/Powers/HextechDragonSoulPowers.cs | HextechDragonSoulPower

@@ -28,7 +28,10 @@ internal static partial class HextechRuneConfigMenuHooks
 		/// <summary>本机 UI 偏好：隐藏遗物开关、更新提示、敌方海克斯折叠、选择二次确认；不进运行配置快照。</summary>
 		UiPreferences = 1 << 5,
 
-		/// <summary>导入分享码写入的集合:刻意排除 <see cref="ModEnabled"/> 与 <see cref="UiPreferences"/>。</summary>
+		/// <summary>冒险循环开关，随房主同步，独立于分享码。</summary>
+		AdventureLoops = 1 << 6,
+
+		/// <summary>导入分享码写入的数值与符文池分组。</summary>
 		ShareCode = ActCounts | RunePools | ForgePool | Details
 	}
 
@@ -73,6 +76,7 @@ internal static partial class HextechRuneConfigMenuHooks
 		internal bool RandomForgeDirectGrant;
 		internal bool PreventConsecutiveSilverRunes;
 		internal bool ModEnabled;
+		internal bool AdventureLoopsEnabled;
 
 		// UI 偏好不属于运行配置快照,单独走 HextechUiPreferences 的持久化路径。
 		internal bool ShowHiddenRelicsToggle;
@@ -105,6 +109,7 @@ internal static partial class HextechRuneConfigMenuHooks
 				RandomForgeDirectGrant = snapshot.RandomForgeDirectGrant,
 				PreventConsecutiveSilverRunes = snapshot.PreventConsecutiveSilverRunes,
 				ModEnabled = snapshot.ModEnabled,
+				AdventureLoopsEnabled = snapshot.AdventureLoopsEnabled,
 				ShowHiddenRelicsToggle = showHiddenRelicsToggle,
 				ShowUpdateNotice = showUpdateNotice,
 				CollapseEnemyHexes = collapseEnemyHexes,
@@ -130,7 +135,10 @@ internal static partial class HextechRuneConfigMenuHooks
 				ForgePrice,
 				RandomForgeDirectGrant,
 				ModEnabled,
-				ChaosRuneChancePercent);
+				ChaosRuneChancePercent)
+			{
+				AdventureLoopsEnabled = AdventureLoopsEnabled
+			};
 		}
 
 		/// <summary>
@@ -182,6 +190,11 @@ internal static partial class HextechRuneConfigMenuHooks
 			if ((fields & PendingFields.ModEnabled) != 0)
 			{
 				ModEnabled = snapshot.ModEnabled;
+			}
+
+			if ((fields & PendingFields.AdventureLoops) != 0)
+			{
+				AdventureLoopsEnabled = snapshot.AdventureLoopsEnabled;
 			}
 
 			if ((fields & PendingFields.UiPreferences) != 0)

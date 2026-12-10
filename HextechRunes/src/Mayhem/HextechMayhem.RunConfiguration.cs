@@ -36,6 +36,10 @@ internal sealed partial class HextechMayhemModifier
 	internal bool IsModActiveForRun => _runContext.UnsupportedGameModeReason == null
 		&& (_runContext.ModActiveForRun ?? ModEnabled);
 
+	internal bool AdventureLoopsEnabled => _runContext.RunConfigurationSnapshot?.AdventureLoopsEnabled == true;
+
+	internal bool IsGodslayerTrial => _runContext.RunConfigurationSnapshot?.GodslayerTrial == true;
+
 	internal bool IsGameModeUnsupported => _runContext.UnsupportedGameModeReason != null;
 
 	/// <summary>
@@ -213,7 +217,9 @@ internal sealed partial class HextechMayhemModifier
 		int ChaosRuneChancePercent,
 		// 普通局为 false 不写出，存档 JSON 与不带该字段时逐字节一致。
 		[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-		bool GodslayerTrial)
+		bool GodslayerTrial,
+		[property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+		bool AdventureLoopsEnabled)
 	{
 		public RunConfigurationSnapshotJson(HextechRunConfigurationSnapshot snapshot)
 			: this(
@@ -232,7 +238,8 @@ internal sealed partial class HextechMayhemModifier
 				snapshot.RandomForgeDirectGrant,
 				snapshot.ModEnabled,
 				snapshot.ChaosRuneChancePercent,
-				snapshot.GodslayerTrial)
+				snapshot.GodslayerTrial,
+				snapshot.AdventureLoopsEnabled)
 		{
 		}
 

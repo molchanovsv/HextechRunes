@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "オンにすると、金床を獲得する際に3択画面を開かず、ランダムで1つを直接獲得します。マルチプレイではホストの設定に従います。",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "MODを有効化",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "無効にすると、このMODは次のランから無効になり、バニラバージョンと同じ挙動になります（現在進行中のランには影響しません）。マルチプレイでは、ホストの設定に従います。",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "冒険ループ",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "最終ボス撃破後に次の周回を始めるか選べます。新しいランに適用されます。マルチプレイではホストの設定に従います。",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "バージョン更新通知を表示",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "有効にすると、メインメニュー左下にランダムミッド：メイヘムのバージョン確認通知が表示されます。無効にすると非表示になります。",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "敵Hexルーンを折りたたむ",

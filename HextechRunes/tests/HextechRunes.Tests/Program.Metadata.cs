@@ -366,9 +366,18 @@ internal static partial class Program
 	[HextechTest]
 	private static void StableRandomPlayerIdentityUsesNetIdBeforeLocalSlot()
 	{
-		Equal("net:123456789", HextechStableRandom.PlayerIdentityKey(0, 123456789UL), "host-local slot");
-		Equal("net:123456789", HextechStableRandom.PlayerIdentityKey(1, 123456789UL), "client-local slot");
-		Equal("slot:2", HextechStableRandom.PlayerIdentityKey(2, 0UL), "local fallback");
+		Equal("net:123456789", HextechStableRandom.PlayerIdentityKey(0, 123456789UL, isSolo: false), "host-local slot");
+		Equal("net:123456789", HextechStableRandom.PlayerIdentityKey(1, 123456789UL, isSolo: false), "client-local slot");
+		Equal("slot:2", HextechStableRandom.PlayerIdentityKey(2, 0UL, isSolo: false), "local fallback");
+	}
+
+	[HextechTest]
+	private static void StableRandomSoloIdentitySurvivesReplayAnonymization()
+	{
+		string live = HextechStableRandom.PlayerIdentityKey(0, 1UL, isSolo: true);
+		Equal("net:1", live, "ordinary single-player runs keep their established seed salt");
+		Equal(live, HextechStableRandom.PlayerIdentityKey(0, 1302488240UL, isSolo: true),
+			"replaying with an anonymized player ID does not change the solo seed salt");
 	}
 
 	[HextechTest]

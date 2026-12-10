@@ -36,7 +36,7 @@ internal static class HextechGodslayerTrial
 
 	internal static bool IsTrialRun(HextechMayhemModifier modifier)
 	{
-		return modifier.GetEffectiveRunConfigurationSnapshot().GodslayerTrial
+		return modifier.IsGodslayerTrial
 			&& !HextechPlayerContextHelper.IsNetworkMultiplayerRun();
 	}
 

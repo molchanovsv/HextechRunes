@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "Cuando está activado, al obtener una forja se concede una al azar en lugar de abrir la pantalla de tres opciones. En multijugador sigue la configuración del anfitrión.",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "Activar mod",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "Si lo desactivas, este mod dejará de aplicarse a partir de la próxima partida y el juego será igual al original (la partida en curso no se verá afectada). En multijugador se usa la configuración del anfitrión.",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "Ciclos de aventura",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "Tras derrotar al jefe final, puedes iniciar otro ciclo. Se aplica a partidas nuevas. En multijugador rige el ajuste del anfitrión.",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "Mostrar aviso de actualización",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "Cuando está activado, el menú principal muestra el aviso de versión de ARAM: Caos en la esquina inferior izquierda. Desactívalo para ocultarlo.",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "Contraer hexes enemigos",

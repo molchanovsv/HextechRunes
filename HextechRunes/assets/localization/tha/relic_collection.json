@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "เมื่อเปิดใช้งาน การได้รับช่างหลอมจะมอบแบบสุ่มหนึ่งอันแทนการเปิดหน้าจอเลือกสามตัวเลือก ในโหมดหลายคนจะเป็นไปตามการตั้งค่าของเจ้าของห้อง",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "เปิดใช้งานม็อด",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "เมื่อปิด ม็อดนี้จะหยุดมีผลตั้งแต่การเดินทางครั้งถัดไป และเกมจะเหมือนต้นฉบับทุกประการ (การเดินทางที่กำลังเล่นอยู่จะไม่ได้รับผลกระทบ) ในโหมดหลายคนจะใช้การตั้งค่าของเจ้าของห้อง",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "ลูปการผจญภัย",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "หลังปราบบอสสุดท้าย คุณเลือกเริ่มลูปใหม่ได้ มีผลกับการเดินทางครั้งใหม่ โหมดหลายคนใช้การตั้งค่าของเจ้าของห้อง",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "แสดงประกาศอัปเดตเวอร์ชัน",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "เมื่อเปิดใช้งาน เมนูหลักจะแสดงประกาศตรวจสอบเวอร์ชันของ ARAM: Mayhem ที่มุมล่างซ้าย ปิดเพื่อซ่อน",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "พับเฮกซ์ศัตรู",

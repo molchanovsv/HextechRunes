@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "When enabled, gaining a forge grants one at random instead of opening the three-choice screen. In multiplayer this follows the host's setting.",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "Enable mod",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "When off, this mod stops affecting runs starting from your next run, matching the vanilla game (your current run is unaffected). In multiplayer this follows the host's setting.",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "Adventure loops",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "After the final boss, choose whether to start another loop. Applies to new runs. In multiplayer, the host sets the rule.",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "Show version update notice",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "When enabled, the main menu shows the ARAM: Mayhem version-check notice in the lower-left corner. Disable to hide it.",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "Collapse enemy hexes",

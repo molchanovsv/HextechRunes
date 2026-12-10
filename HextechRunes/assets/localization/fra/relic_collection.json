@@ -53,6 +53,8 @@
   "HEXTECH_RANDOM_FORGE_TOGGLE_DESCRIPTION": "Lorsque activé, obtenir un forgeur en octroie un au hasard au lieu d'ouvrir l'écran de choix parmi 3. En multijoueur, suit le réglage de l'hôte.",
   "HEXTECH_MOD_ENABLED_TOGGLE_TITLE": "Activer le mod",
   "HEXTECH_MOD_ENABLED_TOGGLE_DESCRIPTION": "Lorsque désactivé, ce mod n'affecte plus les parties à compter de votre prochaine partie, comme en jeu vanilla (votre partie en cours reste inchangée). En multijoueur, suit le réglage de l'hôte.",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_TITLE": "Boucles d’aventure",
+  "HEXTECH_ADVENTURE_LOOPS_TOGGLE_DESCRIPTION": "Après le boss final, choisissez de démarrer une nouvelle boucle. S’applique aux nouvelles parties. En multijoueur, le réglage de l’hôte fait foi.",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_TITLE": "Afficher l'avis de mise à jour",
   "HEXTECH_SHOW_UPDATE_NOTICE_TOGGLE_DESCRIPTION": "Lorsque activé, le menu principal affiche la vérification de version d'ARAM: Mayhem en bas à gauche. Désactivez pour la masquer.",
   "HEXTECH_COLLAPSE_ENEMY_HEXES_TOGGLE_TITLE": "Replier les maléfices ennemis",

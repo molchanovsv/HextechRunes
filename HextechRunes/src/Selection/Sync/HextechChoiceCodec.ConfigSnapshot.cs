@@ -103,9 +103,13 @@ internal static partial class HextechChoiceCodec
 		// 未版本化的尾部可选 int,按追加顺序解码,避免改 snapshot 版本号/定长计数:
 		// 1) 模组总开关:旧 payload 没有时解码端回退到 fallback(默认开启);
 		// 2) 混沌海克斯概率:旧 payload 没有时回退到 DefaultChaosRuneChancePercent。
-		// 以后再加尾部字段只能继续往后追加,不能插入或重排。
+		// 3) 冒险循环开关:只在开启时追加,缺失视为关闭。
 		payload.Add(snapshot.ModEnabled ? 1 : 0);
 		payload.Add(HextechRuneConfiguration.ClampChaosRuneChancePercent(snapshot.ChaosRuneChancePercent));
+		if (snapshot.AdventureLoopsEnabled)
+		{
+			payload.Add(1);
+		}
 	}
 
 	private static bool TryDecodeRunConfigurationSnapshot(
@@ -182,7 +186,7 @@ internal static partial class HextechChoiceCodec
 			return false;
 		}
 
-		// 尾部可选 int(见 AppendRunConfigurationSnapshot):模组总开关、混沌海克斯概率。
+		// 尾部可选 int，顺序与 AppendRunConfigurationSnapshot 一致。
 		bool modEnabled = fallback.ModEnabled;
 		if (payload.Count > forgeListNextCursor)
 		{
@@ -208,7 +212,10 @@ internal static partial class HextechChoiceCodec
 			forgePrice,
 			randomForgeDirectGrant,
 			modEnabled,
-			chaosRuneChancePercent));
+			chaosRuneChancePercent)
+		{
+			AdventureLoopsEnabled = payload.Count > forgeListNextCursor + 2 && payload[forgeListNextCursor + 2] == 1
+		});
 		return true;
 	}
 
