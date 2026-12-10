@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "مفترق البرج",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "الحارس الأخير",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "يعم الصمت الساحة. لم يعد [gold]{BossName}[/gold] يسد طريقك.\n\nيلمع أمامك بابان. وراء أحدهما درج يصعد نحو المعماري. ومن الآخر يهب تيار بارد يثير الغبار عند قدميك.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "الصعود إلى المعماري",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "أكمل صعودك.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "مواصلة الطريق",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "حاول فتح الباب المظلم عند نهاية الساحة.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "تخطو إلى النور. يمتد أمامك درج يصعد إلى المعماري.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "الباب المظلم بارد عند لمسه. شيء ما يتحرك خلفه، لكنه لا ينفتح. ما زال الباب الآخر يضيء.",
   "MIRACLE_EVENT.pages.INITIAL.description": "يظهر باب من العدم. لا غرفة خلفه — فقط نهر بطيء من [purple]ضوء النجوم[/purple]، وهمسة لا تنتمي إلى أي عصر:\n\n«أيها المؤمن — الإله [gold]كريم[/gold] و[red]جشع[/red]. [gold]قدّم[/gold] له، أو [gold]خذ[/gold] منه؛ لكن كل صفقة تترك صدى في العالم.»\n\nتتوهج أربع هالات أمامك، كل واحدة تشير إلى رغبة.",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "صياغة",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "ساوم على [gold]الصياغات[/gold].",

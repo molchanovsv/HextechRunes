@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "Encruzilhada da Torre",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "O último guardião",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "A arena silencia. [gold]{BossName}[/gold] já não bloqueia seu caminho.\n\nDuas portas cintilam à sua frente. Atrás de uma, uma escada sobe até o Arquiteto. Da outra, uma corrente fria levanta a poeira aos seus pés.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "Subir até o Arquiteto",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "Conclua a subida.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "Seguir em frente",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "Tente abrir a porta escura no fim da arena.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "Você entra na luz. À frente, a escadaria sobe até o Arquiteto.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "A porta escura está gelada. Algo se move do outro lado, mas ela não se abre. A outra porta ainda brilha.",
   "MIRACLE_EVENT.pages.INITIAL.description": "Uma porta surge do vazio, em silêncio. Atrás dela não há sala alguma, apenas um lento rio de [purple]luz estelar[/purple] e um sussurro que não pertence a era nenhuma:\n\n\"Crente, o Divino é [gold]generoso[/gold] e também [red]ganancioso[/red]. [gold]Oferte[/gold] a ele ou [gold]tome[/gold] dele; mas toda barganha deixa um eco no mundo.\"\n\nQuatro halos se acendem diante de você, um após o outro, cada um apontando para um desejo.",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "Forjadores",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "Negocie [gold]forjadores[/gold] com o Divino.",

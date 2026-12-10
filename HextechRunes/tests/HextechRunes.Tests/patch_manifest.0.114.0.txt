@@ -1,6 +1,10 @@
 ﻿# 由 HEXTECH_WRITE_PATCH_MANIFEST=1 生成;每行 = 补丁类 id | 目标 | 补丁方法(优先级; before/after)。
 abyssal.automaton-channel | MegaCrit.Sts2.Core.Commands.OrbCmd.Channel(PlayerChoiceContext,OrbModel,Player) | prefix(400)
 abyssal.regent-forge | MegaCrit.Sts2.Core.Commands.ForgeCmd.Forge(Decimal,Player,AbstractModel) | prefix?(200)
+adventures.crossroads.boss-loot | MegaCrit.Sts2.Core.Rewards.RewardsSet.WithRewardsFromRoom(*) | transpiler(400)
+adventures.crossroads.enter | targetmethod(CrossroadsEntry) | transpiler(400)
+adventures.crossroads.exit | MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Proceed(*) | prefix?(200)
+adventures.crossroads.portrait | MegaCrit.Sts2.Core.Models.EventModel.CreateInitialPortrait(*) | prefix?(200)
 assets.enchantment-icon | MegaCrit.Sts2.Core.Models.EnchantmentModel.Icon(*) [Getter] | postfix(400)
 assets.power-big-icon | MegaCrit.Sts2.Core.Models.PowerModel.BigIcon(*) [Getter] | postfix(400)
 assets.power-dumb-hover-tip | MegaCrit.Sts2.Core.Models.PowerModel.GetDumbHoverTip(*) | postfix(400)

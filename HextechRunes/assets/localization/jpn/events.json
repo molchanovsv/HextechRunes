@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "塔の分かれ道",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "最後の守護者",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "闘技場に静けさが戻る。[gold]{BossName}[/gold]はもう道をふさがない。\n\n前方に二つの扉が揺らめく。一方の奥には建築家へと続く階段。もう一方からは冷たい風が吹き、足元の埃を巻き上げる。",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "建築家のもとへ",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "塔の登攀を終える。",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "先へ進む",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "闘技場の奥にある暗い扉を押してみる。",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "光の中へ踏み出すと、建築家のもとへと続く階段が伸びている。",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "暗い扉はひどく冷たい。向こうで何かが動くが、扉は開かない。隣の扉にはまだ光が差している。",
   "MIRACLE_EVENT.pages.INITIAL.description": "虚空に、一枚の扉が音もなく浮かび上がる。扉の向こうに部屋はない。ゆるやかに流れる[purple]星の河[/purple]と、どの時代にも属さない囁きがあるだけだ。\n\n「信徒よ――神は[gold]寛大[/gold]にして、[red]貪欲[/red]なり。神に[gold]捧げる[/gold]か、神に[gold]求める[/gold]か。だが、あらゆる取引は世界に残響を残す」\n\n四つの光輪が次々と灯り、それぞれがひとつの渇望を指し示す。",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "鍛造器",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "神と[gold]鍛造器[/gold]を取引する。",

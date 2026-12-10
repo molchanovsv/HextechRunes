@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "Развилка Шпиля",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "Страж Шпиля",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "Арена затихает. Последний противник — [gold]{BossName}[/gold] — пал.\n\nПеред вами мерцают две двери. За одной лестница ведёт к Архитектору. Из другой тянет холодом, и пыль у ваших ног приходит в движение.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "Подняться к Архитектору",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "Завершить восхождение.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "Продолжить путь",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "Попробовать открыть тёмную дверь.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "Вы ступаете на свет. Впереди тянется лестница к Архитектору.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "Тёмная дверь холодна на ощупь. За ней что-то шевелится, но створка не поддаётся. Свет за соседней дверью ещё горит.",
   "MIRACLE_EVENT.pages.INITIAL.description": "Из пустоты беззвучно возникает дверь. За ней нет комнаты — лишь медленно текущая [purple]звёздная река[/purple] и шёпот, не принадлежащий ни одной эпохе:\n\n«Верующий, божество [gold]щедро[/gold] — и [red]алчно[/red]. [gold]Принеси[/gold] ему жертву или [gold]потребуй[/gold] у него дар; но каждая сделка оставляет в мире эхо».\n\nПеред вами один за другим загораются четыре ореола, и каждый указывает на своё желание.",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "Кузнецы",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "Торговаться с божеством за [gold]кузнецов[/gold].",

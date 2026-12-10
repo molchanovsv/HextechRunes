@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "Encrucijada de la Aguja",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "El último guardián",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "La arena queda en silencio. [gold]{BossName}[/gold] ya no te cierra el paso.\n\nDos puertas brillan ante ti. Tras una, una escalera asciende hacia el Arquitecto. De la otra llega una corriente fría que levanta el polvo a tus pies.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "Subir hacia el Arquitecto",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "Completa el ascenso.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "Seguir adelante",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "Intenta abrir la puerta oscura al fondo de la arena.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "Entras en la luz. La escalera se alza ante ti, rumbo al Arquitecto.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "La puerta oscura está helada. Algo se mueve al otro lado, pero la puerta no cede. La puerta de al lado aún brilla.",
   "MIRACLE_EVENT.pages.INITIAL.description": "Del vacío surge una puerta sin hacer ruido. Tras ella no hay ninguna estancia, solo un lento río de [purple]luz estelar[/purple] y un susurro que no pertenece a ninguna era:\n\n«Creyente: lo divino es [gold]generoso[/gold] y también [red]codicioso[/red]. [gold]Ofréndale[/gold] algo o [gold]reclámale[/gold] algo; pero cada trato deja un eco en el mundo».\n\nCuatro halos se encienden ante ti, uno tras otro, y cada uno señala un deseo.",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "Forjadores",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "Negocias con lo divino por [gold]forjadores[/gold].",

@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "ทางแยกแห่งยอดหอคอย",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "ผู้พิทักษ์คนสุดท้าย",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "ลานประลองเงียบลง [gold]{BossName}[/gold] ไม่อาจขวางทางคุณได้อีก\n\nประตูสองบานส่องแสงอยู่เบื้องหน้า บานหนึ่งเปิดสู่บันไดที่ทอดขึ้นไปหาสถาปนิก อีกบานมีลมเย็นพัดฝุ่นตรงปลายเท้าคุณให้ปลิวว่อน",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "ขึ้นไปหาสถาปนิก",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "จบการปีนหอคอย",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "เดินหน้าต่อ",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "ลองเปิดประตูมืดที่ปลายลานประลอง",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "คุณก้าวสู่แสงสว่าง เบื้องหน้าคือบันไดที่ทอดขึ้นไปหาสถาปนิก",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "ประตูมืดเย็นเฉียบ มีบางสิ่งขยับอยู่หลังประตู แต่บานประตูไม่ยอมเปิด อีกบานยังคงส่องแสง",
   "MIRACLE_EVENT.pages.INITIAL.description": "ประตูบานหนึ่งผุดขึ้นจากความว่างเปล่าอย่างเงียบงัน เบื้องหลังประตูไม่มีห้องใด มีเพียง[purple]สายธารแห่งดวงดาว[/purple]ที่ไหลเอื่อย และเสียงกระซิบที่ไม่ได้เป็นของยุคสมัยใด\n\n\"ผู้ศรัทธาเอ๋ย เทพเจ้านั้นทั้ง[gold]ใจกว้าง[/gold]และ[red]ละโมบ[/red] จง[gold]บูชา[/gold]แด่พระองค์ หรือ[gold]ทวงขอ[/gold]จากพระองค์ แต่ทุกการแลกเปลี่ยนย่อมทิ้งเสียงสะท้อนไว้บนโลก\"\n\nรัศมีสี่วงสว่างขึ้นตรงหน้าคุณทีละวง แต่ละวงชี้ไปยังความปรารถนาหนึ่ง",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "ช่างหลอม",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "แลกเปลี่ยน[gold]ช่างหลอม[/gold]กับเทพเจ้า",

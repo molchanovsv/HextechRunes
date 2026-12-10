@@ -1,4 +1,13 @@
 {
+  "HEXTECH_ADVENTURE_CROSSROADS.title": "Cruce de la Aguja",
+  "HEXTECH_ADVENTURE_CROSSROADS.bossFallback": "El guardián final",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.description": "La arena enmudece. [gold]{BossName}[/gold] ya no bloquea el camino.\n\nDos puertas resplandecen frente a ti. Una revela una escalera hacia el Arquitecto. De la otra sopla un aire frío que agita el polvo bajo tus pies.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.title": "Subir con el Arquitecto",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.description": "Termina el ascenso.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.title": "Continuar el camino",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.description": "Prueba la puerta oscura al final de la arena.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.ARCHITECT.resolution": "Entras en la luz. Frente a ti, la escalera sube hacia el Arquitecto.",
+  "HEXTECH_ADVENTURE_CROSSROADS.pages.INITIAL.options.CONTINUE.resolution": "La puerta oscura está fría al tacto. Algo se mueve detrás, pero no se abre. La otra puerta sigue brillando.",
   "MIRACLE_EVENT.pages.INITIAL.description": "Una puerta emerge del vacío en silencio. Del otro lado no hay ninguna habitación, solo un lento río de [purple]luz de estrellas[/purple] y un susurro que no pertenece a ninguna época:\n\n\"Creyente, lo divino es [gold]generoso[/gold], pero también [red]codicioso[/red]. [gold]Ofrécele[/gold] algo o [gold]tómalo[/gold] de él; pero cada trato deja un eco en el mundo.\"\n\nCuatro halos se encienden frente a ti, uno tras otro, y cada uno apunta a un deseo.",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.title": "Forjadores",
   "MIRACLE_EVENT.pages.INITIAL.options.FORGE.description": "Negocia con lo divino por [gold]forjadores[/gold].",
