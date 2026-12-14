@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "Даёт [gold]Панцирь[/gold], равный этому количеству, в начале хода.",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "Даёт [blue]{Amount}[/blue] [gold]Панцирь[/gold] в начале хода.",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "Душа химтек-дракона",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "Даёт случайное зелье, в начале вашего хода, равном этому количеству.",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "В начале хода этого существа получает [blue]{Amount}[/blue] случайных зелий.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "В конце вашего хода потеряйте [blue]1[/blue] ОЗ и до конца боя улучшите до указанного количества случайных неулучшенных карт в руке.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "В конце вашего хода потеряйте [blue]1[/blue] ОЗ и до конца боя улучшите не более [blue]{Amount}[/blue] случайных неулучшенных карт в руке.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "Душа облачного дракона",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "Вы добираете столько карт, сколько у вас этого эффекта, в начале вашего хода.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "Вы добираете [blue]{Amount}[/blue] {Amount:plural(ru):карту|карты|карт} в начале хода.",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "ВСЕ ваши карты [gold]эфирные[/gold].",
   "HEXTECH_SOAR_POWER.title": "Крылья",
   "HEXTECH_SOAR_POWER.description": "Получает на [blue]50%[/blue] меньше урона от Атак. В конце каждого раунда теряет [blue]1[/blue] заряд.",
-  "HEXTECH_SOAR_POWER.smartDescription": "Получает на [blue]50%[/blue] меньше урона от Атак. Осталось раундов: [blue]{Amount}[/blue]."
+  "HEXTECH_SOAR_POWER.smartDescription": "Получает на [blue]50%[/blue] меньше урона от Атак. Осталось раундов: [blue]{Amount}[/blue].",
+  "GRIEVOUS_WOUNDS_POWER.title": "Тяжёлые раны",
+  "GRIEVOUS_WOUNDS_POWER.description": "Когда этот враг должен восстановить ОЗ, он получает столько же защиты. Такая защита сохраняется между ходами.",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "Когда этот враг должен восстановить ОЗ, он получает столько же защиты. Такая защита сохраняется между ходами."
 }

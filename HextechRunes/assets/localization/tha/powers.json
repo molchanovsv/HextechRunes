@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "ตอนเริ่มต้นเทิร์น ได้รับ [gold]เกราะโลหะ[/gold] เท่ากับจำนวนนี้",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "ตอนเริ่มต้นเทิร์นของสิ่งมีชีวิตนี้ ได้รับ [blue]{Amount}[/blue] [gold]เกราะโลหะ[/gold]",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "วิญญาณมังกรเคมเทค",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "ตอนเริ่มต้นเทิร์น รับขวดยาแบบสุ่มเท่ากับจำนวนนี้",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "ตอนเริ่มต้นเทิร์นของสิ่งมีชีวิตนี้ รับขวดยาแบบสุ่ม [blue]{Amount}[/blue] ขวด",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "เมื่อจบเทิร์น เสีย HP [blue]1[/blue] และสุ่มอัปเกรดการ์ดในมือที่ยังไม่อัปเกรดสูงสุดตามจำนวนนี้จนจบการต่อสู้",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "เมื่อจบเทิร์น เสีย HP [blue]1[/blue] และสุ่มอัปเกรดการ์ดในมือที่ยังไม่อัปเกรดสูงสุด [blue]{Amount}[/blue] ใบจนจบการต่อสู้",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "วิญญาณมังกรเมฆา",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "จั่วการ์ดเพิ่มเท่ากับจำนวนนี้ทุกเทิร์น",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "จั่วการ์ดเพิ่ม [blue]{Amount}[/blue] ใบทุกเทิร์น",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "การ์ดทั้งหมดของคุณมี[gold]กึ่งสลาย[/gold]",
   "HEXTECH_SOAR_POWER.title": "ร่อนเหิน",
   "HEXTECH_SOAR_POWER.description": "ได้รับความเสียหายจากการโจมตีลดลง [blue]50%[/blue] ลดลง [blue]1[/blue] ทุกท้ายรอบ",
-  "HEXTECH_SOAR_POWER.smartDescription": "ได้รับความเสียหายจากการโจมตีลดลง [blue]50%[/blue] (เหลืออีก [blue]{Amount}[/blue] รอบ)"
+  "HEXTECH_SOAR_POWER.smartDescription": "ได้รับความเสียหายจากการโจมตีลดลง [blue]50%[/blue] (เหลืออีก [blue]{Amount}[/blue] รอบ)",
+  "GRIEVOUS_WOUNDS_POWER.title": "บาดแผลฉกรรจ์",
+  "GRIEVOUS_WOUNDS_POWER.description": "เมื่อศัตรูตัวนี้จะฟื้น HP มันได้รับบล็อกเท่ากันแทน บล็อกนี้คงอยู่ข้ามเทิร์น",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "เมื่อศัตรูตัวนี้จะฟื้น HP มันได้รับบล็อกเท่ากันแทน บล็อกนี้คงอยู่ข้ามเทิร์น"
 }

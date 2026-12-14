@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
+
 namespace HextechRunes;
 
 public sealed class HextechOceanDragonSoulPower : HextechPowerBase
@@ -123,34 +125,29 @@ public sealed class HextechMountainDragonSoulPower : HextechPowerBase
 public sealed class HextechChemtechDragonSoulPower : HextechPowerBase
 {
 	public override PowerType Type => PowerType.Buff;
-
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	public override async Task AfterSideTurnStart(CombatSide side, HextechCombatState combatState)
+	public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
 	{
-		if (side != Owner.Side || Amount <= 0m || !Owner.IsAlive || Owner.Player is not Player player)
-		{
-			return;
-		}
-
-		List<PotionModel> candidates = HextechGameApiCompat.GetPotionOptions(player).ToList();
-		if (candidates.Count == 0)
+		if (side != Owner.Side || Amount <= 0 || !Owner.IsAlive
+			|| Owner.Player is not { PlayerCombatState: { } state } player)
 		{
 			return;
 		}
 
 		Flash();
-		for (int i = 0; i < (int)Amount; i++)
+		await CreatureCmd.Damage(choiceContext, Owner, 1m, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+		if (!Owner.IsAlive)
 		{
-			PotionModel potion = HextechStableRandom.Pick(
-				candidates,
-				(RunState)player.RunState,
-				HextechStableRandom.PotionKey,
-				"chemtech-dragon-soul-potion",
-				HextechStableRandom.PlayerKey(player),
-				combatState.RoundNumber.ToString(),
-				i.ToString()).ToMutable();
-			await PotionCmd.TryToProcure(potion, player);
+			return;
+		}
+		List<CardModel> eligible = state.Hand.Cards.Where(static card => card.IsUpgradable && !card.IsUpgraded).ToList();
+		for (int i = 0; i < (int)Amount && eligible.Count > 0; i++)
+		{
+			int chosen = player.RunState.Rng.CombatCardGeneration.NextInt(eligible.Count);
+			CardModel card = eligible[chosen];
+			eligible.RemoveAt(chosen);
+			CardCmd.Upgrade(card, CardPreviewStyle.None);
 		}
 	}
 }

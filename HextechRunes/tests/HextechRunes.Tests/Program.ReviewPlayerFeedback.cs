@@ -132,26 +132,6 @@ internal static partial class Program
 	}
 
 	[HextechTest]
-	private static void LightEmUpCountsReplaysAndAutoPlays()
-	{
-		(HextechEnemyHexContext _, Player owner, Player teammate) = CreatePrismaticEnemyFixture();
-		LightEmUpRune rune = CreateMutableTestModel<LightEmUpRune>();
-		rune.Owner = owner;
-		StrikeIronclad strike = CreateMutableTestModel<StrikeIronclad>();
-		strike.Owner = owner;
-		StrikeIronclad foreign = CreateMutableTestModel<StrikeIronclad>();
-		foreign.Owner = teammate;
-
-		PlayFeedbackCard(rune, strike, playIndex: 0, playCount: 2, isAutoPlay: false);
-		PlayFeedbackCard(rune, strike, playIndex: 1, playCount: 2, isAutoPlay: false);
-		Equal(2, rune.SavedAttacksPlayedThisCombat, "a replay (PlayIndex=1) advances the volley progress");
-		PlayFeedbackCard(rune, strike, playIndex: 0, playCount: 1, isAutoPlay: true);
-		Equal(3, rune.SavedAttacksPlayedThisCombat, "an auto-played attack advances the volley progress");
-		PlayFeedbackCard(rune, foreign, playIndex: 0, playCount: 1, isAutoPlay: false);
-		Equal(3, rune.SavedAttacksPlayedThisCombat, "a teammate's attack does not advance the volley progress");
-	}
-
-	[HextechTest]
 	private static void ChainInSleeveCountsReplaysAndAutoPlaysLikeKunai()
 	{
 		(HextechEnemyHexContext _, Player owner, Player teammate) = CreatePrismaticEnemyFixture();

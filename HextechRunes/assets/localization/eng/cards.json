@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "At the start of your turn, gain [blue]{PlatingPower}[/blue] [gold]Plating[/gold].",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "The mountain does not retreat.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "Chemtech Dragon Soul",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "At the start of your turn, obtain [blue]{PotionCount}[/blue] random Potion.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "At the end of your turn, lose [blue]1[/blue] HP. Upgrade up to [blue]{Cards}[/blue] random unupgraded cards in your hand for the rest of combat.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "No one knows the answer before the cork pops.",
   "CLOUD_DRAGON_SOUL_CARD.title": "Cloud Dragon Soul",
   "CLOUD_DRAGON_SOUL_CARD.description": "Draw [blue]{Cards}[/blue] extra cards each turn.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "Snuff out their fire, then light your own.",
   "OK_BOOMERANG_CARD.title": "OK Boomerang",
   "OK_BOOMERANG_CARD.description": "Deal {Damage:diff()} damage to ALL enemies [blue]{Hits}[/blue] times.\nReturn this card to your hand.",
-  "OK_BOOMERANG_CARD.flavor": "It leaves like a joke and returns like a debt collector."
+  "OK_BOOMERANG_CARD.flavor": "It leaves like a joke and returns like a debt collector.",
+  "awakenSoulRune.selectionScreenPrompt": "Choose a Dragon Soul to add to your deck."
 }

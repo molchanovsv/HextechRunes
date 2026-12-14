@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "Baisse d'entropie",
   "ENTROPY_DECREASE.description": "Après que cette carte a été jouée [blue]1[/blue] fois, la retire de votre deck à la fin du combat.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Envoûtements cumulés",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Cette carte possède plusieurs envoûtements. Consultez les info-bulles ci-dessous pour chaque effet individuel."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Cette carte possède plusieurs envoûtements. Consultez les info-bulles ci-dessous pour chaque effet individuel.",
+  "NOURISHING.title": "Nourrissant",
+  "NOURISHING.description": "La première fois que vous jouez cette carte à chaque combat, récupérez [blue]{Amount}[/blue] PV.",
+  "NOURISHING.extraCardText": "La première fois que vous jouez cette carte à chaque combat, récupérez [blue]{Amount}[/blue] PV."
 }

@@ -4,7 +4,7 @@ public sealed class OverlordBloodArmorRune : HextechRelicBase
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DynamicVar("MaxHpPerStrength", 40m),
+		new DynamicVar("MissingHpPercent", 15m),
 		new PowerVar<StrengthPower>(1m)
 	];
 
@@ -20,7 +20,7 @@ public sealed class OverlordBloodArmorRune : HextechRelicBase
 			return Task.CompletedTask;
 		}
 
-		int strength = FloorToInt(Owner.Creature.MaxHp / DynamicVars["MaxHpPerStrength"].BaseValue);
+		int strength = CalculateStrength(Owner.Creature.MaxHp, Owner.Creature.CurrentHp, DynamicVars["MissingHpPercent"].BaseValue);
 		if (strength <= 0)
 		{
 			return Task.CompletedTask;
@@ -29,4 +29,7 @@ public sealed class OverlordBloodArmorRune : HextechRelicBase
 		Flash();
 		return PowerCmd.Apply<StrengthPower>(Owner.Creature, strength * DynamicVars.Strength.BaseValue, Owner.Creature, null);
 	}
+
+	internal static int CalculateStrength(decimal maximumHp, decimal currentHp, decimal thresholdPercent = 15m) =>
+		maximumHp <= 0m ? 0 : FloorToInt(Math.Clamp(maximumHp - currentHp, 0m, maximumHp) * 100m / (maximumHp * thresholdPercent));
 }

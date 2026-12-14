@@ -205,12 +205,6 @@ internal static partial class HextechCombatVfx
 		return PlayMissile(source, target, missileIndex, HextechTwinFlamesVfx.Build, "TwinFlamesMissile");
 	}
 
-	/// <summary>点亮他们！：原版借用的爆竹飞弹左右交替飞向目标，结算时序与魔法飞弹一致；画面内容见 <see cref="HextechLightEmUpVfx"/>。</summary>
-	internal static Task<bool> PlayLightEmUpMissile(Creature source, Creature target, int missileIndex)
-	{
-		return PlayMissile(source, target, missileIndex, HextechLightEmUpVfx.Build, "LightEmUpMissile");
-	}
-
 	/// <summary>
 	/// 第 <paramref name="missileIndex"/> 发飞弹：出手延迟 = 序号 × <see cref="MagicMissileLaunchIntervalSeconds"/>，
 	/// 飞行时长 = <see cref="MagicMissileBaseFlightSeconds"/> + 序号 × <see cref="MagicMissileFlightStepSeconds"/>；

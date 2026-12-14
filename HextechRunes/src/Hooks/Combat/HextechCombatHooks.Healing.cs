@@ -76,26 +76,7 @@ internal static partial class HextechCombatHooks
 			return false;
 		}
 
-		List<RegenerationSuppressionRune> suppressionRunes = runState.Players
-			.Select(static player => player.GetRelic<RegenerationSuppressionRune>())
-			.OfType<RegenerationSuppressionRune>()
-			.ToList();
-		if (!IsSkulkingColony(creature) && suppressionRunes.Count == 0)
-		{
-			return false;
-		}
-
-		if (!modifier.QueueEnemyHealingBlock(creature, amount))
-		{
-			return false;
-		}
-
-		foreach (RegenerationSuppressionRune rune in suppressionRunes)
-		{
-			rune.NotifyEnemyHealSuppressed(creature);
-		}
-
-		return true;
+		return IsSkulkingColony(creature) && modifier.QueueEnemyHealingBlock(creature, amount);
 	}
 
 	[HarmonyPatch(typeof(CreatureCmd), nameof(CreatureCmd.Heal), typeof(Creature), typeof(decimal), typeof(bool))]
@@ -159,6 +140,12 @@ internal static partial class HextechCombatHooks
 				{
 					return SkipHeal(ref __result);
 				}
+			}
+
+			if (!isEnemyReviveHeal && creature.Side == CombatSide.Enemy && creature.GetPower<GrievousWoundsPower>() is { } wounds)
+			{
+				__result = wounds.ConvertHealing(amount);
+				return false;
 			}
 
 			if (!isEnemyReviveHeal && TryQueueEnemyHealAsDelayedBlock(creature, amount, currentRunState, modifier))

@@ -43,7 +43,7 @@ internal static class HextechTransmuteNotice
 
 	private static string GetEnemyHexTitle(MonsterHexKind hex)
 	{
-		return MonsterHexCatalog.GetIconRelicForMonsterHex(hex).Title.GetFormattedText();
+		return MonsterHexCatalog.GetEnemyHexTitle(hex).GetFormattedText();
 	}
 
 	private static void ShowLines(string templateKey, string from, IEnumerable<string> toTitles)

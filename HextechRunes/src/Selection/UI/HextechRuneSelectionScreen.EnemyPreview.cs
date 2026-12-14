@@ -141,8 +141,8 @@ internal sealed partial class HextechRuneSelectionScreen
 		};
 		HextechUiTheme.ApplyDefaultMegaLabelTheme(title);
 		title.Modulate = new Color(0.97f, 0.96f, 0.9f, 0.96f);
-		title.SetTextAutoSize(monsterHexRelic != null
-			? monsterHexRelic.Title.GetFormattedText()
+		title.SetTextAutoSize(monsterHex is { } kind
+			? MonsterHexCatalog.GetEnemyHexTitle(kind).GetFormattedText()
 			: new LocString(LocTable, "HEXTECH_ENEMY_REMOVED_TITLE").GetRawText());
 		titleRow.AddChild(title);
 

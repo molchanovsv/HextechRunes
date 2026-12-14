@@ -1,3 +1,7 @@
+using System.Reflection.Emit;
+using MegaCrit.Sts2.Core.Models.Events;
+using MegaCrit.Sts2.Core.Models.Relics;
+
 namespace HextechRunes;
 
 public sealed class BlackCandleRune : HextechRelicBase
@@ -34,5 +38,41 @@ public sealed class BlackCandleRune : HextechRelicBase
 		}
 
 		return Task.CompletedTask;
+	}
+
+	internal static RelicModel[] GetTrashHeapRelicPool(RelicModel[] relics, Player? owner)
+	{
+		return owner?.GetRelic<BlackCandleRune>() != null
+			? relics.Where(static relic => relic is not DarkstonePeriapt).ToArray()
+			: relics;
+	}
+
+	[HarmonyPatch]
+	[HextechPatch("rune.black-candle.trash-heap", "黑蜡烛", Rune = typeof(BlackCandleRune))]
+	private static class TrashHeapRelicPoolPatch
+	{
+		[HarmonyTargetMethod]
+		private static MethodBase TargetMethod() =>
+			AccessTools.AsyncMoveNext(AccessTools.DeclaredMethod(typeof(TrashHeap), "DiveIn"));
+
+		[HarmonyTranspiler]
+		private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
+		{
+			MethodInfo getRelics = AccessTools.PropertyGetter(typeof(TrashHeap), "Relics");
+			FieldInfo eventInstance = AccessTools.GetDeclaredFields(__originalMethod.DeclaringType)
+				.Single(field => field.FieldType == typeof(TrashHeap));
+			List<CodeInstruction> code = instructions.ToList();
+			int poolCall = code.IndexOf(code.Single(instruction => instruction.Calls(getRelics)));
+
+			// Filter the pool before the vanilla roll, using the player who owns this event.
+			code.InsertRange(poolCall + 1,
+			[
+				new(OpCodes.Ldarg_0),
+				new(OpCodes.Ldfld, eventInstance),
+				new(OpCodes.Callvirt, AccessTools.PropertyGetter(typeof(EventModel), nameof(EventModel.Owner))),
+				new(OpCodes.Call, AccessTools.DeclaredMethod(typeof(BlackCandleRune), nameof(GetTrashHeapRelicPool)))
+			]);
+			return code;
+		}
 	}
 }

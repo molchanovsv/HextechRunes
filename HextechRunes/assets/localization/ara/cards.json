@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "في بداية دورك، اكسب [blue]{PlatingPower}[/blue] [gold]تصفيحًا[/gold].",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "الجبل لا يتراجع.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "روح تنين كيمتك",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "في بداية دورك، احصل على [blue]{PotionCount}[/blue] جرعة عشوائية.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "في نهاية دورك، اخسر [blue]1[/blue] صحة. حسّن عشوائيًا حتى [blue]{Cards}[/blue] من البطاقات غير المحسّنة في يدك حتى نهاية القتال.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "لا أحد يعرف الجواب قبل أن تُفتح السدادة.",
   "CLOUD_DRAGON_SOUL_CARD.title": "روح تنين السحاب",
   "CLOUD_DRAGON_SOUL_CARD.description": "اسحب [blue]{Cards}[/blue] بطاقات إضافية كل دور.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "أطفئ نارهم، ثم أشعل نارك.",
   "OK_BOOMERANG_CARD.title": "حسنًا، بوميرانغ",
   "OK_BOOMERANG_CARD.description": "ألحق {Damage:diff()} ضررًا بجميع الأعداء [blue]{Hits}[/blue] مرات.\nأعد هذه البطاقة إلى يدك.",
-  "OK_BOOMERANG_CARD.flavor": "يذهب كالنكتة، ويعود كالمحصّل."
+  "OK_BOOMERANG_CARD.flavor": "يذهب كالنكتة، ويعود كالمحصّل.",
+  "awakenSoulRune.selectionScreenPrompt": "اختر روح تنين لإضافتها إلى مجموعتك."
 }

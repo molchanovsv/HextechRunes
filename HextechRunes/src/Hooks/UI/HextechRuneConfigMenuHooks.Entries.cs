@@ -60,7 +60,7 @@ internal static partial class HextechRuneConfigMenuHooks
 			entries.Add(new RuneConfigEntry(
 				configId,
 				relic,
-				relic.Title.GetFormattedText(),
+				MonsterHexCatalog.GetEnemyHexTitle(kind).GetFormattedText(),
 				new LocString(HextechRuneLabels.LocTable, "HEXTECH_SERIES." + rarityKey).GetRawText(),
 				(int)rarity,
 				EnemyPoolKey,

@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "Спад энтропии",
   "ENTROPY_DECREASE.description": "После того как эта карта будет разыграна [blue]1[/blue] раз, в конце боя она удаляется из колоды.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Совмещённые чары",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "На этой карте несколько чар. Смотрите подсказки ниже для каждого отдельного эффекта."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "На этой карте несколько чар. Смотрите подсказки ниже для каждого отдельного эффекта.",
+  "NOURISHING.title": "Насыщение",
+  "NOURISHING.description": "При первом розыгрыше этой карты в каждом бою восстанови [blue]{Amount}[/blue] ОЗ.",
+  "NOURISHING.extraCardText": "При первом розыгрыше этой карты в каждом бою восстанови [blue]{Amount}[/blue] ОЗ."
 }

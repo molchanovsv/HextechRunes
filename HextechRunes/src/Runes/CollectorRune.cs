@@ -11,13 +11,21 @@ public sealed class CollectorRune : HextechRelicBase
 	private readonly HashSet<Creature> _creditedExecutions = new(ReferenceEqualityComparer.Instance);
 	private bool _executing;
 
-	// 旧版本存档兼容占位：原为待发放的战后金币计数，金币已改为触发时立即发放；名称与类型须保留。
+	private int _countThisCombat;
+
 	[SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
 	public int SavedCountThisCombat
 	{
-		get => 0;
-		set { }
+		get => _countThisCombat;
+		set
+		{
+			_countThisCombat = Math.Max(0, value);
+			InvokeDisplayAmountChanged();
+		}
 	}
+
+	public override bool ShowCounter => IsInLiveCombat;
+	public override int DisplayAmount => IsCanonical ? 0 : _countThisCombat;
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
@@ -44,7 +52,7 @@ public sealed class CollectorRune : HextechRelicBase
 
 		if (result.WasTargetKilled)
 		{
-			await RecordExecution(target, IsCreditableDeath(target));
+			RecordExecution(target, IsCreditableDeath(target));
 			return;
 		}
 
@@ -62,7 +70,7 @@ public sealed class CollectorRune : HextechRelicBase
 		{
 			HextechCombatVfx.CollectorExecute(target);
 			await CreatureCmd.Kill(target);
-			await RecordExecution(target, creditable);
+			RecordExecution(target, creditable);
 		}
 		finally
 		{
@@ -82,16 +90,21 @@ public sealed class CollectorRune : HextechRelicBase
 	public override Task BeforeCombatStart()
 	{
 		_creditedExecutions.Clear();
+		SavedCountThisCombat = 0;
 		return Task.CompletedTask;
 	}
 
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
+		int count = SavedCountThisCombat;
+		SavedCountThisCombat = 0;
 		_creditedExecutions.Clear();
-		return Task.CompletedTask;
+		return count > 0
+			? PlayerCmd.GainGold(count * (decimal)DynamicVars[CountPerExecuteVar].IntValue, Owner)
+			: Task.CompletedTask;
 	}
 
-	internal async Task RecordExecution(Creature target, bool isCreditableDeath)
+	internal void RecordExecution(Creature target, bool isCreditableDeath)
 	{
 		if (target.Side == Owner.Creature.Side
 			|| !isCreditableDeath
@@ -100,7 +113,7 @@ public sealed class CollectorRune : HextechRelicBase
 			return;
 		}
 
-		await PlayerCmd.GainGold(DynamicVars[CountPerExecuteVar].IntValue, Owner);
+		SavedCountThisCombat++;
 		Flash();
 		HextechCombatVfx.CollectorCoins(target);
 	}

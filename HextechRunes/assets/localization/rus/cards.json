@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "Даёт [blue]{PlatingPower}[/blue] [gold]Панцирь[/gold] в начале хода.",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "Гора не ведает отступления.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "Душа химтек-дракона",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "Даёт [blue]{PotionCount}[/blue] случайное зелье в начале хода.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "В конце вашего хода потеряйте [blue]1[/blue] ОЗ. До конца боя улучшите не более [blue]{Cards}[/blue] случайных неулучшенных карт в руке.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "Тайна скрыта до хлопка пробки.",
   "CLOUD_DRAGON_SOUL_CARD.title": "Душа облачного дракона",
   "CLOUD_DRAGON_SOUL_CARD.description": "Вы добираете ещё [blue]{Cards}[/blue] в начале хода.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "Сначала потуши их огонь, потом разожги свой.",
   "OK_BOOMERANG_CARD.title": "ОК-бумеранг",
   "OK_BOOMERANG_CARD.description": "Наносит {Damage:diff()} урона всем врагам [blue]{Hits}[/blue] раз(а).\nВерните эту карту в руку.",
-  "OK_BOOMERANG_CARD.flavor": "Улетает как шутка, возвращается как коллектор."
+  "OK_BOOMERANG_CARD.flavor": "Улетает как шутка, возвращается как коллектор.",
+  "awakenSoulRune.selectionScreenPrompt": "Выберите Душу дракона, которую хотите добавить в колоду."
 }

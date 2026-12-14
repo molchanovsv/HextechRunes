@@ -179,8 +179,7 @@ internal static partial class Program
 			("mikaels_blessing", "HextechMikaelsBlessingRig.cs"),
 			("divine_intervention", "HextechDivineInterventionRig.cs"),
 			("magic_missile", "HextechMagicMissileVfx.cs"),
-			("twin_flames", "HextechTwinFlamesVfx.cs"),
-			("light_em_up", "HextechLightEmUpVfx.cs")
+			("twin_flames", "HextechTwinFlamesVfx.cs")
 		})
 		{
 			string source = File.ReadAllText(Path.Combine(AuditRoot, "src", "Hooks", "UI", rig));
@@ -302,8 +301,7 @@ internal static partial class Program
 			("mikaels_blessing", "HextechMikaelsBlessingRig.cs"),
 			("divine_intervention", "HextechDivineInterventionRig.cs"),
 			("magic_missile", "HextechMagicMissileVfx.cs"),
-			("twin_flames", "HextechTwinFlamesVfx.cs"),
-			("light_em_up", "HextechLightEmUpVfx.cs")
+			("twin_flames", "HextechTwinFlamesVfx.cs")
 		})
 		{
 			string source = File.ReadAllText(Path.Combine(AuditRoot, "src", "Hooks", "UI", rig));

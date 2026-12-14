@@ -106,7 +106,6 @@ internal static class HextechAssets
 	internal const string TwinFlamesEffectImages = EffectImages + "twin_flames/";
 
 	/// <summary>点亮他们！借用的原版爆竹飞弹粒子贴图目录，文件名沿用原版（来源见目录内 SOURCE.md）。</summary>
-	internal const string LightEmUpEffectImages = EffectImages + "light_em_up/";
 
 	/// <summary>米凯尔的祝福借用的米利欧大招粒子贴图目录，文件名沿用原版（来源见目录内 SOURCE.md）。</summary>
 	public const string MikaelsBlessingEffectImages = EffectImages + "mikaels_blessing/";
@@ -200,6 +199,7 @@ internal static class HextechAssets
 	internal static string? GetBuiltInEnchantmentIconPath(EnchantmentModel enchantment) => enchantment switch
 	{
 		Evolution => ImageRoot + "enchantments/evolution.png",
+		Nourishing => ImageRoot + "enchantments/nourishing.png",
 		EntropyIncrease => ImageRoot + "enchantments/plus.png",
 		EntropyDecrease => ImageRoot + "enchantments/minus.png",
 		_ => null

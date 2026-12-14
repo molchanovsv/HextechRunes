@@ -8,11 +8,11 @@ public sealed class SlapRune : LimitedDebuffProcRelicBase
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new PowerVar<StrengthPower>(1m)
+		new PowerVar<DexterityPower>(1m)
 	];
 
 	protected override Task OnDebuffProc(Player owner, Creature target)
 	{
-		return PowerCmd.Apply<StrengthPower>(owner.Creature, DynamicVars.Strength.BaseValue, owner.Creature, null);
+		return PowerCmd.Apply<DexterityPower>(owner.Creature, DynamicVars.Dexterity.BaseValue, owner.Creature, null);
 	}
 }

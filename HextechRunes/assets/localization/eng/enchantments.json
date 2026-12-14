@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "Entropy Decrease",
   "ENTROPY_DECREASE.description": "After this card is played [blue]1[/blue] time, remove it from your deck at the end of combat.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Stacked Enchantments",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "This card has multiple enchantments. See the tips below for each individual effect."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "This card has multiple enchantments. See the tips below for each individual effect.",
+  "NOURISHING.title": "Nourishing",
+  "NOURISHING.description": "The first time you play this card each combat, heal [blue]{Amount}[/blue] HP.",
+  "NOURISHING.extraCardText": "The first time you play this card each combat, heal [blue]{Amount}[/blue] HP."
 }

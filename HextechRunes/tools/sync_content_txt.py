@@ -356,6 +356,9 @@ class Truth:
     def flavor(self, cls: str) -> str | None:
         return self.loc.get(cls, "flavor")
 
+    def enemy_title(self, cls: str) -> str | None:
+        return self.loc.get(cls, "enemyTitle") or self.title(cls)
+
     def enemy_description(self, cls: str) -> str | None:
         return self.loc.get(cls, "enemyDescription")
 
@@ -469,7 +472,7 @@ def flavor_truth_entries(truth: Truth) -> dict[str, list[tuple[str | None, str, 
         if title and flavor:
             sections["玩家海克斯"].append((RARITY_ZH[reg["rarity"]], title, flavor))
     for reg in truth.monster:
-        title, flavor = truth.title(reg["class"]), truth.flavor(reg["class"])
+        title, flavor = truth.enemy_title(reg["class"]), truth.flavor(reg["class"])
         if title and flavor:
             sections["敌方海克斯"].append((RARITY_ZH[reg["rarity"]], title, flavor))
     for reg in truth.forge:
@@ -651,7 +654,7 @@ def summary_truth(truth: Truth) -> dict[str, list[dict]]:
             }
         )
     for reg in truth.monster:
-        title = truth.title(reg["class"])
+        title = truth.enemy_title(reg["class"])
         if title is None:
             continue
         sections["怪物"].append(

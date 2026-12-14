@@ -85,45 +85,75 @@ internal static partial class Program
 	{
 		WithImmediateGoldFixture((owner, other, enemy, listener) =>
 		{
-			SacrificeRune sacrifice = CreateMutableTestModel<SacrificeRune>(); sacrifice.Owner = owner;
 			GoldrendRune goldrend = CreateMutableTestModel<GoldrendRune>(); goldrend.Owner = owner;
 			BurningInterestRune interest = CreateMutableTestModel<BurningInterestRune>(); interest.Owner = owner;
-			CollectorRune collector = CreateMutableTestModel<CollectorRune>(); collector.Owner = owner;
 			PiggyBankRune piggy = CreateMutableTestModel<PiggyBankRune>(); piggy.Owner = owner;
 			int before = owner.Gold;
-			sacrifice.AfterPlayerTurnStart(null!, other).GetAwaiter().GetResult();
-			Equal(before, owner.Gold, "teammate turn grants nothing");
-			sacrifice.AfterPlayerTurnStart(null!, owner).GetAwaiter().GetResult();
-			Equal(before + 5, owner.Gold, "one living enemy pays immediately");
 			DamageResult hit = new(enemy, ValueProp.Move) { BlockedDamage = 3 };
 			goldrend.AfterDamageGiven(null!, other.Creature, hit, hit.Props, enemy, null).GetAwaiter().GetResult();
-			Equal(before + 5, owner.Gold, "teammate damage grants nothing");
+			Equal(before, owner.Gold, "teammate damage grants nothing");
 			goldrend.AfterDamageGiven(null!, owner.Creature, hit, hit.Props, enemy, null).GetAwaiter().GetResult();
-			Equal(before + 15, owner.Gold, "owned damage pays even if blocked");
+			Equal(before + 10, owner.Gold, "owned damage pays even if blocked");
 			interest.AfterDamageReceived(null!, enemy, hit, hit.Props, null, null).GetAwaiter().GetResult();
-			Equal(before + 15, owner.Gold, "ordinary damage is not burn income");
+			Equal(before + 10, owner.Gold, "ordinary damage is not burn income");
 			HextechBurnPower.RunWithDamageResolutionGuard(() => interest.AfterDamageReceived(null!, enemy, hit, hit.Props, null, null)).GetAwaiter().GetResult();
-			Equal(before + 21, owner.Gold, "three burn damage pays six immediately");
-			collector.RecordExecution(enemy, false).GetAwaiter().GetResult();
-			Equal(before + 21, owner.Gold, "phase transition is not a credited death");
-			collector.RecordExecution(enemy, true).GetAwaiter().GetResult();
-			collector.RecordExecution(enemy, true).GetAwaiter().GetResult();
-			Equal(before + 41, owner.Gold, "shared execute entry pays once per victim");
+			Equal(before + 16, owner.Gold, "three burn damage pays six immediately");
 			piggy.AfterObtained().GetAwaiter().GetResult();
 			piggy.AfterDamageReceived(null!, owner.Creature, hit, hit.Props, null, null).GetAwaiter().GetResult();
-			Equal(before + 241, owner.Gold, "pickup pays 200 but blocked damage pays nothing");
+			Equal(before + 216, owner.Gold, "pickup pays 200 but blocked damage pays nothing");
 			DamageResult wound = new(owner.Creature, ValueProp.Unpowered) { UnblockedDamage = 1 };
 			piggy.AfterDamageReceived(null!, other.Creature, wound, wound.Props, null, null).GetAwaiter().GetResult();
 			piggy.AfterDamageReceived(null!, owner.Creature, wound, wound.Props, null, null).GetAwaiter().GetResult();
-			Equal(before + 261, owner.Gold, "own unblocked damage pays twenty immediately");
-			Equal(6, listener.Calls, "native gold hooks run for each payout");
+			Equal(before + 236, owner.Gold, "own unblocked damage pays twenty immediately");
+			Equal(4, listener.Calls, "native gold hooks run for each payout");
 			CombatRoom room = (CombatRoom)RuntimeHelpers.GetUninitializedObject(typeof(CombatRoom));
-			foreach (RelicModel rune in new RelicModel[] { sacrifice, goldrend, interest, collector })
+			foreach (RelicModel rune in new RelicModel[] { goldrend, interest })
 			{
 				rune.AfterCombatEnd(room).GetAwaiter().GetResult();
 			}
 			Equal(0, UpgradeGoldRewards.Count, "no duplicate battle-end reward");
 			Equal(0, other.Gold, "teammate gold is unchanged");
+		});
+	}
+
+	[HextechTest]
+	private static void CollectorPaysBankedExecutionsOnceAtCombatEnd()
+	{
+		WithImmediateGoldFixture((owner, other, enemy, listener) =>
+		{
+			CollectorRune collector = CreateMutableTestModel<CollectorRune>();
+			collector.Owner = owner;
+			CombatRoom room = (CombatRoom)RuntimeHelpers.GetUninitializedObject(typeof(CombatRoom));
+			int goldBefore = owner.Gold;
+			collector.SavedCountThisCombat = 5;
+			collector.BeforeCombatStart().GetAwaiter().GetResult();
+			Equal(0, collector.DisplayAmount, "replayed combat starts with an empty count");
+
+			collector.RecordExecution(enemy, false);
+			Equal(0, collector.DisplayAmount, "a boss phase transition earns no gold");
+			collector.RecordExecution(enemy, true);
+			collector.RecordExecution(enemy, true);
+			Equal(1, collector.DisplayAmount, "the shared execution path counts each enemy once");
+
+			Creature lastEnemy = CreatePrismaticTestCreature(CombatSide.Enemy, (CombatState)owner.Creature.CombatState!);
+			lastEnemy.CombatState = null;
+			DamageResult finalHit = new(lastEnemy, ValueProp.Move) { UnblockedDamage = 5, WasTargetKilled = true };
+			collector.AfterDamageGiven(null!, other.Creature, finalHit, finalHit.Props, lastEnemy, null).GetAwaiter().GetResult();
+			Equal(1, collector.DisplayAmount, "a teammate's final hit adds nothing");
+			collector.AfterDamageGiven(null!, owner.Creature, finalHit, finalHit.Props, lastEnemy, null).GetAwaiter().GetResult();
+			Equal(2, collector.DisplayAmount, "the owner's last kill is included");
+			Equal(goldBefore, owner.Gold, "nothing is paid during combat");
+
+			collector.AfterCombatEnd(room).GetAwaiter().GetResult();
+			Equal(goldBefore + 40, owner.Gold, "two credits settle as forty gold");
+			Equal(0, collector.DisplayAmount, "the icon counter clears at settlement");
+			Equal(0, collector.SavedCountThisCombat, "the consumed count is not preserved");
+			collector.AfterCombatEnd(room).GetAwaiter().GetResult();
+			collector.BeforeCombatStart().GetAwaiter().GetResult();
+			collector.AfterCombatEnd(room).GetAwaiter().GetResult();
+			Equal(goldBefore + 40, owner.Gold, "a repeated settlement and a fight without kills pay nothing");
+			Equal(1, listener.Calls, "the native gold hook receives a single payout");
+			Equal(0, other.Gold, "only the Collector owner gets paid");
 		});
 	}
 

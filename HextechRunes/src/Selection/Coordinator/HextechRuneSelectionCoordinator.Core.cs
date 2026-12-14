@@ -512,7 +512,8 @@ internal static partial class HextechRuneSelectionCoordinator
 
 		Type overlayType = overlay.GetType();
 		overlayName = overlayType.FullName ?? overlayType.Name;
-		if (overlay is IOverlayScreen { ScreenType: NetScreenType.Rewards } or NCardRewardSelectionScreen)
+		if (overlay is IOverlayScreen { ScreenType: NetScreenType.Rewards } or NCardRewardSelectionScreen
+			|| overlay is NSimpleCardSelectScreen grid && HextechCardRewardGridHooks.IsRewardGrid(grid))
 		{
 			return true;
 		}

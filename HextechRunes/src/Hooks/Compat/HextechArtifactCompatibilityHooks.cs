@@ -58,8 +58,10 @@ internal static class HextechArtifactCompatibilityHooks
 				return false;
 			}
 
-			if ((!IsEncounterMechanicPower(canonicalPower) && !IsTemporaryShrinkTickDown(canonicalPower, target, amount, __3))
-				|| !HextechCombatHooks.IsVanillaFixActiveFor(__instance.Owner))
+			bool isSilverStatExpiry = HextechSilverTemporaryStatExpiry.Matches(canonicalPower, target, amount, __3);
+			if (!isSilverStatExpiry
+				&& ((!IsEncounterMechanicPower(canonicalPower) && !IsTemporaryShrinkTickDown(canonicalPower, target, amount, __3))
+					|| !HextechCombatHooks.IsVanillaFixActiveFor(__instance.Owner)))
 			{
 				return true;
 			}

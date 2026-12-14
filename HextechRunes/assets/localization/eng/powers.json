@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "At the start of your turn, gain [gold]Plating[/gold] equal to this amount.",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "At the start of this creature's turn, gain [blue]{Amount}[/blue] [gold]Plating[/gold].",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "Chemtech Dragon Soul",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "At the start of your turn, obtain random Potions equal to this amount.",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "At the start of this creature's turn, obtain [blue]{Amount}[/blue] random Potion(s).",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "At the end of the turn, lose [blue]1[/blue] HP and upgrade up to this many random unupgraded cards in hand for the rest of combat.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "At the end of the turn, lose [blue]1[/blue] HP and upgrade up to [blue]{Amount}[/blue] random unupgraded cards in hand for the rest of combat.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "Cloud Dragon Soul",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "Draw extra cards equal to this amount each turn.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "Draw [blue]{Amount}[/blue] extra card(s) each turn.",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "ALL your cards are [gold]Ethereal[/gold].",
   "HEXTECH_SOAR_POWER.title": "Soar",
   "HEXTECH_SOAR_POWER.description": "Receives [blue]50%[/blue] less attack damage. Loses [blue]1[/blue] stack at the end of each round.",
-  "HEXTECH_SOAR_POWER.smartDescription": "Receives [blue]50%[/blue] less attack damage. Rounds remaining: [blue]{Amount}[/blue]."
+  "HEXTECH_SOAR_POWER.smartDescription": "Receives [blue]50%[/blue] less attack damage. Rounds remaining: [blue]{Amount}[/blue].",
+  "GRIEVOUS_WOUNDS_POWER.title": "Grievous Wounds",
+  "GRIEVOUS_WOUNDS_POWER.description": "Whenever this enemy would heal, it gains that much Block instead. Block gained this way carries over between turns.",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "Whenever this enemy would heal, it gains that much Block instead. Block gained this way carries over between turns."
 }

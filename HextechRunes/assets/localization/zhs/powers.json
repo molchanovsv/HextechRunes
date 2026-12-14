@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "在你的回合开始时，获得等同于层数的[gold]覆甲[/gold]。",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "在自身回合开始时，获得[blue]{Amount}[/blue]层[gold]覆甲[/gold]。",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "炼金龙魂",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "在你的回合开始时，获得等同于层数的随机药水。",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "在自身回合开始时，获得[blue]{Amount}[/blue]瓶随机药水。",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "回合结束时，失去[blue]1[/blue]点生命，并随机升级手牌中不超过此数量的未升级牌，持续到本场战斗结束。",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "回合结束时，失去[blue]1[/blue]点生命，并随机升级手牌中至多[blue]{Amount}[/blue]张未升级的牌，持续到本场战斗结束。",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "云霄龙魂",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "每回合额外抽等同于层数的牌。",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "每回合额外抽[blue]{Amount}[/blue]张牌。",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "你的所有卡牌都拥有[gold]虚无[/gold]。",
   "HEXTECH_SOAR_POWER.title": "翱翔",
   "HEXTECH_SOAR_POWER.description": "受到的攻击伤害减少[blue]50%[/blue]。每回合结束时减少[blue]1[/blue]层。",
-  "HEXTECH_SOAR_POWER.smartDescription": "受到的攻击伤害减少[blue]50%[/blue]，还剩[blue]{Amount}[/blue]回合。"
+  "HEXTECH_SOAR_POWER.smartDescription": "受到的攻击伤害减少[blue]50%[/blue]，还剩[blue]{Amount}[/blue]回合。",
+  "GRIEVOUS_WOUNDS_POWER.title": "重伤",
+  "GRIEVOUS_WOUNDS_POWER.description": "该敌人要回复生命时，改为获得等量格挡。以此方式获得的格挡保留到后续回合。",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "该敌人要回复生命时，改为获得等量格挡。以此方式获得的格挡保留到后续回合。"
 }

@@ -235,6 +235,11 @@ internal static class MonsterHexCatalog
 			[MonsterHexKind.MindToMatter] = ("CardsNeeded", 1),
 		};
 
+	internal static LocString GetEnemyHexTitle(MonsterHexKind hex) =>
+		hex == MonsterHexKind.Slap
+			? new LocString("relics", "slapRune.enemyTitle")
+			: GetIconRelicForMonsterHex(hex).Title;
+
 	public static string GetEnemyHexDescriptionFormatted(MonsterHexKind hex)
 	{
 		RelicModel relic = GetIconRelicForMonsterHex(hex);
@@ -268,7 +273,7 @@ internal static class MonsterHexCatalog
 	public static IEnumerable<IHoverTip> GetEnemyHexHoverTips(MonsterHexKind hex)
 	{
 		RelicModel relic = GetIconRelicForMonsterHex(hex);
-		HoverTip mainTip = new(relic.Title, GetEnemyHexDescriptionFormatted(hex), GetEnemyHexHoverIcon(relic) ?? relic.Icon);
+		HoverTip mainTip = new(GetEnemyHexTitle(hex), GetEnemyHexDescriptionFormatted(hex), GetEnemyHexHoverIcon(relic) ?? relic.Icon);
 		List<IHoverTip> tips = [mainTip];
 
 		foreach (Type powerType in GetEnemyHexPowerHoverTipTypes(hex))

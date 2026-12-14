@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "熵减",
   "ENTROPY_DECREASE.description": "此牌打出[blue]1[/blue]次后，在本场战斗结束时将其从牌组中移除。",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "复合附魔",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "这张牌同时拥有多个附魔，具体效果请查看下方各个附魔提示。"
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "这张牌同时拥有多个附魔，具体效果请查看下方各个附魔提示。",
+  "NOURISHING.title": "滋养",
+  "NOURISHING.description": "每场战斗中首次打出此牌时，回复[blue]{Amount}[/blue]点生命。",
+  "NOURISHING.extraCardText": "每场战斗中首次打出此牌时，回复[blue]{Amount}[/blue]点生命。"
 }

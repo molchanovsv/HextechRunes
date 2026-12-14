@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "Redução de Entropia",
   "ENTROPY_DECREASE.description": "Depois que esta carta for jogada [blue]1[/blue] vez, ela é removida do seu baralho no fim do combate.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Encantamentos Empilhados",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Esta carta possui vários encantamentos. Veja as dicas abaixo para cada efeito individual."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Esta carta possui vários encantamentos. Veja as dicas abaixo para cada efeito individual.",
+  "NOURISHING.title": "Nutrição",
+  "NOURISHING.description": "Na primeira vez que jogar esta carta em cada combate, cure [blue]{Amount}[/blue] PV.",
+  "NOURISHING.extraCardText": "Na primeira vez que jogar esta carta em cada combate, cure [blue]{Amount}[/blue] PV."
 }

@@ -66,7 +66,8 @@ internal static partial class Program
 				.ToHashSet();
 			string[] disableIds = HextechPlayerRuneConfigIds.FromTypes(disable.Where(type => !flippedLater.Contains(type))).ToArray();
 			string[] enableIds = HextechPlayerRuneConfigIds.FromTypes(enable.Where(type => !flippedLater.Contains(type))).ToArray();
-			Expect(disable.All(HextechContentRegistry.PlayerRuneMetadata.IsConfigurable), $"v{below} default-disabled runes stay configurable");
+			Expect(disable.All(type => HextechContentRegistry.PlayerRuneMetadata.IsConfigurable(type)
+				|| typeof(RetiredSilverRune).IsAssignableFrom(type)), $"v{below} default-disabled runes stay configurable unless retired");
 
 			(int version, IReadOnlySet<string> migrated) = HextechRuneConfiguration.MigrateDisabledIdsForTests(below - 1, [customId, .. enableIds]);
 			Equal(CurrentConfigVersion, version, $"v{below - 1} config should land on current version");
@@ -304,15 +305,12 @@ internal static partial class Program
 	[HextechTest]
 	private static void RunConfigurationDefaultSnapshotDisablesRiskyContent()
 	{
-		// 腐化树枝自配置 v16 起转为默认启用;改用长期默认禁用的逃跑计划做代表。
-		string escapePlanId = ModelDb.GetId<EscapePlanRune>().Entry;
 		string corruptedBranchId = ModelDb.GetId<CorruptedBranchRune>().Entry;
 		string advanceToRetreatId = ModelDb.GetId<AdvanceToRetreatRune>().Entry;
 		string happyAccidentId = ModelDb.GetId<HappyAccidentRune>().Entry;
 		HextechRunConfigurationSnapshot snapshot = HextechRuneConfiguration.GetDefaultSnapshot();
 
-		Expect(HextechRuneConfiguration.GetDefaultDisabledPlayerRuneIds().Contains(escapePlanId), "default player rune ids should disable escape plan");
-		Expect(snapshot.DisabledPlayerRuneIds.Contains(escapePlanId), "default snapshot should disable escape plan");
+		Expect(!snapshot.DisabledPlayerRuneIds.Contains(ModelDb.GetId<EscapePlanRune>().Entry), "a retired rune needs no configurable default");
 		Expect(!snapshot.DisabledPlayerRuneIds.Contains(advanceToRetreatId), "default snapshot should enable Advance to Retreat");
 		Expect(!snapshot.DisabledPlayerRuneIds.Contains(happyAccidentId), "default snapshot should enable Happy Accident");
 		foreach (Type runeType in new[] { typeof(OmegaRune), typeof(OkBoomerangRune), typeof(PorcupineRune), typeof(AstralBodyRune), typeof(ExposeUpgradeRune), typeof(FeelTheBurnRune) })

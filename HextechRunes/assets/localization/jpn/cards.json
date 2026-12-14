@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "ターンの開始時、[blue]{PlatingPower}[/blue][gold]プレート[/gold]を得る。",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "山は後退しない。",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "ケムテックドラゴンソウル",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "ターンの開始時、ランダムなポーションを[blue]{PotionCount}[/blue]つ入手する。",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "自分のターン終了時、HPを[blue]1[/blue]失う。手札の未アップグレードのカードをランダムに最大[blue]{Cards}[/blue]枚、この戦闘中アップグレードする。",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "コルクが開くまでは誰も答えを知りません。",
   "CLOUD_DRAGON_SOUL_CARD.title": "クラウドドラゴンソウル",
   "CLOUD_DRAGON_SOUL_CARD.description": "ターン開始時、追加でカードを[blue]{Cards}[/blue]枚引く。",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "相手の火を消してから、自分の火を灯せ。",
   "OK_BOOMERANG_CARD.title": "OKブーメラン",
   "OK_BOOMERANG_CARD.description": "敵全体に{Damage:diff()}ダメージを[blue]{Hits}[/blue]回与える。\nこのカードを手札に戻す。",
-  "OK_BOOMERANG_CARD.flavor": "冗談のように飛んでいき、借金取りのように帰ってくる。"
+  "OK_BOOMERANG_CARD.flavor": "冗談のように飛んでいき、借金取りのように帰ってくる。",
+  "awakenSoulRune.selectionScreenPrompt": "デッキに加えるドラゴンソウルを選択。"
 }

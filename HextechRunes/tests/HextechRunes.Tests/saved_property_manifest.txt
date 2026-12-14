@@ -61,6 +61,7 @@ SavedPlayerRuneConfigDisabledIdsJson
 SavedProcsThisTurn
 SavedPurchaseCount
 SavedRarityByAct
+SavedRebirthTailOrdinal
 SavedRecentRewardRelicIds
 SavedRedEnvelopeForgeChanceOffset
 SavedRemovedPowerCardsJson
@@ -80,3 +81,4 @@ SavedTriggeredThisTurn
 SavedTurnsThisCombat
 SavedUndyingUpgradeEtherealMarker
 SavedUsedThisTurn
+SavedVeilCardsDrawn

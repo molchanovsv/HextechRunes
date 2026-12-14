@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "Al comienzo de tu turno, gana [gold]Revestimiento[/gold] igual a esta cantidad.",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "Al comienzo del turno de esta criatura, obtiene [blue]{Amount}[/blue] [gold]Revestimiento[/gold].",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "Alma de dragón químicotecnológico",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "Al comienzo de tu turno, obtén pociones aleatorias iguales a esta cantidad.",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "Al comienzo del turno de esta criatura, obtén [blue]{Amount}[/blue] pociones aleatorias.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "Al terminar el turno, pierde [blue]1[/blue] PV y mejora esa cantidad de cartas no mejoradas al azar de tu mano durante el resto del combate.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "Al terminar el turno, pierde [blue]1[/blue] PV y mejora hasta [blue]{Amount}[/blue] cartas no mejoradas al azar de tu mano durante el resto del combate.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "Alma de Dragón Nube",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "Roba cartas adicionales iguales a esta cantidad en cada turno.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "Roba [blue]{Amount}[/blue] cartas adicionales en cada turno.",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "Se aplica [gold]evanescencia[/gold] a TODAS tus cartas.",
   "HEXTECH_SOAR_POWER.title": "Elevación",
   "HEXTECH_SOAR_POWER.description": "Recibe un [blue]50 %[/blue] menos de daño de ataque. Pierde [blue]1[/blue] carga al final de cada ronda.",
-  "HEXTECH_SOAR_POWER.smartDescription": "Recibe un [blue]50 %[/blue] menos de daño de ataque. Rondas restantes: [blue]{Amount}[/blue]."
+  "HEXTECH_SOAR_POWER.smartDescription": "Recibe un [blue]50 %[/blue] menos de daño de ataque. Rondas restantes: [blue]{Amount}[/blue].",
+  "GRIEVOUS_WOUNDS_POWER.title": "Heridas graves",
+  "GRIEVOUS_WOUNDS_POWER.description": "Cuando este enemigo fuera a curarse, en su lugar obtiene esa cantidad de Bloqueo. Ese Bloqueo se conserva entre turnos.",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "Cuando este enemigo fuera a curarse, en su lugar obtiene esa cantidad de Bloqueo. Ese Bloqueo se conserva entre turnos."
 }

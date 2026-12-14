@@ -178,7 +178,7 @@ internal sealed partial class HextechRuneSelectionScreen
 		RelicModel icon = MonsterHexCatalog.GetIconRelicForMonsterHex(hex);
 		return new HextechEnemyHexInfo(
 			MonsterHexCatalog.GetConfigId(hex),
-			icon.Title.GetFormattedText(),
+			MonsterHexCatalog.GetEnemyHexTitle(hex).GetFormattedText(),
 			MonsterHexCatalog.GetEnemyHexDescriptionFormatted(hex),
 			icon.Icon,
 			MonsterHexCatalog.GetMonsterHexRarity(hex),

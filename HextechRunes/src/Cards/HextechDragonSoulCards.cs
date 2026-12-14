@@ -28,7 +28,7 @@ public sealed class OceanDragonSoulCard : DragonSoulCardBase
 	];
 
 	public OceanDragonSoulCard()
-		: base(0)
+		: base(1)
 	{
 	}
 
@@ -54,7 +54,7 @@ public sealed class InfernalDragonSoulCard : DragonSoulCardBase
 	];
 
 	public InfernalDragonSoulCard()
-		: base(0)
+		: base(1)
 	{
 	}
 
@@ -79,7 +79,7 @@ public sealed class HextechDragonSoulCard : DragonSoulCardBase
 	];
 
 	public HextechDragonSoulCard()
-		: base(0)
+		: base(1)
 	{
 	}
 
@@ -105,7 +105,7 @@ public sealed class MountainDragonSoulCard : DragonSoulCardBase
 	];
 
 	public MountainDragonSoulCard()
-		: base(0)
+		: base(1)
 	{
 	}
 
@@ -121,7 +121,7 @@ public sealed class ChemtechDragonSoulCard : DragonSoulCardBase
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DynamicVar("PotionCount", 1m)
+		new CardsVar(2)
 	];
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -136,7 +136,7 @@ public sealed class ChemtechDragonSoulCard : DragonSoulCardBase
 
 	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		return PowerCmd.Apply<HextechChemtechDragonSoulPower>(Owner.Creature, DynamicVars["PotionCount"].BaseValue, Owner.Creature, this);
+		return PowerCmd.Apply<HextechChemtechDragonSoulPower>(Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
 	}
 }
 
@@ -155,7 +155,7 @@ public sealed class CloudDragonSoulCard : DragonSoulCardBase
 	];
 
 	public CloudDragonSoulCard()
-		: base(0)
+		: base(1)
 	{
 	}
 

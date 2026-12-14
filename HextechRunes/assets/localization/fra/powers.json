@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "Au début de votre tour, gagnez autant de [gold]Blindage[/gold] que ce montant.",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "Au début du tour de cette créature, gagne [blue]{Amount}[/blue] de [gold]Blindage[/gold].",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "Âme du dragon Techno-chimique",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "Au début de votre tour, obtenez autant de Potions aléatoires que ce montant.",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "Au début du tour de cette créature, obtient [blue]{Amount}[/blue] Potion(s) aléatoire(s).",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "À la fin du tour, perdez [blue]1[/blue] PV et améliorez au hasard jusqu'à ce nombre de cartes non améliorées de votre main jusqu'à la fin du combat.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "À la fin du tour, perdez [blue]1[/blue] PV et améliorez au hasard jusqu'à [blue]{Amount}[/blue] cartes non améliorées de votre main jusqu'à la fin du combat.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "Âme du dragon des nuages",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "Piochez autant de cartes supplémentaires que ce montant à chaque tour.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "Piochez [blue]{Amount}[/blue] carte(s) supplémentaire(s) à chaque tour.",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "TOUTES vos cartes sont [gold]Éthérées[/gold].",
   "HEXTECH_SOAR_POWER.title": "Envol",
   "HEXTECH_SOAR_POWER.description": "Subit [blue]50%[/blue] de dégâts d'attaque en moins. Perd [blue]1[/blue] cumul à la fin de chaque manche.",
-  "HEXTECH_SOAR_POWER.smartDescription": "Subit [blue]50%[/blue] de dégâts d'attaque en moins. Manches restantes : [blue]{Amount}[/blue]."
+  "HEXTECH_SOAR_POWER.smartDescription": "Subit [blue]50%[/blue] de dégâts d'attaque en moins. Manches restantes : [blue]{Amount}[/blue].",
+  "GRIEVOUS_WOUNDS_POWER.title": "Blessures graves",
+  "GRIEVOUS_WOUNDS_POWER.description": "Chaque fois que cet ennemi devrait se soigner, il gagne autant d'Armure à la place. Cette Armure se conserve d'un tour à l'autre.",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "Chaque fois que cet ennemi devrait se soigner, il gagne autant d'Armure à la place. Cette Armure se conserve d'un tour à l'autre."
 }

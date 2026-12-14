@@ -1,5 +1,5 @@
 namespace HextechRunes;
 
-public sealed class OceanDragonSoulRune : DragonSoulRuneBase<OceanDragonSoulCard>
+public sealed class OceanDragonSoulRune : RetiredSilverRune
 {
 }

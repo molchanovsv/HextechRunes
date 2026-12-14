@@ -6,6 +6,8 @@
 
 ## 玩家符文
 
+- **通用白银退役条目保留模型 ID 与旧存档字段。** 旧背包可反序列化，退役效果不再执行，玩家池与图鉴不再展示。共用图标的敌方强化独立结算。只有本次白银重做的力量护盾与荆棘之甲按实际幕数增长；其他已存在的缩放规则继续沿用原入口。 `RetiredSilverRune`、`PowerShieldRune`、`ThornmailRune`
+
 - **一呼百应同一批自动打出不会递归启动另一批。** 否则放血回手一类效果会自身无限重入；按模型 ID 匹配同名牌（升级与附魔不影响匹配），只取抽牌堆（2026-09 起不再连带手牌：遥测胜率偏差 +10.5，初始牌组打 1 张打击等于打出 5 张）、排除触发牌自身，目标死亡则按 CombatId 改选存活可命中的敌人。`RallyingCallRune`
 - **轮转不息的辉星优惠必须用临时费用 + `TryModifyStarCost` 延续。** 原版辉星 ThisTurn 在打出后会被清理，不延续则"打出再回手"不再免费；能量侧用整回合减费。无每回合次数限制。`EndlessRotationRune`
 - **见血封喉是加算进原版攻击伤害，不是额外伤害事件。** 因此照常吃攻击伤害修饰与格挡，预览用同一公式；小刀身份复用项目规则，所以"大号匕首"替换的君王之剑也受益。`VenomousBladeRune`、`HextechKnifeHelper`
@@ -122,9 +124,10 @@
 
 ## 金币与奖励
 
-- **战斗内发金币一律在模型 Hook 里等待原版 `PlayerCmd.GainGold`，不按 `LocalContext` 筛选执行端，也不追加金币同步消息。** 确定性来自各端执行同一条触发链，不能从 UI 或本地回调补发。涉及献祭、收集者、炽燃利息、小猪存钱罐、夺金、升级：王国资产。
+- **战斗内发金币一律在模型 Hook 里等待原版 `PlayerCmd.GainGold`，不按 `LocalContext` 筛选执行端，也不追加金币同步消息。** 确定性来自各端执行同一条触发链，不能从 UI 或本地回调补发。涉及献祭、炽燃利息、小猪存钱罐、夺金、升级：王国资产。
 - **小猪存钱罐、夺金、炽燃利息在自身发钱期间禁止自身重入（`finally` 解除）。** 防"获得金币 → 鲜血神像伤害 → 受击/反击 → 再次发钱"的循环；后续独立伤害仍正常触发。
-- **`SavedCountThisCombat` / `SavedCounter` 只是存档占位（getter 恒为 0、setter 丢弃），名称与类型保留。** 金币在触发时立即发放；旧档里的遗留计数读档后总会先经过 `BeforeCombatStart` 清零，所以不设战后补发路径。改名或删除这些属性会破坏旧档反序列化。
+- **收集者在战斗结束时一次结算金币。** 击杀和处决共用去重计数，战斗开始时归零，结束时先清零再通过 `PlayerCmd.GainGold` 发放。`CollectorRune.SavedCountThisCombat` 保留原字段名和类型。
+- **其余金币符文的 `SavedCountThisCombat` / `SavedCounter` 只是存档占位（getter 恒为 0、setter 丢弃），名称与类型保留。** 金币在触发时立即发放；旧档里的遗留计数读档后总会先经过 `BeforeCombatStart` 清零，所以不设战后补发路径。改名或删除这些属性会破坏旧档反序列化。
 - **欧洛巴斯二次强化只在 `TouchOfOrobas.GetUpgradedStarterRelic` 的 postfix 里、且原结果是头环时才补映射。** 不覆盖其他模组已有的非头环升级结果；已持有"+"版时再次获得仍映射到同一"+"版，不叠加也不降级。`OrobasPlusUpgrades`
 - **"+"版继承 `RelicModel` 而非 `HextechRelicBase`。** 因此不参加海克斯计数、重铸与候选生成，只注册到 EventRelicPool；保留 Starter 稀有度并默认在图鉴隐藏。类名是联机契约，不要改。
 - **欧洛巴斯之触挑选初始遗物时跳过本模组的海克斯、锻造器、商店随机锻造器与敌方海克斯图标遗物（`HextechCatalog.IsHextechCustomRelic`）。** 这些遗物底层都是 Starter 类别，原版把第一个 Starter 遗物当作角色初始遗物，角色初始遗物不在或排在后面时会把海克斯换成头环。只在原版选中本模组遗物时改写；除去它们后没有真正的初始遗物就按“没有初始遗物”处理：事件不提供该选项，欧洛巴斯祝福的捆绑发放跳过这件，未经 `SetupForPlayer` 获得（控制台、其他模组直接发放）时跳过替换。“+”版不在过滤范围内，仍可再次强化。`TouchOfOrobasStarterHooks`
@@ -134,6 +137,9 @@
 - **当心小蛋糕、特兹卡塔拉的慈爱战斗后掉落遗物的稀有度骰用海克斯自己的稳定随机，不消耗原版奖励随机数；候选档位表按类型写死，不在运行时读 `RelicModel.Rarity`。** 前者保证不改变原版奖励序列；后者让档位一目了然，原版改稀有度也不会悄悄改掉落分布（先古归稀有、商店归罕见、事件归普通）。最近掉过的遗物记在海克斯实例的 SavedProperty 上，存档与联机校验都覆盖。`HextechRewardRelicRoll`、`WatchOutGrapefruitRune`、`TezcatarasMercyRune`
 
 ## 视觉
+
+- **卡牌奖励一至四张保留原版单行，五张起打开事件使用的原版 `NSimpleCardSelectScreen`。** 滚动、手柄导航与选牌使用原版网格，跳过、重掷与联机索引仍由原版奖励结算。遗物栏盖住奖励时暂时隐藏，离开后恢复。`HextechCardRewardGridHooks`
+- **持久糖果只从可被普通战斗奖励掷出的品质中挑选能力牌。** 排除先古等卡牌，合法能力全部出现后原版可以重新抽取重复项。`HextechLastingCandyHooks`
 
 - **带文字的按钮不用 Godot `Button.Text`，文字交给居中的 `MegaLabel`。** `Button` 用主题默认字体，中日韩等语言会落到系统回退字体而发虚；`MegaLabel` 在 `_Ready` 时按当前语言替换字体。选择界面的确认按钮统一走 `CreateConfirmButton`（与重随/移除按钮同一套铜金色面板）。
 - **濒死狂宴红光用的是原版 0.111.0 SOUL_NEXUS 图集的 `glowie` 区域，未改色未重绘。** 源 `res://animations/monsters/soul_nexus/soulnexus.png`，图集 1063×656，裁切 `(2, 77, 580, 577)`，无旋转；模组自己打包该纹理，运行时不依赖原版图集位置、Spine 或怪物场景脚本。重新提取用 `tools/extract_near_death_feast_glow.gd`，该脚本只校验整张图集尺寸，识别不了同尺寸重排 —— 游戏更新后先人工核对 `.atlas` 里 `glowie` 的坐标。`HextechNearDeathFeastVisual`

@@ -150,7 +150,7 @@ public sealed class HextechSlapTemporaryStrengthPower : TemporaryStrengthPower
 	protected override bool IsVisibleInternal => false;
 }
 
-public sealed class HextechPowerShieldTemporaryStrengthPower : TemporaryStrengthPower
+public sealed class HextechPowerShieldTemporaryStrengthPower : HextechSilverTemporaryStrengthPower
 {
 	public override AbstractModel OriginModel => ModelDb.Relic<PowerShieldRune>();
 

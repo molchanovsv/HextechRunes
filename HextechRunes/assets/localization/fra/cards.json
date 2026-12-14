@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "Au début de votre tour, gagnez [blue]{PlatingPower}[/blue] de [gold]Blindage[/gold].",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "La montagne ne recule jamais.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "Âme du dragon Techno-chimique",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "Au début de votre tour, obtenez [blue]{PotionCount}[/blue] Potion aléatoire.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "À la fin de votre tour, perdez [blue]1[/blue] PV. Jusqu'à la fin du combat, améliorez jusqu'à [blue]{Cards}[/blue] cartes non améliorées aléatoires de votre main.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "Personne ne connaît la réponse avant que le bouchon ne saute.",
   "CLOUD_DRAGON_SOUL_CARD.title": "Âme du dragon des nuages",
   "CLOUD_DRAGON_SOUL_CARD.description": "Piochez [blue]{Cards}[/blue] cartes supplémentaires à chaque tour.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "Étouffez leur feu, puis allumez le vôtre.",
   "OK_BOOMERANG_CARD.title": "OK Boomerang",
   "OK_BOOMERANG_CARD.description": "Infligez {Damage:diff()} dégâts à TOUS les ennemis [blue]{Hits}[/blue] fois.\nRenvoyez cette carte dans votre main.",
-  "OK_BOOMERANG_CARD.flavor": "Il part comme une blague et revient comme un huissier."
+  "OK_BOOMERANG_CARD.flavor": "Il part comme une blague et revient comme un huissier.",
+  "awakenSoulRune.selectionScreenPrompt": "Choisissez une Âme de dragon à ajouter à votre deck."
 }

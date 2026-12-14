@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "턴 시작 시 [gold]판금[/gold]을 [blue]{PlatingPower}[/blue] 얻습니다.",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "산은 물러서지 않습니다.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "화학공학 드래곤의 영혼",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "턴 시작 시 무작위 포션을 [blue]{PotionCount}[/blue]개 얻습니다.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "내 턴 종료 시 체력을 [blue]1[/blue] 잃습니다. 손의 강화되지 않은 카드 중 무작위로 최대 [blue]{Cards}[/blue]장을 이번 전투 동안 강화합니다.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "코르크 마개가 따지기 전에는 아무도 답을 모릅니다.",
   "CLOUD_DRAGON_SOUL_CARD.title": "바람 드래곤의 영혼",
   "CLOUD_DRAGON_SOUL_CARD.description": "매 턴 카드를 [blue]{Cards}[/blue]장 추가로 뽑습니다.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "그들의 불을 꺼뜨린 뒤, 당신의 불을 지펴라.",
   "OK_BOOMERANG_CARD.title": "부메랑 투척",
   "OK_BOOMERANG_CARD.description": "모든 적에게 {Damage:diff()}의 피해를 [blue]{Hits}[/blue]번 줍니다.\n이 카드를 다시 손으로 가져옵니다.",
-  "OK_BOOMERANG_CARD.flavor": "농담처럼 날아가서, 빚쟁이처럼 돌아온다."
+  "OK_BOOMERANG_CARD.flavor": "농담처럼 날아가서, 빚쟁이처럼 돌아온다.",
+  "awakenSoulRune.selectionScreenPrompt": "덱에 추가할 용의 영혼을 고르세요."
 }

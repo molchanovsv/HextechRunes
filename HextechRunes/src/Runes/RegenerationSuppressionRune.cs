@@ -1,9 +1,5 @@
 namespace HextechRunes;
 
-public sealed class RegenerationSuppressionRune : HextechRelicBase
+public sealed class RegenerationSuppressionRune : RetiredSilverRune
 {
-	internal void NotifyEnemyHealSuppressed(Creature target)
-	{
-		FlashDeferred([target]);
-	}
 }

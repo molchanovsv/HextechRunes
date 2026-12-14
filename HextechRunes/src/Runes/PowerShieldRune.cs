@@ -6,26 +6,41 @@ public sealed class PowerShieldRune : TurnScopedRelicBase
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips =>
 	[
-		HoverTipFactory.FromPower<StrengthPower>()
+		HoverTipFactory.FromPower<StrengthPower>(),
+		HoverTipFactory.FromPower<DexterityPower>()
 	];
 
-	public override async Task AfterBlockGained(Creature creature, decimal amount, ValueProp props, CardModel? cardSource)
+	public override async Task BeforeCardPlayed(CardPlay cardPlay)
 	{
 		EnsureTurnScopedStateCurrent();
-		if (creature != Owner.Creature
-			|| amount <= 0m
-			|| !TryConsumeTurnProc(ref _triggeredThisTurn))
+		if (cardPlay.Card.Owner != Owner || Owner.Creature.IsDead || !TryConsumeTurnProc(ref _triggeredThisTurn))
 		{
 			return;
 		}
 
+		var (strength, dexterity) = Benefits(cardPlay.Card.Type, Owner.RunState.CurrentActIndex + 1);
+		if (strength == 0 && dexterity == 0)
+		{
+			return;
+		}
 		Flash();
-		int strength = GetPlayerActNumberForScaling();
-		await PowerCmd.Apply<HextechPowerShieldTemporaryStrengthPower>(Owner.Creature, strength, Owner.Creature, cardSource);
+		if (strength > 0)
+		{
+			await PowerCmd.Apply<HextechPowerShieldTemporaryStrengthPower>(Owner.Creature, strength, Owner.Creature, cardPlay.Card);
+		}
+		if (dexterity > 0)
+		{
+			await PowerCmd.Apply<HextechPowerShieldTemporaryDexterityPower>(Owner.Creature, dexterity, Owner.Creature, cardPlay.Card);
+		}
 	}
 
-	protected override void ResetTurnScopedState()
+	internal static (int Strength, int Dexterity) Benefits(CardType type, int actNumber) => type switch
 	{
-		_triggeredThisTurn = false;
-	}
+		CardType.Skill => (actNumber, 0),
+		CardType.Attack => (0, actNumber),
+		CardType.Power => (1, 1),
+		_ => (0, 0)
+	};
+
+	protected override void ResetTurnScopedState() => _triggeredThisTurn = false;
 }

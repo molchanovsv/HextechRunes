@@ -68,7 +68,7 @@ internal static partial class Program
 	private static void AttributeConversionRecordsOnlyTheRegisteredApplication()
 	{
 		(HextechEnemyHexContext _, Player owner, Player _) = CreatePrismaticEnemyFixture();
-		DexterityToStrengthRune rune = CreateMutableTestModel<DexterityToStrengthRune>();
+		AttributeConversionRelicBase rune = CreateMutableTestModel<TestDexterityConverter>();
 		rune.Owner = owner;
 		FieldInfo pending = AccessTools.Field(typeof(AttributeConversionRelicBase), "_pendingAmount");
 		DexterityPower dexterity = CreateMutableTestModel<DexterityPower>();
@@ -755,7 +755,6 @@ internal static partial class Program
 	{
 		// 测试进程不是联机局,仅联机的海克斯必须不可用。
 		Player solo = CreateOrdinalTestPlayer(1);
-		Expect(!CreateMutableTestModel<DiveBomberRune>().IsAvailableForPlayer(solo), "dive bomber is multiplayer-only");
 		Expect(!CreateMutableTestModel<AllForYouRune>().IsAvailableForPlayer(solo), "all for you is multiplayer-only");
 		Expect(!CreateMutableTestModel<BlossomBladeRune>().IsAvailableForPlayer(solo), "blossom blade is multiplayer-only");
 

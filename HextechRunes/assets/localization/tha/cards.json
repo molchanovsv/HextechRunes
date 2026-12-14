@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "ตอนเริ่มต้นเทิร์น ได้รับ [blue]{PlatingPower}[/blue] [gold]เกราะโลหะ[/gold]",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "ขุนเขาไม่ถอยร่น",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "วิญญาณมังกรเคมเทค",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "ตอนเริ่มต้นเทิร์น รับขวดยาแบบสุ่ม [blue]{PotionCount}[/blue] ขวด",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "เมื่อจบเทิร์นของคุณ เสีย HP [blue]1[/blue] สุ่มอัปเกรดการ์ดในมือที่ยังไม่อัปเกรดสูงสุด [blue]{Cards}[/blue] ใบจนจบการต่อสู้",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "ไม่มีใครรู้คำตอบก่อนจุกจะกระเด็น",
   "CLOUD_DRAGON_SOUL_CARD.title": "วิญญาณมังกรเมฆา",
   "CLOUD_DRAGON_SOUL_CARD.description": "จั่วการ์ดเพิ่ม [blue]{Cards}[/blue] ใบทุกเทิร์น",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "ดับไฟของพวกมัน แล้วจุดไฟของคุณ",
   "OK_BOOMERANG_CARD.title": "บูมเมอแรง OK",
   "OK_BOOMERANG_CARD.description": "สร้างความเสียหาย {Damage:diff()} แก่ศัตรูทุกตัว [blue]{Hits}[/blue] ครั้ง\nนำการ์ดใบนี้กลับเข้ามือของคุณ",
-  "OK_BOOMERANG_CARD.flavor": "มันบินไปเหมือนเรื่องตลก และบินกลับมาเหมือนเจ้าหนี้"
+  "OK_BOOMERANG_CARD.flavor": "มันบินไปเหมือนเรื่องตลก และบินกลับมาเหมือนเจ้าหนี้",
+  "awakenSoulRune.selectionScreenPrompt": "เลือกวิญญาณมังกรเพื่อเพิ่มลงในสำรับ"
 }

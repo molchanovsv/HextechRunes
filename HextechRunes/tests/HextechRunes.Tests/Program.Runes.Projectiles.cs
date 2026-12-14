@@ -44,30 +44,27 @@ internal static partial class Program
 	}
 
 	[HextechTest]
-	private static void TwinFlamesUsesThreeEnergyScaledHits()
+	private static void TwinFlamesUsesTwoMissilesPlusActuallySpentEnergy()
 	{
-		Equal(0m, HextechMissileVolley.DamageFromEnergyCost(-1m), "Twin Flames should not create negative damage");
-		Equal(0m, HextechMissileVolley.DamageFromEnergyCost(0m), "zero-cost Skills should resolve to zero missile damage");
-		Equal(3m, HextechMissileVolley.DamageFromEnergyCost(3m), "Twin Flames damage should equal the played Skill's Energy cost");
-		MethodInfo? afterCardPlayed = typeof(TwinFlamesRune).GetMethod(
-			nameof(TwinFlamesRune.AfterCardPlayed),
-			BindingFlags.Instance | BindingFlags.Public);
-		Equal<AsyncStateMachineAttribute?>(
-			null,
-			afterCardPlayed?.GetCustomAttribute<AsyncStateMachineAttribute>(),
-			"Twin Flames should not hold the card-play hook open while projectiles resolve");
+		Equal(2, TwinFlamesRune.MissileCount(-1), "negative or unknown spend does not reduce the base volley");
+		Equal(2, TwinFlamesRune.MissileCount(0), "free Skills still fire two missiles");
+		Equal(3, TwinFlamesRune.MissileCount(1), "one paid Energy adds one missile");
+		Equal(4, TwinFlamesRune.MissileCount(2), "two paid Energy add two missiles");
 	}
 
 	[HextechTest]
 	private static void ProjectileRunesKeepMultiplayerDamageInsideCardAction()
 	{
-		foreach (Type runeType in new[] { typeof(MagicMissileRune), typeof(TwinFlamesRune), typeof(LightEmUpRune) })
+		foreach (Type runeType in new[] { typeof(MagicMissileRune), typeof(TwinFlamesRune) })
 		{
 			MethodInfo afterCardPlayed = runeType.GetMethod(
 				nameof(HextechRelicBase.AfterCardPlayed),
 				BindingFlags.Instance | BindingFlags.Public)
 				?? throw new MissingMethodException(runeType.Name, nameof(HextechRelicBase.AfterCardPlayed));
-			MethodInfo[] calls = PatchProcessor.GetOriginalInstructions(afterCardPlayed)
+			MethodBase damageBody = afterCardPlayed.GetCustomAttribute<AsyncStateMachineAttribute>() == null
+				? afterCardPlayed
+				: AccessTools.AsyncMoveNext(afterCardPlayed);
+			MethodInfo[] calls = PatchProcessor.GetOriginalInstructions(damageBody)
 				.Select(static instruction => instruction.operand)
 				.OfType<MethodInfo>()
 				.ToArray();
@@ -78,36 +75,11 @@ internal static partial class Program
 			Expect(
 				calls.Any(static method => method.Name == "ResolveVolleyDamageInLockstepAsync"),
 				$"{runeType.Name} should return its damage task to the card action");
+			if (runeType == typeof(TwinFlamesRune))
+			{
+				Expect(calls.Any(static method => method.Name == "PickRandomHittableEnemy"), "each missile rolls against the current surviving targets");
+			}
 		}
-	}
-
-	[HextechTest]
-	private static void LightEmUpUsesSixEnergyScaledTwinFlameMissiles()
-	{
-		int progress = 0;
-		for (int attackIndex = 0; attackIndex < 3; attackIndex++)
-		{
-			progress = LightEmUpRune.AdvanceAttackProgress(progress, 1m, out bool launchedEarly);
-			Expect(!launchedEarly, "Light Em Up should not launch before the fourth Attack");
-		}
-
-		progress = LightEmUpRune.AdvanceAttackProgress(progress, 0m, out bool launchedAtZeroCostThreshold);
-		Equal(4, progress, "zero-cost fourth Attack should hold Light Em Up at full progress");
-		Expect(!launchedAtZeroCostThreshold, "zero-cost fourth Attack should not launch Light Em Up missiles");
-		progress = LightEmUpRune.AdvanceAttackProgress(progress, 0m, out bool launchedWhileStored);
-		Equal(4, progress, "additional zero-cost Attacks should preserve stored Light Em Up progress");
-		Expect(!launchedWhileStored, "stored Light Em Up progress should wait for a positive-cost Attack");
-		progress = LightEmUpRune.AdvanceAttackProgress(progress, 2m, out bool launchedAfterStoredProgress);
-		Equal(0, progress, "Light Em Up should reset after launching its stored volley");
-		Expect(launchedAfterStoredProgress, "positive-cost Attack should release stored Light Em Up missiles");
-
-		MethodInfo? afterCardPlayed = typeof(LightEmUpRune).GetMethod(
-			nameof(LightEmUpRune.AfterCardPlayed),
-			BindingFlags.Instance | BindingFlags.Public);
-		Equal<AsyncStateMachineAttribute?>(
-			null,
-			afterCardPlayed?.GetCustomAttribute<AsyncStateMachineAttribute>(),
-			"Light Em Up should not hold the card-play hook open while projectiles resolve");
 	}
 
 	[HextechTest]

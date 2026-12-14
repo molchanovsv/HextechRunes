@@ -1,5 +1,5 @@
 namespace HextechRunes;
 
-public sealed class HextechDragonSoulRune : DragonSoulRuneBase<HextechDragonSoulCard>
+public sealed class HextechDragonSoulRune : RetiredSilverRune
 {
 }

@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "エントロピー減少",
   "ENTROPY_DECREASE.description": "このカードを[blue]1[/blue]回プレイした後、この戦闘の終了時にデッキから削除する。",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "複合エンチャント",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "このカードは複数のエンチャントを持つ。各効果は下のヒントを確認する。"
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "このカードは複数のエンチャントを持つ。各効果は下のヒントを確認する。",
+  "NOURISHING.title": "滋養",
+  "NOURISHING.description": "各戦闘で初めてこのカードを使用した時、HPを[blue]{Amount}[/blue]回復する。",
+  "NOURISHING.extraCardText": "各戦闘で初めてこのカードを使用した時、HPを[blue]{Amount}[/blue]回復する。"
 }

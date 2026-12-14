@@ -1,53 +1,5 @@
 namespace HextechRunes;
 
-public sealed class FrostWraithRune : HextechRelicBase
+public sealed class FrostWraithRune : RetiredSilverRune
 {
-	internal const int TurnsNeeded = 2;
-	internal const int TemporarySlowAmount = 50;
-
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		new DynamicVar("TurnsNeeded", TurnsNeeded),
-		new PowerVar<HextechPlayerSlowPower>("SlowPower", TemporarySlowAmount)
-	];
-
-	protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-	[
-		HoverTipFactory.FromPower<HextechPlayerSlowPower>()
-	];
-
-	// 额外回合不推进 RoundNumber 且回合开始 hook 会重入,周期触发按 RoundNumber 防重。
-	private int _lastProcRound = -1;
-
-	public override Task BeforeCombatStart()
-	{
-		_lastProcRound = -1;
-		return Task.CompletedTask;
-	}
-
-	public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-	{
-		if (player != Owner
-			|| Owner.Creature.IsDead
-			|| player.Creature.CombatState is not HextechCombatState combatState
-			|| !HextechRoundInterval.IsDue(combatState.RoundNumber, DynamicVars["TurnsNeeded"].IntValue)
-			|| !HextechRoundInterval.TryClaimRound(ref _lastProcRound, combatState.RoundNumber))
-		{
-			return;
-		}
-
-		await ApplySlow(combatState);
-	}
-
-	private async Task ApplySlow(HextechCombatState combatState)
-	{
-		IReadOnlyList<Creature> enemies = combatState.HittableEnemies.ToList();
-		if (enemies.Count == 0)
-		{
-			return;
-		}
-
-		Flash(enemies);
-		await PowerCmd.Apply<HextechTemporarySlowPower>(enemies, DynamicVars["SlowPower"].BaseValue, Owner.Creature, null);
-	}
 }

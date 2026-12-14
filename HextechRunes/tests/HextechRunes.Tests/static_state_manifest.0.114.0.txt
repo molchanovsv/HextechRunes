@@ -6,9 +6,9 @@ HextechRunes.DoubleVisionRune.EventRelicTransactionBatches : ConditionalWeakTabl
 HextechRunes.EarthAwakensRune.RolledInDispatch : ConditionalWeakTable`2 [readonly]
 HextechRunes.FlyingKickCorpseLaunchDriver.ActiveCreatureNodes : HashSet`1 [readonly]
 HextechRunes.FlyingKickCorpseLaunchDriver.PendingCombatIds : HashSet`1 [readonly]
+HextechRunes.FlyingKickCorpseLaunchDriver.PendingCreatureRefs : HashSet`1 [readonly]
 HextechRunes.HextechAdventureAncientHooks.RewardCandidates : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechAdventureScalingHooks.CombatGoldSources : ConditionalWeakTable`2 [readonly]
-HextechRunes.FlyingKickCorpseLaunchDriver.PendingCreatureRefs : HashSet`1 [readonly]
 HextechRunes.HextechAnimTriggerSafetyHooks.BuffStrippedCreatures : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechArchitectGodslayerHooks.ReplacedEvents : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechArchitectGodslayerHooks._pendingFinale : WeakReference`1

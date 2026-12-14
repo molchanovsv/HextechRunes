@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "มนตร์เอนโทรปีลด",
   "ENTROPY_DECREASE.description": "หลังจากเล่นการ์ดนี้ [blue]1[/blue] ครั้ง การ์ดนี้จะถูกกำจัดออกจากกองการ์ดเมื่อจบการต่อสู้นี้",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "มนตร์ซ้อน",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "การ์ดใบนี้มีมนตร์หลายชนิด ดูคำแนะนำด้านล่างสำหรับแต่ละเอฟเฟกต์"
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "การ์ดใบนี้มีมนตร์หลายชนิด ดูคำแนะนำด้านล่างสำหรับแต่ละเอฟเฟกต์",
+  "NOURISHING.title": "บำรุง",
+  "NOURISHING.description": "ครั้งแรกที่เล่นการ์ดใบนี้ในการต่อสู้แต่ละครั้ง ฟื้นฟูพลังชีวิต [blue]{Amount}[/blue] หน่วย",
+  "NOURISHING.extraCardText": "ครั้งแรกที่เล่นการ์ดใบนี้ในการต่อสู้แต่ละครั้ง ฟื้นฟูพลังชีวิต [blue]{Amount}[/blue] หน่วย"
 }

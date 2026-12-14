@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "Disminución de entropía",
   "ENTROPY_DECREASE.description": "Tras jugar esta carta [blue]1[/blue] vez, se quita de tu mazo al final del combate.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "Encantamientos acumulados",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Esta carta tiene varios encantamientos. Consulta abajo las pistas de cada efecto."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "Esta carta tiene varios encantamientos. Consulta abajo las pistas de cada efecto.",
+  "NOURISHING.title": "Nutrición",
+  "NOURISHING.description": "La primera vez que juegues esta carta en cada combate, recupera [blue]{Amount}[/blue] PS.",
+  "NOURISHING.extraCardText": "La primera vez que juegues esta carta en cada combate, recupera [blue]{Amount}[/blue] PS."
 }

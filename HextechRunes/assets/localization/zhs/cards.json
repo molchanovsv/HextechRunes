@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "回合开始时，获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]。",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "群山不退。",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "炼金龙魂",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "回合开始时，获得[blue]{PotionCount}[/blue]瓶随机药水。",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "回合结束时，失去[blue]1[/blue]点生命，随机升级手牌中至多[blue]{Cards}[/blue]张未升级的牌，持续到本场战斗结束。",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "瓶塞跳起之前，没人知道答案。",
   "CLOUD_DRAGON_SOUL_CARD.title": "云霄龙魂",
   "CLOUD_DRAGON_SOUL_CARD.description": "每回合额外抽[blue]{Cards}[/blue]张牌。",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "先掐灭他们的气焰，再点燃你的。",
   "OK_BOOMERANG_CARD.title": "回力OK镖",
   "OK_BOOMERANG_CARD.description": "对所有敌人造成{Damage:diff()}点伤害[blue]{Hits}[/blue]次。\n将此牌返回你的手牌。",
-  "OK_BOOMERANG_CARD.flavor": "它飞走时像玩笑，飞回时像催债。"
+  "OK_BOOMERANG_CARD.flavor": "它飞走时像玩笑，飞回时像催债。",
+  "awakenSoulRune.selectionScreenPrompt": "选择一种龙魂加入牌组。"
 }

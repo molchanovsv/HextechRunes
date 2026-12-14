@@ -21,7 +21,7 @@
   "MOUNTAIN_DRAGON_SOUL_CARD.description": "No início do seu turno, ganha [blue]{PlatingPower}[/blue] [gold]Blindagem[/gold].",
   "MOUNTAIN_DRAGON_SOUL_CARD.flavor": "A montanha não recua.",
   "CHEMTECH_DRAGON_SOUL_CARD.title": "Alma do Dragão Quimtec",
-  "CHEMTECH_DRAGON_SOUL_CARD.description": "No início do seu turno, obtém [blue]{PotionCount}[/blue] Poção aleatória.",
+  "CHEMTECH_DRAGON_SOUL_CARD.description": "No fim do seu turno, perca [blue]1[/blue] PV. Aprimore até [blue]{Cards}[/blue] cartas não aprimoradas aleatórias da sua mão até o fim do combate.",
   "CHEMTECH_DRAGON_SOUL_CARD.flavor": "Ninguém sabe a resposta antes da rolha estourar.",
   "CLOUD_DRAGON_SOUL_CARD.title": "Alma do Dragão das Nuvens",
   "CLOUD_DRAGON_SOUL_CARD.description": "Compra [blue]{Cards}[/blue] cartas extras a cada turno.",
@@ -46,5 +46,6 @@
   "FEEL_THE_BURN_CARD.flavor": "Apague o fogo deles, depois acenda o seu.",
   "OK_BOOMERANG_CARD.title": "Bumerangue OK",
   "OK_BOOMERANG_CARD.description": "Causa {Damage:diff()} de dano a TODOS os inimigos [blue]{Hits}[/blue] vezes.\nDevolva esta carta à sua mão.",
-  "OK_BOOMERANG_CARD.flavor": "Parte como uma piada e volta como um cobrador."
+  "OK_BOOMERANG_CARD.flavor": "Parte como uma piada e volta como um cobrador.",
+  "awakenSoulRune.selectionScreenPrompt": "Escolha uma Alma de Dragão para adicionar ao seu baralho."
 }

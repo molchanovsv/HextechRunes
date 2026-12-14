@@ -1,19 +1,5 @@
 namespace HextechRunes;
 
-public sealed class NimbleRune : HextechRelicBase
+public sealed class NimbleRune : RetiredSilverRune
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		new CardsVar(1)
-	];
-
-	public override decimal ModifyHandDraw(Player player, decimal count)
-	{
-		if (player != Owner)
-		{
-			return count;
-		}
-
-		return count + DynamicVars.Cards.BaseValue;
-	}
 }

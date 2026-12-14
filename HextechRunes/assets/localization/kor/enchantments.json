@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "엔트로피 감소",
   "ENTROPY_DECREASE.description": "이 카드를 [blue]1[/blue]회 사용한 후, 이번 전투가 끝날 때 덱에서 제거합니다.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "복합 인챈트",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "이 카드는 여러 인챈트를 동시에 가지고 있습니다. 각 효과는 아래의 인챈트 설명을 확인하세요."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "이 카드는 여러 인챈트를 동시에 가지고 있습니다. 각 효과는 아래의 인챈트 설명을 확인하세요.",
+  "NOURISHING.title": "자양",
+  "NOURISHING.description": "매 전투에서 이 카드를 처음 사용할 때 체력을 [blue]{Amount}[/blue] 회복합니다.",
+  "NOURISHING.extraCardText": "매 전투에서 이 카드를 처음 사용할 때 체력을 [blue]{Amount}[/blue] 회복합니다."
 }

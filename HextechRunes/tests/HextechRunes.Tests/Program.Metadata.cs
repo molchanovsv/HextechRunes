@@ -494,7 +494,7 @@ internal static partial class Program
 		PlayerRuneMetadataCatalog metadata = HextechContentRegistry.PlayerRuneMetadata;
 		PlayerRuneRegistration defaultDisabled = metadata.Registrations.First(registration =>
 			metadata.HasFlag(registration.Type, PlayerRuneFlags.Disabled)
-			&& !metadata.HasFlag(registration.Type, PlayerRuneFlags.SelectionExcluded));
+			&& !metadata.HasFlag(registration.Type, PlayerRuneFlags.SelectionExcluded | PlayerRuneFlags.Hidden));
 
 		Expect(!metadata.IsVisible(defaultDisabled.Type), "default disabled rune should not be visible by default");
 		Expect(metadata.IsConfigurable(defaultDisabled.Type), "default disabled rune should remain configurable");

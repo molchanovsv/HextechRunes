@@ -103,7 +103,7 @@ public sealed class FlyingKickRune : HextechRelicBase
 
 			if (Owner.GetRelic<CollectorRune>() is { } collector)
 			{
-				await collector.RecordExecution(target, creditable);
+				collector.RecordExecution(target, creditable);
 			}
 		}
 		finally

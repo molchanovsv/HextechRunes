@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "自分のターンの開始時、スタック数に等しい [gold]プレート[/gold]を獲得する。",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "自分のターンの開始時、[blue]{Amount}[/blue][gold]プレート[/gold]を得る。",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "ケムテックドラゴンソウル",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "自分のターンの開始時、スタック数に等しいランダムなポーションを入手する。",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "自分のターンの開始時、[blue]{Amount}[/blue]のランダムなポーションを入手する。",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "ターン終了時、HPを[blue]1[/blue]失い、手札の未アップグレードのカードをランダムにこの数まで、この戦闘中アップグレードする。",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "ターン終了時、HPを[blue]1[/blue]失い、手札の未アップグレードのカードをランダムに最大[blue]{Amount}[/blue]枚、この戦闘中アップグレードする。",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "クラウドドラゴンソウル",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "ターン開始時、スタック数に等しい追加のカードを引く。",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "ターン開始時、追加でカード[blue]{Amount}[/blue]枚引く。",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "あなたのすべてのカードは[gold]エセリアル[/gold]を得る。",
   "HEXTECH_SOAR_POWER.title": "飛翔",
   "HEXTECH_SOAR_POWER.description": "アタックから受けるダメージが[blue]50%[/blue]減少する。ラウンド終了時に[blue]1[/blue]減少する。",
-  "HEXTECH_SOAR_POWER.smartDescription": "アタックから受けるダメージが[blue]50%[/blue]減少する（残り[blue]{Amount}[/blue]ラウンド）。"
+  "HEXTECH_SOAR_POWER.smartDescription": "アタックから受けるダメージが[blue]50%[/blue]減少する（残り[blue]{Amount}[/blue]ラウンド）。",
+  "GRIEVOUS_WOUNDS_POWER.title": "深手",
+  "GRIEVOUS_WOUNDS_POWER.description": "この敵がHPを回復する時、代わりに同じ量のブロックを得る。このブロックは次のターンに持ち越される。",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "この敵がHPを回復する時、代わりに同じ量のブロックを得る。このブロックは次のターンに持ち越される。"
 }

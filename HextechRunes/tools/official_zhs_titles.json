@@ -1,5 +1,5 @@
 {
-  "source": "STS2 0.111.0 PCK localization/zhs; titles only, exported 2026-09-21; plus 0.113.0 Fool terms (cards SADNESS/JOY/MYTHIC_FORM, powers AIM/STRETCH, static ARROW/TAROT/TRANSFORM) added 2026-11-13; card WAH_CHO_KI added 2026-11-14; cards MY_SHINIES/QUICK_SHOT/SONG_PATH/VIOLENT_CHORD added 2026-11-23 from 0.113.1 PCK",
+  "source": "STS2 0.111.0 PCK localization/zhs; titles only, exported 2026-09-21; plus 0.113.0 Fool terms (cards SADNESS/JOY/MYTHIC_FORM, powers AIM/STRETCH, static ARROW/TAROT/TRANSFORM) added 2026-11-13; card WAH_CHO_KI added 2026-11-14; cards MY_SHINIES/QUICK_SHOT/SONG_PATH/VIOLENT_CHORD added 2026-11-23 from 0.113.1 PCK, with common Silver relic titles from the 0.114.0 PCK",
   "cards": {
     "ABRASIVE": "磨蚀",
     "ABUNDANCE": "富足",
@@ -1013,6 +1013,18 @@
     "enchantments:SHARP.title": "锋利",
     "enchantments:NIMBLE.title": "灵巧",
     "enchantments:CLONE.title": "克隆",
-    "enchantments:ROYALLY_APPROVED.title": "王室认证"
+    "enchantments:ROYALLY_APPROVED.title": "王室认证",
+    "relics:BING_BONG.title": "宾邦",
+    "relics:BLOOD_VIAL.title": "小血瓶",
+    "relics:BURNING_BLOOD.title": "燃烧之血",
+    "relics:CLOAK_CLASP.title": "斗篷扣",
+    "relics:FIDDLE.title": "小提琴",
+    "relics:LIZARD_TAIL.title": "蜥蜴尾巴",
+    "relics:LORDS_PARASOL.title": "领主阳伞",
+    "relics:MAW_BANK.title": "巨口储蓄罐",
+    "relics:MEAL_TICKET.title": "餐券",
+    "relics:PARRYING_SHIELD.title": "招架盾",
+    "relics:PLANISPHERE.title": "活动星图",
+    "relics:RING_OF_THE_SNAKE.title": "蛇之戒指"
   }
 }

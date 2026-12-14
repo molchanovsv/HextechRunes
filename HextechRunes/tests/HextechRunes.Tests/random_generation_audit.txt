@@ -15,12 +15,6 @@ src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | DrawDistinctChestRelics
 src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | DrawFromAllRarities
 src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | HextechAdventureRelicHooks
 src/Hooks/RunLifecycle/HextechAdventureRelicHooks.cs | StockDistinctRelics
-src/Powers/HextechDragonSoulPowers.cs | HextechChemtechDragonSoulPower
-src/Powers/HextechDragonSoulPowers.cs | HextechCloudDragonSoulPower
-src/Powers/HextechDragonSoulPowers.cs | HextechDragonSoulPower
-src/Powers/HextechDragonSoulPowers.cs | HextechInfernalDragonSoulPower
-src/Powers/HextechDragonSoulPowers.cs | HextechMountainDragonSoulPower
-src/Powers/HextechDragonSoulPowers.cs | HextechOceanDragonSoulPower
 src/Relics/Base/HextechRelicBase.CardGeneration.cs | HextechRelicBase
 src/Relics/HextechAncientRelicHelper.cs | HextechAncientRelicHelper
 src/Runes/BlankCheckRune.cs | BlankCheckRune
@@ -41,7 +35,6 @@ src/Runes/JackpotUpgradeRune.cs | JackpotUpgradeRune
 src/Runes/JinlianBoxRune.cs | JinlianBoxRune
 src/Runes/KingdomArmyRune.cs | KingdomArmyRune
 src/Runes/MindOverMatterRune.cs | MindOverMatterRune
-src/Runes/NonupeipeGenerosityRune.cs | NonupeipeGenerosityRune
 src/Runes/PandorasBoxRune.cs | PandorasBoxRune
 src/Runes/RedEnvelopeRune.cs | RedEnvelopeRune
 src/Runes/RoyalTrialRune.cs | RoyalTrialRune

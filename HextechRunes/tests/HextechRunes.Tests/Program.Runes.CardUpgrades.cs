@@ -295,9 +295,9 @@ internal static partial class Program
 	[HextechTest]
 	private static void NewCardUpgradeRunesUseExpectedTriggerRules()
 	{
-		Equal(0, ThornmailRune.CalculateThorns(19m), "Thornmail should floor partial Max HP steps");
-		Equal(1, ThornmailRune.CalculateThorns(20m), "Thornmail should grant one Thorns per twenty Max HP");
-		Equal(4, ThornmailRune.CalculateThorns(99m), "Thornmail should have no legacy bonus cap");
+		Equal(2m, ThornmailRune.CalculateThorns(0), "Thornmail grants two thorns in the opening act");
+		Equal(6m, ThornmailRune.CalculateThorns(2), "Thornmail grants six thorns in Act III");
+		Equal(8m, ThornmailRune.CalculateThorns(3), "the bonus continues into a later cycle");
 		Player waveOwner = CreateOrdinalTestPlayer(1);
 		CorrosiveWave ownWave = CreateMutableTestModel<CorrosiveWave>();
 		CorrosiveWave teammateWave = CreateMutableTestModel<CorrosiveWave>();

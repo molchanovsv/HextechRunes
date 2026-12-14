@@ -496,8 +496,9 @@ def validate_telemetry_labels(errors: list[str]) -> None:
 
     for registration in extract_monster_hex_registrations(registry_text):
         kind = str(registration["kind"])
-        title_key = f"{model_id_entry(str(registration['type']))}.title"
-        expected = zhs_relics.get(title_key)
+        relic_type = str(registration["type"])
+        title_key = f"{model_id_entry(relic_type)}.title"
+        expected = zhs_relics.get(f"{model_loc_stem(relic_type)}.enemyTitle", zhs_relics.get(title_key))
         actual = monster_labels.get(kind)
         if expected is None:
             errors.append(f"zhs relic title missing for telemetry monster hex: {title_key}")

@@ -8,5 +8,8 @@
   "ENTROPY_DECREASE.title": "تناقص الإنتروبيا",
   "ENTROPY_DECREASE.description": "بعد لعب هذه البطاقة [blue]1[/blue] مرة، أزلها من مجموعتك في نهاية المعركة.",
   "SPONSOR_COMPOSITE_ENCHANTMENT.title": "تعويذات متراكبة",
-  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "تحمل هذه البطاقة عدة تعويذات. راجع التلميحات أدناه لكل تأثير على حدة."
+  "SPONSOR_COMPOSITE_ENCHANTMENT.description": "تحمل هذه البطاقة عدة تعويذات. راجع التلميحات أدناه لكل تأثير على حدة.",
+  "NOURISHING.title": "مغذٍّ",
+  "NOURISHING.description": "في المرة الأولى التي تلعب فيها هذه البطاقة في كل قتال، استعد [blue]{Amount}[/blue] من الصحة.",
+  "NOURISHING.extraCardText": "في المرة الأولى التي تلعب فيها هذه البطاقة في كل قتال، استعد [blue]{Amount}[/blue] من الصحة."
 }

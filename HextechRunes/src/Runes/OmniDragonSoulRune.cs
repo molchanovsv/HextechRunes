@@ -1,9 +1,11 @@
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
+
 namespace HextechRunes;
 
 public sealed class OmniDragonSoulRune : HextechRelicBase
 {
 	// 六种龙魂卡。下标即稳定随机的 roll 编号，顺序不能调整：同一种子下抽到哪张卡依赖它。
-	private static readonly Func<CardModel>[] DragonSoulCards =
+	internal static readonly Func<CardModel>[] DragonSoulCards =
 	[
 		ModelDb.Card<OceanDragonSoulCard>,
 		ModelDb.Card<InfernalDragonSoulCard>,
@@ -44,11 +46,17 @@ public sealed class OmniDragonSoulRune : HextechRelicBase
 		foreach (int roll in dragonSoulRolls)
 		{
 			CardModel card = combatState.CreateCard(DragonSoulCards[roll](), owner);
-			CardCmd.Upgrade(card);
+			PrepareCombatCopy(card);
 			cards.Add(card);
 		}
 
 		await HextechCardGeneration.AddGeneratedCardsToCombat(cards, PileType.Hand, addedByPlayer: true);
+	}
+
+	internal static void PrepareCombatCopy(CardModel card)
+	{
+		CardCmd.Upgrade(card, CardPreviewStyle.None);
+		card.SetToFreeThisCombat();
 	}
 
 	private static IReadOnlyList<int> RollDistinctDragonSoulCardKinds(Player owner, int count, HextechCombatState combatState)

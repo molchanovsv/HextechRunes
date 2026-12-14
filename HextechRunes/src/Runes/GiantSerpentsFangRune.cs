@@ -1,25 +1,5 @@
 namespace HextechRunes;
 
-public sealed class GiantSerpentsFangRune : HextechRelicBase
+public sealed class GiantSerpentsFangRune : RetiredSilverRune
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		new DynamicVar("BlockReductionPercent", 50m)
-	];
-
-	public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
-	{
-		if (Owner.Creature.IsDead
-			|| target.Side != CombatSide.Enemy
-			|| target.Block <= 0
-			|| result.TotalDamage <= 0
-			|| !IsDamageFromOwner(dealer, cardSource))
-		{
-			return;
-		}
-
-		int blockLoss = Math.Max(1, (int)Math.Ceiling(target.Block * DynamicVars["BlockReductionPercent"].BaseValue / 100m));
-		Flash([target]);
-		await HextechRuneApiCompat.LoseBlock(choiceContext, target, blockLoss, Owner.Creature);
-	}
 }

@@ -1,4 +1,4 @@
-# 由 HEXTECH_WRITE_PATCH_MANIFEST=1 生成;每行 = 类型.字段 : 字段类型(可变静态字段);行末 [readonly] = static readonly 的可变集合(规则见 IsMutableCollectionType)。
+﻿# 由 HEXTECH_WRITE_PATCH_MANIFEST=1 生成;每行 = 类型.字段 : 字段类型(可变静态字段);行末 [readonly] = static readonly 的可变集合(规则见 IsMutableCollectionType)。
 HextechRunes.CompensationEnemyHex.PendingCompensations : List`1 [readonly]
 HextechRunes.CompensationEnemyHex._lastQuerySplit : PendingCompensation
 HextechRunes.DeathHarvestRune._isOwnHeal : Boolean

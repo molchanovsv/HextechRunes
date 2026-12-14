@@ -27,8 +27,8 @@
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.description": "턴 시작 시 이 수치만큼의 [gold]판금[/gold]을 얻습니다.",
   "HEXTECH_MOUNTAIN_DRAGON_SOUL_POWER.smartDescription": "이 대상의 턴 시작 시 [gold]판금[/gold]을 [blue]{Amount}[/blue] 얻습니다.",
   "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.title": "화학공학 드래곤의 영혼",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "턴 시작 시 이 수치만큼의 무작위 포션을 얻습니다.",
-  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "이 대상의 턴 시작 시 무작위 포션을 [blue]{Amount}[/blue]개 얻습니다.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.description": "턴 종료 시 체력을 [blue]1[/blue] 잃고, 손의 강화되지 않은 카드 중 무작위로 이 수치만큼 이번 전투 동안 강화합니다.",
+  "HEXTECH_CHEMTECH_DRAGON_SOUL_POWER.smartDescription": "턴 종료 시 체력을 [blue]1[/blue] 잃고, 손의 강화되지 않은 카드 중 무작위로 최대 [blue]{Amount}[/blue]장을 이번 전투 동안 강화합니다.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.title": "바람 드래곤의 영혼",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.description": "매 턴 이 수치만큼 카드를 추가로 뽑습니다.",
   "HEXTECH_CLOUD_DRAGON_SOUL_POWER.smartDescription": "매 턴 카드를 [blue]{Amount}[/blue]장 추가로 뽑습니다.",
@@ -48,5 +48,8 @@
   "HEXTECH_HEX_POWER.smartDescription": "모든 카드에 [gold]휘발성[/gold]이 추가됩니다.",
   "HEXTECH_SOAR_POWER.title": "날아오르기",
   "HEXTECH_SOAR_POWER.description": "공격으로 받는 피해량이 [blue]50%[/blue] 감소합니다. 라운드 종료 시 [blue]1[/blue] 감소합니다.",
-  "HEXTECH_SOAR_POWER.smartDescription": "공격으로 받는 피해량이 [blue]50%[/blue] 감소합니다. (남은 라운드: [blue]{Amount}[/blue])"
+  "HEXTECH_SOAR_POWER.smartDescription": "공격으로 받는 피해량이 [blue]50%[/blue] 감소합니다. (남은 라운드: [blue]{Amount}[/blue])",
+  "GRIEVOUS_WOUNDS_POWER.title": "깊은 상처",
+  "GRIEVOUS_WOUNDS_POWER.description": "이 적이 체력을 회복하려 할 때 그만큼 방어도를 얻습니다. 이렇게 얻은 방어도는 다음 턴으로 이월됩니다.",
+  "GRIEVOUS_WOUNDS_POWER.smartDescription": "이 적이 체력을 회복하려 할 때 그만큼 방어도를 얻습니다. 이렇게 얻은 방어도는 다음 턴으로 이월됩니다."
 }

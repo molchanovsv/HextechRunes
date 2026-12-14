@@ -11,11 +11,10 @@ colours) is not used.
 | `Augment_TwinFire_Mis` | 17 | `HextechFirecrackerMissileVfx` (emitters) + `HextechTwinFlamesVfx` (textures) |
 | `Augment_TwinFire_Tar` | 10 | same |
 
-The emitter data is identical to `Kiwi_Augment_Set_Firecracker_Mis/Tar` (used by Light 'Em Up!,
-see `light_em_up/SOURCE.md`); only a few textures are swapped for other skins' copies
+The emitter data is identical to the original `Kiwi_Augment_Set_Firecracker_Mis/Tar` emitters.
+A few textures are swapped for other skins' copies
 (`fiora_skin80_3026_items_glow_03`, `3026_items_einstein_01_mult`, `aurelionsol_base_r_animeshapes02`,
-`teemo_base_smoke_01`, `tristana_skin41_noise`). The shared textures are duplicated per directory on
-purpose: each effect directory is owned by one source file.
+`teemo_base_smoke_01`, `tristana_skin41_noise`).
 
 ## Offline renders (not 1:1 decodes)
 
