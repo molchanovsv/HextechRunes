@@ -60,7 +60,7 @@ internal static partial class Program
 		[typeof(UnbrokenSongRune)] = 27
 	};
 
-	private static readonly string[] FoolRuneLanguages = ["zhs", "eng", "jpn", "kor", "esp", "spa", "ptb", "rus", "tha", "fra"];
+	private static readonly string[] FoolRuneLanguages = ["zhs", "eng", "jpn", "kor", "esp", "spa", "ptb", "rus", "tha", "fra", "ara"];
 
 	/// <summary>
 	/// 各目标的注册内容一致：愚者海克斯在原有位置依次注册，

@@ -1,4 +1,4 @@
-﻿# 由 HEXTECH_WRITE_PATCH_MANIFEST=1 生成;每行 = 类型.字段 : 字段类型(可变静态字段);行末 [readonly] = static readonly 的可变集合(规则见 IsMutableCollectionType)。
+# 由 HEXTECH_WRITE_PATCH_MANIFEST=1 生成;每行 = 类型.字段 : 字段类型(可变静态字段);行末 [readonly] = static readonly 的可变集合(规则见 IsMutableCollectionType)。
 HextechRunes.CompensationEnemyHex.PendingCompensations : List`1 [readonly]
 HextechRunes.CompensationEnemyHex._lastQuerySplit : PendingCompensation
 HextechRunes.DeathHarvestRune._isOwnHeal : Boolean
@@ -7,6 +7,8 @@ HextechRunes.EarthAwakensRune.RolledInDispatch : ConditionalWeakTable`2 [readonl
 HextechRunes.FlyingKickCorpseLaunchDriver.ActiveCreatureNodes : HashSet`1 [readonly]
 HextechRunes.FlyingKickCorpseLaunchDriver.PendingCombatIds : HashSet`1 [readonly]
 HextechRunes.FlyingKickCorpseLaunchDriver.PendingCreatureRefs : HashSet`1 [readonly]
+HextechRunes.HextechAdventureAncientHooks.RewardCandidates : ConditionalWeakTable`2 [readonly]
+HextechRunes.HextechAdventureScalingHooks.CombatGoldSources : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechAnimTriggerSafetyHooks.BuffStrippedCreatures : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechArchitectGodslayerHooks.ReplacedEvents : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechArchitectGodslayerHooks._pendingFinale : WeakReference`1
@@ -27,6 +29,7 @@ HextechRunes.HextechCollectionHooks._loggedFlatFallback : Boolean
 HextechRunes.HextechCollectionHooks._loggedMissingFallbackContainer : Boolean
 HextechRunes.HextechCollectionHooks._starterHeaderTemplate : String
 HextechRunes.HextechCombatHooks.ActivePlayEnergyValues : Dictionary`2 [readonly]
+HextechRunes.HextechCombatHooks.CompensationConfirmationsByResult : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechCombatHooks.DualWieldProcessedCommands : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechCombatHooks.FanTheHammerFollowUps : ConditionalWeakTable`2 [readonly]
 HextechRunes.HextechCombatHooks.OstyRedirectSlipperyByCommand : Dictionary`2 [readonly]
@@ -135,7 +138,6 @@ HextechRunes.HextechSignalNoise._debugCursor : Int32
 HextechRunes.HextechSignalNoise._pendingDebug : Nullable`1
 HextechRunes.HextechSignalNoise._slain : Nullable`1
 HextechRunes.HextechSoarFloatDriver.ActiveCreatureNodes : HashSet`1 [readonly]
-HextechRunes.HextechStarterUpgradeHooks._stepDownDepth : Int32
 HextechRunes.HextechTelemetry.SubmittedRunIds : HashSet`1 [readonly]
 HextechRunes.HextechTextures.CompressedTextureCache : Dictionary`2 [readonly]
 HextechRunes.HextechTextures.TextureCache : Dictionary`2 [readonly]

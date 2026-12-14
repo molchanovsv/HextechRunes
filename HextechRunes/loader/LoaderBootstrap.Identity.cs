@@ -20,5 +20,6 @@ public static partial class LoaderBootstrap
 		["rus"] = "ARAM: Mayhem",
 		["tha"] = "ARAM: Mayhem",
 		["fra"] = "ARAM: Mayhem",
+		["ara"] = "ARAM: Mayhem",
 	};
 }
